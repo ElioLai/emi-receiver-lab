@@ -1,10 +1,10 @@
 # EMI Lab · EMC 测量接收机
 
+**[在线打开虚拟接收机](https://eliolai.github.io/emi-receiver-lab/)** · [上机对照卡](https://eliolai.github.io/emi-receiver-lab/ESR%E4%B8%8A%E6%9C%BA%E5%AF%B9%E7%85%A7%E5%8D%A1.html) · [打印版 PDF](https://eliolai.github.io/emi-receiver-lab/ESR%E4%B8%8A%E6%9C%BA%E5%AF%B9%E7%85%A7%E5%8D%A1.pdf)
+
 [下载 ZIP](https://github.com/ElioLai/emi-receiver-lab/archive/refs/heads/main.zip) · [MIT 许可证](LICENSE) · [桌面预览](checks/v2/1366-front.png)
 
-解压后用浏览器打开 `审阅/index.html` 即可离线学习。
-
-2026-12-27 本地训练版 2。双击 [离线接收机](审阅/index.html) 即可操作。上机前可打印 [A4 对照卡](审阅/ESR上机对照卡.pdf)，或打开[同版网页](审阅/ESR上机对照卡.html)。仿真使用合成数据，不连接真实仪器。
+训练版 2。双击 [离线接收机](审阅/index.html) 即可操作。上机前可打印 [A4 对照卡](审阅/ESR上机对照卡.pdf)，或打开[同版网页](审阅/ESR上机对照卡.html)。仿真使用合成数据，不连接真实仪器。
 
 [桌面面板](checks/v2/1366-front.png) · [手机放大](checks/v2/390-touch.png) · [精测](checks/v2/1366-site.png) · [实操自测](checks/v2/390-practical.png) · [测试说明](checks/核验.md)
 
@@ -53,10 +53,16 @@
 
 文案、交互和自绘面板由本地项目提供，商标名称仅用于标明参考机型和文档。未复制说明书扫描页、官方图形或固件。本项目为独立教学仿真，与仪器厂商无隶属关系。
 
+## 在线使用与发布
+
+离线缓存覆盖接收机主界面。需要离线使用对照卡时，请单独下载。
+
+更新课程后，请按上面的构建步骤重新生成 `web` 目录。更新对照卡时请同时生成 HTML 和 PDF。将更新后的网页文件提交到 `main` 后，[GitHub Pages 部署流程](https://github.com/ElioLai/emi-receiver-lab/actions/workflows/pages.yml) 会发布本站。
+
 ## 免费使用与二次开发
 
 项目原创代码、教学图示和配套文档采用 [MIT 许可证](LICENSE)。欢迎免费使用、Fork、修改和再分发。发布副本或实质性部分时，请一并保留版权和许可声明。第三方组件沿用各自许可证。引用的标准、手册、商标及外部资料归各自权利人所有。
 
 ## Quick start
 
-Practise pre-scans, peak selection, maximisation and final measurements on a simulated EMI receiver. The simulator is independent of the instrument manufacturer. [Download the ZIP](https://github.com/ElioLai/emi-receiver-lab/archive/refs/heads/main.zip), extract it and open `审阅/index.html` in a modern browser. No server or account is required. The original code and teaching materials are [MIT licensed](LICENSE). Third-party materials retain their own terms.
+[Open the interactive lab](https://eliolai.github.io/emi-receiver-lab/). Practise pre-scans, peak selection, maximisation and final measurements on a simulated EMI receiver. The simulator is independent of the instrument manufacturer. [Download the ZIP](https://github.com/ElioLai/emi-receiver-lab/archive/refs/heads/main.zip), extract it and open `审阅/index.html` in a modern browser. No server or account is required. The original code and teaching materials are [MIT licensed](LICENSE). Third-party materials retain their own terms.
