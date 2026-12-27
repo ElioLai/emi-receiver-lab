@@ -1,0 +1,134 @@
+.row.wrap{flex-wrap:wrap}
+.row i,.benchTop i{flex:1}
+.blue,.textlink{color:var(--blue)}
+.textlink{font-size:inherit;padding:0}
+.primary{background:var(--blue);color:white}
+.primary:hover{background:#005bc2}
+.tinted,.tools button:hover,.segments button:hover,.blue:hover,.coach button:hover,.row>button:not(.primary):hover{background:#e9f2ff;color:#0062cf}
+.card{padding:16px 22px;background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 3px 12px #24456705;font-size:14px}
+.card p,.card small{font-size:13.5px;color:var(--muted);margin:4px 0 0;line-height:1.6}
+.coach,.instruction,.benchTop,.siteSettings,.values,.quizopts,.quiztitle{display:flex;align-items:center;gap:17px}
+.coach{justify-content:space-between}
+.coach .row{gap:4px;flex-shrink:0}
+.coach button{padding:9px 11px}
+.coach .row svg{margin-right:5px}
+.instruction{gap:14px;align-items:flex-start}
+.idx{display:grid;place-items:center;min-width:42px;height:42px;font-size:16px;font-weight:650;color:var(--blue);background:#edf5ff;border-radius:13px;font-variant-numeric:tabular-nums}
+.copy b{font-size:16px}
+.copy strong{color:#0064cc;font-size:13px;margin-left:14px}
+#bench:empty{display:none}
+.benchTop{font-size:16px;gap:12px;border-bottom:1px solid #e5eaf2;padding-bottom:12px}
+.benchTop span{color:var(--muted);font-size:13px}
+.labrow{display:grid;grid-template-columns:minmax(190px,30%) 1fr;gap:24px;align-items:center}
+#experiment{padding:15px 5px 5px}
+.site{display:block;width:100%;max-height:164px}
+.siteSettings{margin:16px 0;gap:28px}
+.slider{display:grid;grid-template-columns:1fr auto;gap:5px;flex:1;color:#455b76;font-weight:500}
+.slider input{accent-color:#0679f1;margin:6px 0;width:100%;grid-column:1/-1}
+.slider b{font-variant-numeric:tabular-nums;color:#132c49}
+.values{flex-wrap:wrap;gap:6px 18px;font-variant-numeric:tabular-nums;color:#344c67}
+.values strong,.values b{font-size:17px;letter-spacing:-.02em}
+.values strong{color:var(--blue)}
+.correction .values{margin:16px 0}
+.wave{grid-template-columns:1fr 1fr;gap:32px}
+.pulses{width:100%;max-height:180px;display:block}
+#livePulse .legend{margin:6px 0 12px}
+.pulseControls .row,.pulseControls .slider{margin-bottom:12px}
+.report{overflow:auto}
+.report table{width:100%;font-size:14px;text-align:left;border-collapse:collapse;margin:12px auto;white-space:nowrap}
+.report td,.report th{padding:8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.report th{color:var(--muted);font-size:13px}
+dialog{color:inherit;border:none;box-shadow:0 18px 80px #18294438;border-radius:22px;padding:0;width:min(94vw,820px);max-height:90dvh}
+dialog::backdrop{background:#06182966;backdrop-filter:blur(3px)}
+#ask{width:min(92vw,460px);padding:22px 25px}
+#ask h3{margin:0}
+#ask p{line-height:1.6;color:#38526d}
+#choices{text-align:right}
+#choices button{padding:9px 25px}
+.readerHead{padding:17px 24px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.readerHead strong{font-size:19px}
+.readerHead .blue{margin-left:auto;font-size:14px}
+#reading button svg{width:18px;height:18px;vertical-align:middle}
+.readLayout{display:grid;grid-template-columns:185px 1fr;min-height:450px}
+.chapters{padding:10px;background:#f6f9fd;overflow:auto}
+.chapters button{display:block;width:100%;font-size:14px;text-align:left;padding:9px 11px;border-radius:8px;color:#415874}
+.chapters button.active{background:#e3efff;color:var(--blue)}
+.chapters button:hover{background:#e9f2fd}
+.readText{padding:20px 25px;min-width:0}
+.readText h3{margin:0 0 12px;font-size:21px}
+.readText p,.note p{font-size:15px;line-height:1.8;color:#334c67;margin:7px 0 17px}
+.readText .segments button{padding:8px;flex:1}
+.readText h4{margin:19px 0 6px;font-size:15px}
+.readText aside{font-size:14px;padding:13px 15px;line-height:1.75;background:#edf6ff;border-radius:12px;color:#164e89;margin:15px 0}
+.readText small{display:block;color:#58708a;font-size:12.5px;line-height:1.65}
+.readText a{color:#0067db}
+.readText svg.plotLesson{width:100%;max-height:155px}
+.readText .inline{display:flex;gap:12px;flex-wrap:wrap}
+.note{padding:18px 24px}
+.note h3{margin:0 0 8px;font-size:20px}
+#reader.compact{width:min(94vw,540px)}
+.quiztitle{justify-content:space-between;gap:6px}
+.quizopts{gap:10px;flex-wrap:wrap;margin:14px 0}
+.quizopts button{border:1px solid #cdd8e8;color:#173657;font-size:14px;text-align:left}
+.quizopts button.right{border-color:#0c9774;color:#007457;background:#effaf6}
+.quizopts button.wrong{border-color:#e38844;color:#924016;background:#fff4e9}
+@media(max-width:990px){
+ .coach,.benchTop,.siteSettings{flex-wrap:wrap;gap:9px}
+ .coach .row{flex-wrap:wrap}
+ .benchTop .segments{width:100%}
+ .benchTop .segments button{font-size:13px;padding:7px;flex:1}
+ .card{padding:13px}
+ .labrow,.wave{grid-template-columns:1fr;gap:12px}
+ .site{max-height:130px}
+ .idx{min-width:32px;height:32px;border-radius:10px;font-size:14px}
+ .instruction{gap:10px}
+ .copy strong{display:block;margin:3px 0 0}
+ .copy b{font-size:15px}
+ .coach .row{width:100%;justify-content:space-between}
+ .coach button{font-size:13px;padding:6px 9px}
+ .siteSettings{gap:16px}
+ .siteSettings label{min-width:40%}
+}
+@media(max-width:670px){
+ .readLayout{display:block}
+ .chapters{display:flex;gap:3px}
+ .chapters button{flex-shrink:0;width:max-content;font-size:13px}
+ .readerHead{padding:10px 14px}
+ .readerHead strong{font-size:16px}
+ .readText{padding:16px}
+ .readText .segments button{font-size:12px;padding:7px 2px}
+ .readText h3{font-size:18px}
+ .benchTop{gap:4px}
+ .benchTop b{font-size:14px}
+ .benchTop span{font-size:11px}
+ .benchTop .segments button{font-size:12px;padding:7px 4px}
+ .card p{font-size:13px}
+ .quiztitle{align-items:flex-start;flex-direction:column}
+ .quizopts{gap:5px}
+ .quizopts button{font-size:13px;flex:1;min-width:40%}
+}
+@media print{
+ body{background:white}
+ #tools,#practice,#coach,.segments,#foot{display:none}
+ #front{width:100%}
+ #bench{break-inside:avoid}
+}
+
+.testTabs{width:max-content;margin:0 0 12px}
+.taskTitle,.taskTitle>div{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.taskTitle{margin:8px 0;flex-wrap:wrap}
+.taskTitle i{width:21px;height:5px;background:#dee7f2;border-radius:10px}
+.taskTitle .now{background:#0073ed}
+.taskTitle .used{background:#e4a246}
+.taskTitle .ok{background:#10ab87}
+#front{scroll-margin-top:67px}
+@media(max-width:670px){
+ #front{scroll-margin-top:96px}
+ .coach .row{gap:2px}
+ .coach button{font-size:12px;padding:7px 4px}
+ .card p{overflow-wrap:anywhere}
+ .coach .row svg{width:16px;height:16px}
+ .taskTitle{gap:9px}
+}
+
+.readText .tryLesson{margin:4px 0 14px;font-size:14px}

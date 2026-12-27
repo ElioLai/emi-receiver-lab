@@ -1,0 +1,253 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f9fc"><title>EMI Receiver Lab · EMC 测量接收机</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#17283f;font:15px/1.55 system-ui,"Microsoft Yahei",sans-serif;background:#f9fbfe}button,select,input{font:inherit;color:inherit;cursor:pointer;accent-color:#006ede}button{border:0;background:none;border-radius:9px;padding:8px 13px;font-weight:550;touch-action:manipulation}button:hover{background:#e6f1ff}button:focus-visible,canvas:focus-visible{outline:3px solid #48a7ff}button:disabled{opacity:.45;cursor:default}header,.row,nav,.chassis,.scope,.belt,.tune{display:flex;align-items:center;gap:10px}header{background:white;border-bottom:1px solid #e0e7f1;padding:10px 4%;font-size:14px}header b{font-size:18px;letter-spacing:-.6px}svg{vertical-align:middle}i{flex:1}.blue,#guide,.on{color:#0067d5}.on{background:#e5f1ff}main{max-width:1220px;margin:auto;padding:0 24px 30px}nav{margin:15px 0;justify-content:space-between}nav button{flex:1}nav small{font:600 12px monospace;margin-right:9px;opacity:.75}.chassis{padding:16px 25px 20px;position:relative;background:linear-gradient(168deg,#eff3f7,#c8d1da 80%);border:1px solid #acb9c5;border-bottom:5px solid #8b9aaa;border-radius:20px;box-shadow:0 16px 21px -15px #132f5166,inset 0 2px 3px white;gap:21px;align-items:stretch}.chassis:before,.chassis:after{content:"";background:linear-gradient(90deg,#214d71,#3578a0,#174766);width:12px;position:absolute;top:7%;bottom:7%;border-radius:8px;box-shadow:0 3px 4px #1235}.chassis:before{left:-4px}.chassis:after{right:-4px}.console{flex:1;min-width:0;display:flex;flex-direction:column}.brand,.keys small{color:#37516c;font:bold 11px/2.2 system-ui;letter-spacing:1.4px}.brand{display:flex;gap:12px;margin-bottom:6px}.scope{background:#101d2a;padding:10px;border:5px solid #405365;border-radius:10px;box-shadow:inset 0 3px 7px #0009,0 2px #fff;flex:1;align-items:stretch;color:#e9f4fa;font:13px/1.5 Consolas,monospace}.plot{min-width:0;flex:1;display:flex;flex-direction:column}#status,#scale,.readout{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}#status{color:#70defe;padding-bottom:5px;border-bottom:1px solid #526477}.readout{margin:8px 0;background:#1e3043;padding:8px;align-items:center}.readout strong{font-size:clamp(16px,1.7vw,25px);font-weight:500;color:#ffdc54}.readout span{color:#9facbe}.plotbox{position:relative;flex:1;min-height:230px}canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;touch-action:pan-y}#scale{padding:6px 0;color:#c6d6e7}#soft{width:115px;display:grid;grid-template-rows:repeat(6,1fr);gap:4px}#soft button{background:linear-gradient(#38526b,#253f58);border:1px solid #4a627b;border-radius:4px;padding:3px;font:600 13px/1.25 system-ui;color:white}#soft button:hover,#soft .active{background:#0569b4;border-color:#58caff}.keys{width:23%;min-width:220px;display:flex;flex-direction:column;justify-content:space-between}.bank{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:3px 0 10px}.keys button{padding:0 3px;min-height:38px;color:#1e3347;border-radius:6px;font:bold 12px/1.12 Arial;background:linear-gradient(#fff,#e0e6ec);box-shadow:0 2px 0 #8392a1,0 3px 4px #10203a55,inset 0 1px 2px white}.keys button:hover,.keys .selected{color:#004f98;box-shadow:inset 0 0 0 2px #0889df,0 2px 2px #42657b}.keys button:active{transform:translateY(2px)}.keys .run{background:linear-gradient(#337da6,#195280);color:white}.tune{justify-content:space-evenly;margin:10px 0}.keys .dial{border-radius:100%;width:100px;height:100px;background:radial-gradient(circle at 40% 40%,#627282 0,#344250 52%,transparent 53%),repeating-conic-gradient(#222e38 0 2deg,#465569 3deg 5deg);box-shadow:0 5px 7px #15293c88,inset 0 2px 2px #a0b2bf;border:3px solid #485663;touch-action:none;cursor:grab}.dial:before{content:"";display:block;background:#e1eff8;width:4px;height:14px;margin:-65% auto 0;border-radius:4px}.tune button:not(.dial){width:40px;font-size:20px}.belt{border-top:1px solid #aab7c5;padding-top:11px;font:600 11px Arial;letter-spacing:1px}.jack{width:36px;height:36px;border-radius:50%;background:radial-gradient(#322d2a 9%,#b89550 11% 16%,#f0ebe4 18% 37%,#544d4b 39% 45%,#999 46%,#fff 64%,#808890 68%);box-shadow:0 2px 4px #1435}.led{display:inline-block;width:9px;height:9px;border-radius:50%;background:#27ad8a;box-shadow:0 0 5px #00ad98}.lesson,#detail{border:1px solid #e0e7ef;border-radius:16px;background:white;padding:16px 20px;margin-top:18px}.lesson b{display:block;margin-bottom:3px}.muted,small{color:#566c83;font-size:13px}#go{background:#006fdf;color:white;min-width:130px}.wrap{flex-wrap:wrap}.chips button{background:#eff4f9;font:14px Consolas,monospace}.chips .on{box-shadow:inset 0 0 0 2px #0078e3}.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:12px}.controls label{display:grid;font-size:14px;gap:5px}.controls select{border:1px solid #cddae8;padding:6px;border-radius:7px;background:white}input{width:100%;margin:5px 0}.split{display:grid;grid-template-columns:30% 1fr;gap:24px;align-items:center}#detail:empty{display:none}h3{font-size:17px;margin:0 0 10px}p{margin:10px 0}.table{overflow:auto}table{width:100%;text-align:left;white-space:nowrap;border-collapse:collapse;font-size:14px}th,td{padding:9px;border-bottom:1px solid #dee6ef}dialog{width:min(600px,96vw);border:0;border-radius:20px;padding:24px;color:inherit}dialog::backdrop{background:#142b4559}dialog p{line-height:1.8}a{color:#0067d5}footer{margin-top:15px;text-align:center;color:#65758a;font-size:12px}
+@media(max-width:900px){main{padding:0 13px 24px}.chassis{padding:12px 16px;gap:10px}.keys{min-width:185px}#soft{width:85px}.bank{gap:5px}.keys button{font-size:11px}.scope{padding:6px;gap:5px;font-size:12px}.split{grid-template-columns:1fr}.split svg{max-height:134px}nav button{padding:7px 4px}}
+@media(max-width:740px){body{font-size:14px}header{padding:8px;gap:4px}header b{font-size:15px}header button{padding:7px;font-size:13px}header svg{width:24px}nav{margin:8px 0;gap:1px}nav button{font-size:12px;line-height:1.3}nav small{display:block;margin:0 0 2px}.chassis{display:block;border-radius:13px;padding:5px 7px 10px}.chassis:before,.chassis:after,.belt,.keys small,.brand i,.brand span{display:none}.brand{font-size:10px;margin:0 4px 4px}.scope{flex-direction:column;border:3px solid #405365;font-size:11px}.plotbox{min-height:clamp(164px,24vh,245px)}.readout{margin:4px 0;padding:4px}.readout strong{font-size:15px}#soft{width:auto;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto}#soft button{font-size:12px;min-height:36px}.keys{margin:8px 2px 0;width:auto;display:grid;grid-template-columns:1fr 1fr;gap:7px}.bank{margin:0;gap:5px}.keys button{font-size:10px;min-height:34px}.tune{margin:0;gap:3px}.keys .dial{height:47px;width:47px}.tune button:not(.dial){width:33px}.lesson,#detail{padding:12px;margin-top:12px}.lesson{flex-wrap:wrap}.lesson i{display:none}#go{flex:1}.muted{font-size:12px}.row{gap:6px}.controls{grid-template-columns:1fr 1fr}.chips button{padding:8px}.split{gap:8px}main{padding:0 7px 24px}}
+</style>
+<header><svg width="38" height="27" viewBox="0 0 38 27"><path d="M1 16Q8 -5 17 14T37 10" fill="none" stroke="#0677ff" stroke-width="2.6"/></svg><b>EMI Lab</b><i></i><button id="guide"></button><button id="reset">↺</button><button id="help" class="blue"></button><button id="lang"></button></header>
+<main><nav></nav>
+<div class="chassis"><div class="console"><div class="brand">EMI TEST RECEIVER <i></i><span>RX · 01 &nbsp; / &nbsp; SIMULATION</span></div>
+<div class="scope"><div class="plot"><div id="status"></div><div class="readout"></div><div class="plotbox"><canvas tabindex="0" aria-label="M1 spectrum"></canvas></div><div id="scale"></div></div><div id="soft"></div></div></div>
+<div class="keys"><small>CONFIGURATION</small><div class="bank"><button data-a="freq">FREQ</button><button data-a="bw">BW</button><button data-a="det">MEAS</button><button data-a="mark">MKR</button><button data-a="peak">PEAK</button><button data-a="list">LIST</button></div>
+<div class="tune"><button data-a="minus">−</button><button class="dial" aria-label="Tune"></button><button data-a="plus">+</button></div>
+<small>MEASUREMENT</small><div class="bank"><button class="run" data-a="single">RUN<br>SINGLE</button><button class="run" data-a="cont">RUN<br>CONT</button><button data-a="hold">HOLD</button></div>
+<div class="belt"><span class="led"></span> SIM <i></i>RF INPUT <span class="jack"></span></div></div></div>
+<section class="lesson row"><div id="hint" aria-live="polite"></div><i></i><button id="go"></button></section>
+<section id="detail"></section><footer></footer></main>
+<dialog><div class="row"><h3 id="heading"></h3><i></i><button id="close" aria-label="Close">✕</button></div><div id="tabs" class="row wrap"></div><div id="notes"></div></dialog>
+<script>
+'use strict'
+const $=s=>document.querySelector(s), el=id=>$('#'+id),fmt=(n,p=1)=>n.toFixed(p), clamp=(x,a,b)=>Math.max(a,Math.min(x,b))
+let en=false,guide=true,stage,mode,step,bw,dwell,hz,f,angle,height,pol,det,list,results,trace,peaks,notice,rotation,focus,t0,progress,scanCount,layer=0
+const T=(cn,eng)=>en?eng:cn, limit=48, rad=Math.PI/180
+// Synthetic carriers: MHz, field at optimum, azimuth, height, polarization, gated
+const sources=[[37.21,39,180,2,0,0],[48.026,54,90,2.5,1,0],[60.01,42,270,1.5,0,0],[72.065,59,135,3,0,1],[83.98,41,0,2,1,0],[96.02,52,225,2,0,0],[108.008,40,45,1,1,0],[118.99,46,315,1.5,0,1],[126.024,38,0,3,0,0]]
+function reset(){
+ stage=0;mode='CONT';step=50;bw=120;dwell=200;hz=20;angle=0;height=1;pol=0;det=0;f=72.05;list=[];results=[];notice='';rotation=0;focus='freq';progress=0;t0=performance.now();scanCount=1;build();render()
+}
+function nearest(x){return sources.reduce((a,b)=>Math.abs(b[0]-x)<Math.abs(a[0]-x)?b:a)}
+function field(x,ref=false){
+ const [center,level,az,h,p]=nearest(x),a=ref?0:angle,y=ref?1:height,v=ref?0:pol
+ const floor=18+2*Math.sin(x*32)+2*Math.cos(x*19)+2*Math.sin(x*217)+1.7*Math.sin(x*73)
+ return Math.max(floor,level-3*(1-Math.cos((a-az)*rad))-1.6*Math.abs(h-y)-(v==p?0:5)-6*((x-center)*2000/bw)**2)
+}
+// Periodic 2 ms gate. Illustrative envelope, zero initial charge, first pulse at t=0.
+function detectors(x){
+ let pk=field(x)
+ if(!nearest(x)[5] || Math.abs(nearest(x)[0]-x)>.35)return [pk,pk,pk]
+ let q=0,top=0,on=0
+ for(let t=0;t<dwell;t+=1000/hz){
+  let pulse=Math.min(2,dwell-t);on+=pulse;q=1-(1-q)*Math.exp(-pulse/5);top=Math.max(top,q);q*=Math.exp(-(1000/hz-pulse)/120)
+ }
+ return [pk,pk+20*Math.log10(top),pk+20*Math.log10(on/dwell)]
+}
+function build(){
+ trace=Array.from({length:100000/step+1},(_,i)=>{let x=30+i*step/1000;return [x,field(x,true)]})
+ peaks=trace.filter((v,i)=>v[1]>=30&&v[1]>trace[i-1]?.[1]&&v[1]>=trace[i+1]?.[1]).sort((a,b)=>b[1]-a[1])
+}
+function match(x,y){return Math.abs(x-y)<.151}
+function idx(x=f){return list.findIndex(v=>match(v,x))}
+function done(x){return results.find(r=>match(r.x,x))}
+function missed(){return peaks.filter(p=>p[1]>=limit-10&&idx(p[0])<0)}
+function select(x){f=clamp(+x.toFixed(3),30,130);notice='';focus='freq'}
+function tune(n){
+ rotation+=n*15
+ if(focus==='angle')angle=(angle+n*5+360)%360
+ else if(focus==='height')height=clamp(+(height+n*.1).toFixed(1),1,4)
+ else select(f+n*(stage>=2?.001:step/1000))
+ notice='';update()
+}
+function search(local=false){
+ if(local){let base=f,best=f;for(let i=-150;i<=150;i++){let x=clamp(base+i*.001,30,130);if(field(x)>field(best))best=x}select(best)}
+ else if(peaks.length)select(peaks[0][0])
+}
+function stop(){mode='HOLD';progress=1}
+function jump(n){focus='freq';notice='';if(n>0&&!scanCount){notice=T('先完成一轮扫描。','Finish a sweep first.');update();return}stage=n;if(n>0)stop();if(n===2&&list.length&&idx()<0)select(list.find(x=>!done(x))??list[0]);render()}
+function record(){
+ if(idx()<0){notice=T('先把当前频点加入列表。','Add this frequency to the list first.');return}
+ const [pk,qp,av]=detectors(f)
+ results=results.filter(r=>!match(r.x,f))
+ results.push({x:f,pk,qp,av,angle,height,pol,hz,dwell})
+ const next=list.find(x=>!done(x))
+ if(next!==undefined){select(next);if(guide)stage=2;notice=T('已记录。请对下一个频点重新追峰。','Saved. Maximize the next frequency.')}
+ else jump(4)
+}
+
+const menus=[
+ ['single','cont','hold','bw','step','reduce'],
+ ['peak','next','add','remove','reduce','max'],
+ ['fine','angle','height','pol','opt','final'],
+ ['pk','qp','av','time','rate','measure'],
+ ['list','max','final','measure','export','restart']]
+function action(a){
+ notice=''
+ switch(a){
+ case 'restart': reset();return
+ case 'single':case 'cont':stage=0;angle=0;height=1;pol=0;focus='freq';mode=a.toUpperCase();progress=0;t0=performance.now();scanCount=0;break
+ case 'hold':if(stage===0){mode=mode==='HOLD'?'CONT':'HOLD';if(mode==='CONT'&&progress===1)progress=0;t0=performance.now()-progress*4300}break
+ case 'freq':focus='freq';break
+ case 'bw':case 'step':{
+  if((list.length||results.length)&&!confirm(T('更改扫描设置将清空选点与精测记录，继续吗？','Changing scan settings clears the list and results. Continue?')))return
+  if(a==='bw')bw=bw===120?60:120;else step=step===50?200:step===200?25:50
+  list=[];results=[];build();action('single');return}
+ case 'det':case 'final':jump(3);return
+ case 'mark':case 'list':jump(1);return
+ case 'peak':if(stage===0){jump(1);if(stage===0)return}search(stage>=2);break
+ case 'reduce':if(!scanCount){notice=T('等本轮扫描结束，再提取候选点。','Finish one scan first.');break}
+ for(let p of missed())list.push(p[0]);list.sort((a,b)=>a-b);if(list.length)select(list[0]);jump(1);return
+ case 'next':if(peaks.length)select(peaks[(peaks.findIndex(p=>match(p[0],f))+1)%peaks.length][0]);break
+ case 'add':if(idx()<0){list.push(f);list.sort((a,b)=>a-b)}else notice=T('该点已在列表内。','Already listed.');break
+ case 'remove':if(idx()>=0){list.splice(idx(),1);results=results.filter(r=>!match(r.x,f))}else notice=T('先选中要移除的点。','Select a listed frequency.');break
+ case 'max':jump(2);return
+ case 'fine':search(true);break
+ case 'angle':case 'height':focus=a;break
+ case 'pol':pol=1-pol;break
+ case 'opt':{
+  search(true);let best=-Infinity,b
+  for(let p=0;p<2;p++)for(let a=0;a<360;a+=5)for(let h=1;h<=4;h+=.1){angle=a;height=+h.toFixed(1);pol=p;let v=field(f);if(v>best){best=v;b=[angle,height,pol]}}
+  ;[angle,height,pol]=b;notice=T('已遍历模型网格。比较当前值和预扫值。','Grid searched. Compare live and scan levels.');break}
+ case 'pk':case 'qp':case 'av':det=['pk','qp','av'].indexOf(a);break
+ case 'time':dwell=cycle(times,dwell);break
+ case 'rate':hz=cycle(rates,hz);break
+ case 'measure':record();break
+ case 'minus':case 'plus':tune(a==='plus'?1:-1);return
+ case 'export':save();break
+ }
+ render()
+}
+const times=[20,50,200,500,1000],rates=[2,10,20,50,100,250],cycle=(arr,x)=>arr[(arr.indexOf(x)+1)%arr.length]
+function labels(){return {single:'Run Single',cont:'Run Cont',hold:mode==='HOLD'?T('继续','Resume'):T('暂停','Hold'),bw:'RBW '+bw+' kHz',step:'Step '+step+' kHz',reduce:T('自动选点','Reduce'),peak:'Peak Search',next:'Next Peak',add:T('＋ 加入 M1','Add M1'),remove:T('移除 M1','Remove M1'),max:T('布置追峰','Maximize'),fine:T('局部寻峰','Fine Peak'),angle:T('转台角度','Azimuth'),height:T('天线高度','Height'),pol:T('极化','Pol.')+' '+(pol?'V':'H'),opt:T('自动追峰','Auto Max'),final:T('交互精测','Final Meas'),pk:'MaxPeak',qp:'Quasipeak',av:'Average',time:dwell+' ms',rate:hz+' Hz',measure:T('测量并记录','Measure'),list:'Peak List',export:T('导出 CSV','Export CSV'),restart:T('复位重试','Preset')}}
+function render(){
+ document.documentElement.lang=en?'en':'zh-CN'
+ el('guide').textContent=guide?T('引导中','Guided'):T('自由练习','Free')
+ el('guide').className=guide?'on':''
+ el('lang').textContent=en?'中文':'EN';el('reset').title=T('复位','Preset')
+ el('help').textContent=T('组件解说','Learn')
+ $('nav').innerHTML=T(['预扫描','选点','追峰','精测','复核'],['Prescan','Peak list','Maximize','Final','Review']).map((s,i)=>'<button data-n="'+i+'" class="'+(i===stage?'on':'')+'"><small>0'+(i+1)+'</small>'+s+'</button>').join('')
+ $('footer').textContent=T('离线仿真 · 训练线 48 dBµV/m 仅用于练习 · 无真实仪器连接','Offline simulation · 48 dBµV/m is a training line only · No hardware')
+ el('soft').innerHTML=menus[stage].map(a=>'<button data-a="'+a+'">'+labels()[a]+'</button>').join('')
+ update()
+}
+function update(){
+ const values=detectors(f),d=stage===3?det:0,v=stage<2?field(f,true):values[d]
+ el('status').innerHTML='<b>RECEIVER · '+(stage<2?mode:['MAX','FINAL','REVIEW'][stage-2])+'</b><span>RBW '+bw+' kHz</span><span>'+(stage<2?'Step '+step+' kHz':angle+'° / '+height+' m / '+(pol?'V':'H'))+'</span>'
+ $('.readout').innerHTML='<strong>M1 '+fmt(f,3)+' MHz</strong><strong>'+['PK','QP','AV'][d]+' '+fmt(v)+' <small style="color:inherit">dBµV/m</small></strong>'
+ if(!scanCount&&progress<(f-30)/100) document.querySelector(".readout strong:last-child").textContent='PK — dBµV/m';el('scale').innerHTML='<span>30 MHz</span><span style="color:#ffdc54">PK · '+T('预扫','Scan')+'</span><span style="color:#ff9393">'+T('练习线','Ref')+' 48</span><span>130 MHz</span>'
+ $('.dial').style.transform='rotate('+rotation+'deg)'
+ document.querySelectorAll('[data-a]').forEach(b=>{let a=b.dataset.a;b.classList.toggle(b.closest('#soft')?'active':'selected',a===focus||a===['pk','qp','av'][det]||a===mode.toLowerCase()||(stage===3&&a==='det')||(stage===1&&a==='list'))})
+ const miss=missed().length,remain=list.filter(x=>!done(x)).length
+ let line=T(['观察黄色 PK 轨迹，提取靠近练习线的峰。','点击谱峰或用 Next Peak 切换，增删候选点。','先局部寻峰，再调转台、高度和极化。','切换检波器，按 Measure 记录三种读数。','逐点查看配置和读数，检查有无漏测。'],['Watch the PK trace. Reduce peaks near the training line.','Tap a peak or use Next Peak. Add or remove M1.','Fine-tune, then adjust angle, height and polarization.','Switch detectors. Measure saves all three readings.','Review each setup and check coverage.'])[stage]
+ let msg=T(['教学片段 30–130 MHz。试试把步进切到 200 kHz，观察漏峰。','筛选阈值为练习线下 10 dB。同一候选点附近 ±150 kHz 合并。','蓝点为实时 PK。先试着手调，再按自动追峰校对。','72 MHz 附近为脉冲源。改变重复率后再比较 QP 与 PK。','记录保留当时的设置。重新选择频点可覆盖旧读数。'],['30–130 MHz exercise. Try a 200 kHz step and check for missed peaks.','Selection threshold is 10 dB below reference. Points within 150 kHz merge.','Blue dot shows live PK. Try manual adjustment before Auto Max.','Try the pulsed source near 72 MHz. Vary repetition rate and compare QP with PK.','Records preserve settings. Remeasuring a point replaces its data.'])[stage]
+ if(stage&&miss)msg=T('尚有 '+miss+' 个预扫候选点未选。','Missing '+miss+' prescan candidates. ')+msg
+ el('hint').innerHTML='<b>'+(guide?line:T('自由练习','Free practice'))+'</b><div class="muted">'+(notice||(guide?msg:T('旋钮控制','Knob controls')+' · '+(labels()[focus]||'M1')) )+'</div>'
+ const a=['reduce',!list.length?'add':'max','final',idx()<0?'add':'measure',remain?'max':miss?'reduce':'restart'][stage]
+ el('go').disabled=stage===0&&!scanCount;el('go').dataset.a=a;el('go').textContent=labels()[a]+' →'
+ let out=''
+ if(stage>0){
+ out='<div class="row wrap chips"><b>Peak List · '+list.length+'</b>'+list.map(x=>'<button data-x="'+x+'" class="'+(match(x,f)?'on':'')+'">'+(done(x)?'✓ ':'')+fmt(x,3)+'</button>').join('')+'<small>MHz · '+T('待测 ','Pending ')+remain+'</small></div>'
+ }
+ if(stage===2)out+='<div class="split">'+scene()+'<div><p>'+T('旋钮控制','Knob')+' · '+(labels()[focus]||'M1')+'　'+T('预扫参考','Scan ref.')+' '+fmt(field(idx()<0?f:list[idx()],true))+' dBµV/m</p><div class="controls">'+slider('angle',T('方位','Angle'),angle,0,355,5,'°')+slider('height',T('天线','Height'),height,1,4,.1,' m')+'<button class="on" data-a="pol">'+labels().pol+'</button></div></div></div>'
+ if(stage===3){
+ let pulsed=nearest(f)[5]&&Math.abs(nearest(f)[0]-f)<=.35
+ out+='<p>'+T('包络模型','Envelope model')+' · '+(pulsed?T('脉冲','Pulsed'):T('稳态，重复率不影响读数','Steady, rate has no effect'))+' · '+T('仿真','Simulated')+'</p><div class="controls">'+values.map((v,i)=>'<button data-a="'+['pk','qp','av'][i]+'" class="'+(i===det?'on':'')+'">'+['PK','QP','AV'][i]+' '+fmt(v)+'<div style="margin-top:6px;height:5px;background:#dce7f4"><div style="width:'+clamp(v/70*100,0,100)+'%;height:100%;background:#087af1"></div></div></button>').join('')+pick('time',T('测量时间','Dwell'),times,dwell,'ms')+pick('rate',T('重复率','Rate'),rates,hz,'Hz')+'</div><p class="muted">'+T('场强 = 接收机读数 + 天线系数 + 线损 − 前放增益。以下为练习用固定修正量。','Field = receiver + antenna factor + cable loss − gain. Fixed exercise values.')+'<br>'+fmt(v-8)+' dBµV + 16 dB/m + 2 dB − 10 dB = '+fmt(v)+' dBµV/m</p>'
+ }
+ if(stage===4)out+=review()
+ if(!el('detail').querySelector('input:active'))el('detail').innerHTML=out;else el('detail').querySelector('svg').outerHTML=scene()
+ draw()
+}
+function slider(id,l,x,min,max,s,u){return '<label>'+l+' <span>'+x+u+'</span><input type="range" data-range="'+id+'" min="'+min+'" max="'+max+'" step="'+s+'" value="'+x+'"></label>'}
+function pick(id,l,opts,x,u){return '<label>'+l+'<select data-opt="'+id+'">'+opts.map(v=>'<option value="'+v+'" '+(x===v?'selected':'')+'>'+v+' '+u+'</option>').join('')+'</select></label>'}
+function scene(){
+ let y=90-height*16
+ return '<svg viewBox="0 0 300 135" width="100%" role="img" aria-label="EUT / antenna"><path d="M5 102L210 102L288 126H50Z" fill="#eef4fb"/><ellipse cx="77" cy="99" rx="55" ry="19" fill="#d0dfef" stroke="#718dae"/><path stroke="#006be4" stroke-width="3" d="M77 99l'+50*Math.sin(angle*rad)+' '+(-16*Math.cos(angle*rad))+'"/><path d="M54 88V55H95V88Z" fill="#a1b6cf"/><path d="M54 55L68 46H109L95 55Z" fill="#cddbea"/><path d="M95 55L109 46V79L95 88Z" fill="#738daa"/><text x="61" y="75" font-size="13">EUT</text><path d="M110 64L239 '+y+'" stroke="#0071ef" stroke-dasharray="5 4"><animate attributeName="stroke-dashoffset" from="18" to="0" dur=".9s" repeatCount="indefinite"/></path><path d="M256 10V111M235 111H277" stroke="#718199" stroke-width="6"/><g transform="translate(237 '+y+')"><path d="M-32 0H19" stroke="#556677" stroke-width="4"/><path d="M-18 -20V20M-6 -13V13M6 -8V8" transform="rotate('+(pol?0:60)+')" stroke="#0473d6" stroke-width="3"/></g></svg>'
+}
+function rows(){return [['MHz','PK','QP*','AV*','48 − QP*','°','m','Pol','ms','Hz','RBW kHz','Step kHz'],...results.map(r=>[fmt(r.x,3),fmt(r.pk),fmt(r.qp),fmt(r.av),fmt(limit-r.qp),r.angle,r.height,r.pol?'V':'H',r.dwell,r.hz,bw,step])]}
+function review(){return '<p>'+T('已记录 ','Saved ')+results.length+' / '+list.length+'　dBµV/m</p><div class="table"><table>'+rows().map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div><p class="muted">'+T('* 教学检波。48 − QP 为与练习线的差值（dB），负值表示高于练习线。此处不作合规判定。','* Teaching detectors. Negative margin (dB) means above the exercise line. No compliance verdict.')+'</p>'}
+function save(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['Simulation only / dBuV per m / margin in dB\r\n'+rows().map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='emi-simulation.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+
+const canvas=$('canvas'),ctx=canvas.getContext('2d')
+function draw(){
+ let w=canvas.clientWidth,h=canvas.clientHeight,r=Math.min(2,devicePixelRatio)
+ if(w<50||h<40)return
+ if(canvas.width!==Math.round(w*r)||canvas.height!==Math.round(h*r)){canvas.width=Math.round(w*r);canvas.height=Math.round(h*r)}
+ const W=w-43,H=h-24,X=x=>29+(x-30)*W/100,Y=v=>5+(70-v)*H/70
+ ctx.setTransform(r,0,0,r,0,0);ctx.clearRect(0,0,w,h);ctx.font='11px Consolas,monospace'
+ function line(x,y,a,b,c){ctx.strokeStyle=c;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()}
+ function dot(x,y,c,size){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,size,0,7);ctx.fill()}
+ ctx.fillStyle='#adc1d2'
+ for(let i=0;i<=70;i+=10){line(29,Y(i),w-14,Y(i),'#32465b');ctx.fillText(i,5,Y(i)+4)}
+ for(let i=30;i<=130;i+=10){line(X(i),5,X(i),5+H,'#32465b');if(w>430||i%20===10)ctx.fillText(i,X(i)-8,h-3)}
+ line(29,Y(limit),w-14,Y(limit),'#ff7b76')
+ ctx.lineWidth=1.25
+ function curve(n,c){ctx.strokeStyle=c;ctx.beginPath();for(let i=0;i<n;i++)ctx.lineTo(X(trace[i][0]),Y(trace[i][1]));ctx.stroke()}
+ if(progress<1&&scanCount)curve(trace.length,'#998655')
+ curve(Math.floor(trace.length*progress),'#ffdb40')
+ if(progress<1)line(29+W*progress,5,29+W*progress,H+5,'#f8f7be')
+ for(let x of list)dot(X(x),Y(field(x,true)),done(x)?'#71edb6':'#ffb249',4)
+ if(!scanCount&&progress<(f-30)/100)return;let x=X(f),y=Y(stage<2?field(f,true):detectors(f)[stage===3?det:0])
+ ctx.setLineDash([3,3]);line(x,5,x,H+5,'#78dfff');ctx.setLineDash([])
+ dot(x,clamp(y,5,H+5),'#72e2ff',4);ctx.fillText('M1',Math.min(w-20,x+4),Math.max(12,Math.min(y-8,H-4)))
+}
+let last=0
+function tick(now){if(mode!=='HOLD'&&now-last>40&&!document.hidden){
+ last=now;progress=(now-t0)/4300
+ if(!scanCount&&progress>=(f-30)/100&&document.querySelector(".readout strong:last-child").textContent.includes('—'))update();if(progress>=1){notice='';scanCount++;if(mode==='CONT'){t0=now;progress=0}else stop();render()}else draw()
+}requestAnimationFrame(tick)}
+new ResizeObserver(draw).observe(canvas)
+canvas.onclick=e=>{
+ let x=30+100*clamp((e.clientX-canvas.getBoundingClientRect().left-29)/(canvas.clientWidth-43),0,1)
+ let p=peaks.find(p=>Math.abs(p[0]-x)<Math.min(2,900/canvas.clientWidth))
+ select(p?p[0]:30+Math.round((x-30)*1000/step)*step/1000);update()
+}
+canvas.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();tune(e.key==='ArrowRight'?1:-1)}}
+let dial=$('.dial'),start=null
+dial.onwheel=e=>{e.preventDefault();tune(e.deltaY>0?-1:1)}
+dial.onpointerdown=e=>{start=e.clientX-e.clientY;dial.setPointerCapture(e.pointerId)}
+dial.onpointermove=e=>{if(start===null)return;let n=Math.trunc((e.clientX-e.clientY-start)/6);if(n){tune(n);start+=n*6}}
+dial.onlostpointercapture=()=>start=null
+dial.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();tune(['ArrowRight','ArrowUp'].includes(e.key)?1:-1)}}
+dial.onclick=e=>{if(e.detail===0)tune(1)}
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return
+ if(b.dataset.a)action(b.dataset.a)
+ if(b.dataset.n)jump(+b.dataset.n)
+ if(b.dataset.x){select(+b.dataset.x);if(stage===4)jump(2);else update()}
+ if(b.dataset.l){layer=+b.dataset.l;learn()}
+})
+document.oninput=e=>{
+ let b=e.target;if(!b.dataset.range)return
+ focus=b.dataset.range;let val=+b.value
+ if(focus==='angle')angle=val;else height=val
+ b.previousElementSibling.textContent=val+(focus==='angle'?'°':' m')
+ notice='';update()
+}
+document.onchange=e=>{
+ let k=e.target.dataset.opt
+ if(k){if(k==='time')dwell=+e.target.value;else hz=+e.target.value;notice='';render()}
+}
+el('lang').onclick=()=>{en=!en;notice='';render()}
+el('guide').onclick=()=>{guide=!guide;notice='';render()}
+el('reset').onclick=reset
+el('help').onclick=()=>{learn();$('dialog').showModal()}
+el('close').onclick=()=>$('dialog').close()
+function learn(){
+ el('heading').textContent=T('接收机 · 组件解说','Receiver guide')
+ el('tabs').innerHTML=T(['L1 入门','L2 操作','L3 原理','L4 排查'],['L1 Start','L2 Controls','L3 Physics','L4 Debug']).map((x,i)=>'<button class="'+(i===layer?'on':'')+'" data-l="'+i+'">'+x+'</button>').join('')
+ let cn=[
+ ['先找可疑频率','假设一台监护仪在显示刷新时出现脉冲骚扰。先看黄色 PK 预扫，再用自动选点缩小范围。练习数据为合成信号。','别只看最高峰','点列表里的 72 MHz 附近信号，追峰后精测。再试 96 MHz 附近的连续信号。哪个峰的 QP 更接近 PK？','完成一轮','每个候选点分别追峰、精测并记录。点复核查看表格。蓝点是当前读数，黄色曲线始终保留初始水平极化、0°、1 m 的预扫。'],
+ ['实体键与软键','RUN SINGLE 扫一次，RUN CONT 循环。HOLD 暂停或继续预扫。MKR 或 LIST 进入选点，PEAK 找最强候选峰，MEAS 进入精测。屏幕旁的软键随任务变化。','手动保留一个峰','点曲线吸附附近峰，用 Next Peak 逐个查看，再按加入 M1。自动选点只补入本轮 ≥38 dBµV/m 的峰。列表内近邻合并仅为训练规则。','追峰分两步','局部寻峰在 ±150 kHz 内以 1 kHz 搜索，再改变方位、高度和极化。旋钮可拖动、滚轮或方向键调节，± 同效。点 FREQ 回到频率。自动追峰遍历模拟网格，实际布置按所用方法确定。'],
+ ['通俗理解','PK 像记录最高水位。QP 像有泄水孔的水桶，连续来水时容易蓄高。AV 看整段平均。相同峰值下，把 72 MHz 的重复率从 2 Hz 调到 100 Hz，看哪一项变化最小。','物理机制','RBW 影响频率选择性，步进决定采样位置。宽步进可能跨过窄峰。预扫用简化频响和可捕获的脉冲峰，不模拟随机漏捕。精测的 2 ms 脉冲从窗口起点开始，QP 用 5 ms 充电和 120 ms 放电的包络最高值，AV 为线性包络均值再转 dB。时间常数是教学假设，未实现标准仪表加权和 IF 链。','技术依据','ESR 手册 v13 图 4-1、§7.2.5、§10.1.4–5（118–121 页）、§10.1.7（126 页起）。频点缩减后逐点精测。训练面板合并了部分菜单，外部场地控制单列为练习。限值须核对产品、频段、距离、检波器和版本。'],
+ ['峰消失了？','用 200 kHz 步进和 60 kHz RBW 重扫。检查 72 MHz 附近，再把步进缩到 25 kHz。列表查漏只能发现采到的峰，不能证明频段已覆盖。','PK 高于练习线？','不要直接下结论。检查单位、天线系数、损耗和增益是否重复修正。切换到适用检波器，复核工作状态、环境本底及几何最大化。','QP 不稳定？','先固定布置和频率。改变测量时间、重复率，记录观察条件。仿真中只改变一个变量，再比较连续信号。实际排查需复现工作周期并保留原始数据。']]
+ let eng=[
+ ['Start with the spectrum','A synthetic monitor emits pulses during screen refresh. Watch the yellow PK sweep and reduce the list.','Compare two peaks','Maximize and measure the pulsed source near 72 MHz and the steady one near 96 MHz. Which has QP closer to PK?','Finish a round','Maximize and save each candidate. Review the table. Blue is live. Yellow retains the initial H, 0°, 1 m scan.'],
+ ['Hardkeys and softkeys','RUN SINGLE sweeps once. RUN CONT repeats. HOLD pauses the scan. MKR and LIST open selection. PEAK finds the strongest candidate. MEAS opens final measurement. Softkeys follow context.','Build a list','Tap near a peak or use Next Peak. Add M1. Reduce adds scanned peaks at or above 38 dBµV/m. Nearby entries merge for training.','Two kinds of search','Fine Peak searches ±150 kHz in 1 kHz steps. Adjust azimuth, height and polarization. Drag the knob, scroll, use arrows or ±. FREQ restores tuning. Auto Max searches a simulated grid.'],
+ ['Intuition','PK remembers the crest. QP acts like a leaking bucket. AV averages the envelope. Near 72 MHz, change 2 Hz to 100 Hz. Which reading changes least?','Mechanism','RBW sets selectivity. Coarse steps can skip peaks. Prescan assumes captured bursts. Final uses 2 ms pulses starting at zero time. QP uses the maximum of a teaching envelope with 5 ms charge and 120 ms discharge. AV averages linear amplitude before conversion to dB. No standardized meter weighting or IF chain.','Basis','ESR manual v13 Fig. 4-1, §7.2.5, §10.1.4–5 pp.118–121 and §10.1.7 from p.126. Measure listed frequencies individually. Menus are condensed. Site controls are simulated. Check product, band, distance, detector and applicable edition before selecting limits.'],
+ ['Missing peak','Try a 200 kHz step and 60 kHz RBW. Check near 72 MHz again at 25 kHz steps. The list cannot detect missed samples.','High PK','Verify units and corrections. Check detector, operating state, background and geometry before interpreting levels.','Unstable QP','Keep geometry fixed. Vary time or repetition rate separately. Compare a steady signal. Reproduce operating cycles and preserve original data.']]
+ let parts=T(cn,eng)[layer]
+ el('notes').innerHTML=parts.map((x,i)=>i%2?'<p>'+x+'</p>':'<h3>'+x+'</h3>').join('')+'<a target="_blank" rel="noopener" href="https://scdn.rohde-schwarz.com/ur/pws/dl_downloads/dl_common_library/dl_manuals/dl_user_manual/ESR_UserManual_en_13.pdf#page=120">R&amp;S ESR · 1175.7068.02 v13 ↗</a>'
+}
+reset();requestAnimationFrame(tick)
+</script></html>
+
+
+

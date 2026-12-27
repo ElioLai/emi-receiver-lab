@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>EMI Lab | ESR 接收机上机对照卡</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@page{size:A4 portrait;margin:0}
+*{box-sizing:border-box}
+body{background:#eef3f9;color:#172f49;font:14px/1.53 "Microsoft YaHei",Arial,sans-serif;margin:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+main{max-width:210mm;margin:0 auto;padding:8.5mm 11mm;background:white}
+.top{display:flex;align-items:center;font:700 13px Arial;letter-spacing:1.3px;color:#0069d5;justify-content:space-between}
+.top span{font-weight:500;font-size:12px;letter-spacing:0;color:#586c82}
+h1{font-size:28px;line-height:1.35;letter-spacing:-.7px;margin:7px 0 4px}
+.sub{color:#344e6a;font-size:13px}
+figure{margin:12px 0 8px}
+img{display:block;width:81%;height:auto;margin:auto}
+figcaption{display:flex;justify-content:space-between;gap:9px;margin:9px 0;font-size:12px;color:#3e5872}
+b,strong{color:#142d4b}
+h2{font-size:17px;line-height:1.4;margin:15px 0 6px}
+table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.45}
+td,th{border-bottom:1px solid #dce4ec;text-align:left;padding:5px 7px}
+td:first-child{width:14%;white-space:nowrap;font-weight:bold;color:#085ebc}
+td:nth-child(2){font:600 13.25px/1.48 Arial,sans-serif;width:40%;color:#15324f}
+th{font-size:12px;color:#496079;background:#edf3fa}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:8px}
+.grid div{border-top:2px solid #237bea;background:#f2f7fc;padding:9px 10px;font-size:12px}
+.grid b{display:block;margin-bottom:4px;font:700 13px/1.35 "Microsoft YaHei",Arial}
+p{margin:6px 0;font-size:13px}
+.end{border-top:1px solid #bfcfe1;margin-top:15px;padding-top:10px}
+.refs{display:flex;justify-content:space-between;font-size:11px;margin-top:9px;color:#5e738c}
+a{text-decoration:none;color:#145d9e}
+@media screen and (max-width:670px){
+ main{padding:16px}
+ h1{font-size:24px}
+ .grid{grid-template-columns:1fr}
+ .grid div,.grid b,td:nth-child(2){font-size:13px}
+ .top,figcaption,.refs{flex-wrap:wrap}
+ td,th{padding:6px 3px}
+ td:nth-child(2){width:33%;overflow-wrap:anywhere}
+}
+</style>
+<main>
+<div class="top">EMI LAB　/　RECEIVER<span>新人训练　·　辐射发射　 /　 01</span></div>
+<h1>ESR 接收机上机对照卡</h1>
+<div class="sub">先在模拟器练一遍。实机前记录型号 __________　固件 __________　测试计划 ______________</div>
+<figure>
+<img src="__ILLUSTRATION__" alt="EMI Lab 自绘接收机训练面板">
+<figcaption><span><b>左</b>　模式、帮助和预设</span><span><b>中</b>　上方定频电平条，下方扫描迹线，右侧软键</span><span><b>右</b>　硬键、单位键与旋钮</span></figcaption>
+</figure>
+<h2>一轮练习，六次核对</h2>
+<table>
+<thead><tr><th>目标</th><th>面板操作</th><th>观察结果</th></tr></thead>
+<tbody>
+<tr><td>确认模式</td><td>MODE → Receiver<br>MEAS → Bargraph + Scan</td><td>TF 表示接收机调谐位置。M1 读取预扫迹线，两者的频率可能不同。</td></tr>
+<tr><td>预扫描</td><td>SWEEP → Edit Scan Table<br>RUN SINGLE</td><td>核对起止频率、步进、带宽和每点时间。步进过大可能漏峰。</td></tr>
+<tr><td>找峰调谐</td><td>[ MKR ➞ ] → Peak<br>MKR → Tune to Marker</td><td>第一步看 M1 移到峰上，第二步确认上方 Frequency 是否跟过去。</td></tr>
+<tr><td>候选筛选</td><td>MEAS → Test Automation<br>Peak Search → Peak List</td><td>检查数量、分段和余量。手动 Add to Peak List 采用当前接收机频率。</td></tr>
+<tr><td>追峰精测</td><td>Trace / Final Meas<br>Interactive Mode ON → Run Final Test</td><td>逐点微调频率，按计划核对方位、高度和极化，再按 Measure。</td></tr>
+<tr><td>复核来源</td><td>Final Peak List<br>Measure / Get Maxhold / Skip Frequency</td><td>依次对应新测、引用预扫最大值、跳过。后两项没有取得新的精测值。</td></tr>
+</tbody></table>
+<h2>同一信号，为什么读数会不同？</h2>
+<div class="grid">
+<div><b>PK · 窗口内最高包络</b>窗口内未出现脉冲，峰值也会漏掉。Max Hold 是跨轮保持。</div>
+<div><b>QP · 对脉冲重复加权</b>相同脉冲更密时，通常来不及充分放电。与 PK 没有固定差值。</div>
+<div><b>AV · 普通平均</b>先在线性域平均包络，再转 dB。不能替代规定的 CISPR Average。</div>
+</div>
+<p><strong>别改错时间。</strong> Scan Table 管每点驻留，MEAS 管电平条，Trace / Final Meas 管候选点精测。</p>
+<p><strong>别按错单位。</strong> 训练中输入 72.065 后按 MHz。频率字段的 ENTER 等效于 Hz。</p>
+<div class="end">
+<p>图为独立模拟器。实机按机型、固件和选件核对菜单。先由带教人员确认输入限制、保护、校准、场地和适用方法，再按实验室程序操作。练习频点和练习线不用于合规判定。</p>
+<div class="refs"><a href="https://scdn.rohde-schwarz.com/ur/pws/dl_downloads/dl_common_library/dl_manuals/dl_user_manual/ESR_UserManual_en_13.pdf#page=26">ESR User Manual 1175.7068.02 v13　§4.1 / §7.2 / §10.1-10.4</a><span>EMI Lab　·　培训参考　/　1</span></div>
+</div>
+</main></html>

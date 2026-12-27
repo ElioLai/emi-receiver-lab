@@ -1,0 +1,66 @@
+from verify import *
+import verify
+def task(browser,w,h):
+    with open_page(browser,w,h,w<800):
+        p=verify.p
+        key('practice:exam','test:hands','beginTrial')
+        check("trial.step===0")
+        key('FREQ')
+        enter('72.065','MHz')
+        check("trial.step===1")
+        key('SWEEP','auto:table','e:step')
+        enter('25','kHz')
+        key('RUN SINGLE')
+        wait("phase==='idle'")
+        check("trial.step===2")
+        key('MKR→','peak','MKR','tune')
+        check("trial.step===3")
+        key('MEAS','auto:over','auto:search','e:numPeaks')
+        enter('3','ENTER')
+        key('search')
+        check("trial.step===4")
+        key('auto:traces','runFinal')
+        check("trial.step===5")
+        key('FREQ')
+        enter('72.065','MHz')
+        key('ESC')
+        p.locator('[data-field=az]').press('Home')
+        for i in range(27):p.locator('[data-field=az]').press('ArrowRight')
+        for i in range(20):p.locator('[data-field=h]').press('ArrowRight')
+        check("s.site.az===135&&s.site.h===3")
+        key('measure')
+        wait('results.length===1')
+        check('trial.step===6 && trial.assisted===0')
+        shot('practical')
+        passed('PASS',w,'practical 6/6 / keypad / clean unassisted route / manual site controls')
+
+def keys_and_help(browser):
+    with open_page(browser,390,844,True):
+        p=verify.p
+        key('identify','BW')
+        check("id('reader').open && menu==='meas'")
+        key('close','expand')
+        check("expanded")
+        shot('touch')
+        key('MEAS','auto:over','auto:search')
+        shot('touch-search')
+        key('search','auto:traces')
+        shot('touch-traces')
+        key('e:finalTime')
+        enter('200','MHz')
+        check("s.finalTime===200")
+        key('ESC','expand')
+        key('learn')
+        for chapter in p.evaluate('Object.keys(chapters())'):
+            key('lesson:'+chapter,'depth:2')
+            check("id('reading').textContent.length>130")
+        key('close')
+        passed('PASS expanded mobile keyboard / explanation modal / 12 lessons')
+if __name__=='__main__':
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch(channel='chrome')
+        task(browser,1366,768)
+        task(browser,390,844)
+        keys_and_help(browser)
+        (out/'practice.txt').write_text('\n'.join(log),encoding='utf-8')
+        browser.close()

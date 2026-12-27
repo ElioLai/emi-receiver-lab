@@ -1,0 +1,2 @@
+PASS seven gating cases; max absolute QP envelope error vs numerical reference 6e-10
+PASS 200 rates bounded / 6 dB filter edge / manual peak list / independent optimum

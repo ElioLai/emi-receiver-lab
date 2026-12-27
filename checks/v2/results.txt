@@ -1,0 +1,13 @@
+Chrome 159.0.8154.58
+SHA256 9919d380eef4ec5845e9cd139c292906710e7977a21c1df669665a2abf4da47d
+Start 1366 768
+PASS 1366 768 mouse scan / markers / tune / selection / manual restore / mixed final / CSV / English / lessons
+Start 390 844
+PASS 390 844 touch scan / markers / tune / selection / manual restore / mixed final / CSV / English / lessons
+Start 768 1024
+PASS 768 1024 touch scan / markers / tune / selection / manual restore / mixed final / CSV / English / lessons
+Start 320 680
+PASS 320 680 touch scan / markers / tune / selection / manual restore / mixed final / CSV / English / lessons
+PASS keypad / knob / ESC / undo / RBW / step / missed peak / hold / stop / automation / pause / abort / automatic final
+PASS 2Hz / 200Hz [PK QP AV] [50.679, 35.716, 11.47] [50.679, 50.306, 22.72] steady input / phase / correction / 8 checks
+PASS local PWA offline reload and SWEEP

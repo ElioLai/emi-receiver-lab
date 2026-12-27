@@ -1,0 +1,45 @@
+*{box-sizing:border-box}
+:root{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#10263e;background:#f7f9fc;--muted:#536780;--blue:#0069db;--line:#dbe3ed}
+body{margin:0;min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;padding:8px 12px;cursor:pointer;border-radius:9px;font-weight:550;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #078bff!important;outline-offset:2px}
+button:disabled{opacity:.65;cursor:default}
+[hidden]{display:none!important}
+header.apphead,.logo,.tools,.segments,.tools button,.row{display:flex;align-items:center;gap:10px}
+.apphead{justify-content:space-between;padding:9px 3.35%;border-bottom:1px solid var(--line);background:#fff;font-size:14px;min-height:60px}
+.logo>svg{width:35px}
+.logo strong{letter-spacing:-.8px;font-size:20px;white-space:nowrap}
+#subtitle{font-size:14px;color:var(--muted);border-left:1px solid var(--line);padding-left:14px;margin-left:5px}
+.tools svg,.row svg,.segments svg,.blue svg,.plain svg{width:19px;height:19px;flex-shrink:0;vertical-align:middle}
+.tools{gap:3px;color:#314a65}
+.tools button{gap:7px}
+.segments{background:#eef2f7;padding:3px;gap:3px;border-radius:11px;color:#4b617a;font-size:14px}
+.segments button{border-radius:8px;padding:6px 18px}
+.segments .active{background:white;color:var(--blue);box-shadow:0 1px 5px #21385725}
+main{width:min(97%,1650px);margin:0 auto;padding:15px 0 12px}
+#front{width:min(100%,max(1110px,calc((100dvh - 204px)*2.18)))}
+#front.enlarge{width:min(100%,max(760px,calc((100dvh - 110px)*1.34)))}
+#coach,#bench{width:min(100%,1370px);margin:14px auto 0}
+#foot{text-align:center;color:#61758d;font-size:12px;line-height:1.55;padding:12px 0}
+#notice:not(:empty){position:fixed;top:68px;left:50%;transform:translateX(-50%);box-shadow:0 5px 19px #17253a20;background:#102b49ee;color:white;padding:10px 21px;border-radius:14px;z-index:30;font-size:14px;line-height:1.6;max-width:min(95vw,720px);width:max-content;pointer-events:none}
+@media(max-width:990px){
+ main{width:min(97%,660px);padding:9px 0}
+ #front{width:100%}
+ .apphead{padding:8px 2%;flex-wrap:wrap;font-size:13px;gap:5px}
+ .logo{gap:5px}
+ .logo strong{font-size:17px}
+ .logo svg{width:26px}
+ #subtitle{display:none}
+ .tools button{padding:6px;gap:4px}
+ .tools svg{width:17px;height:17px}
+ .segments{font-size:13px}
+ .segments button{padding:6px 13px}
+}
+@media(max-width:670px){
+ #practice{order:3;width:100%}
+ #practice button{flex:1}
+ #notice:not(:empty){top:7px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+

@@ -1,0 +1,3 @@
+PASS 1366 practical 6/6 / keypad / clean unassisted route / manual site controls
+PASS 390 practical 6/6 / keypad / clean unassisted route / manual site controls
+PASS expanded mobile keyboard / explanation modal / 12 lessons

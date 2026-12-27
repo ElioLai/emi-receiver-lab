@@ -1,0 +1,2267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f9fc">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./192.png"><title>EMI Lab · 测量接收机</title>
+<style>*{box-sizing:border-box}
+:root{font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#10263e;background:#f7f9fc;--muted:#536780;--blue:#0069db;--line:#dbe3ed}
+body{margin:0;min-height:100vh;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{border:0;background:none;padding:8px 12px;cursor:pointer;border-radius:9px;font-weight:550;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #078bff!important;outline-offset:2px}
+button:disabled{opacity:.65;cursor:default}
+[hidden]{display:none!important}
+header.apphead,.logo,.tools,.segments,.tools button,.row{display:flex;align-items:center;gap:10px}
+.apphead{justify-content:space-between;padding:9px 3.35%;border-bottom:1px solid var(--line);background:#fff;font-size:14px;min-height:60px}
+.logo>svg{width:35px}
+.logo strong{letter-spacing:-.8px;font-size:20px;white-space:nowrap}
+#subtitle{font-size:14px;color:var(--muted);border-left:1px solid var(--line);padding-left:14px;margin-left:5px}
+.tools svg,.row svg,.segments svg,.blue svg,.plain svg{width:19px;height:19px;flex-shrink:0;vertical-align:middle}
+.tools{gap:3px;color:#314a65}
+.tools button{gap:7px}
+.segments{background:#eef2f7;padding:3px;gap:3px;border-radius:11px;color:#4b617a;font-size:14px}
+.segments button{border-radius:8px;padding:6px 18px}
+.segments .active{background:white;color:var(--blue);box-shadow:0 1px 5px #21385725}
+main{width:min(97%,1650px);margin:0 auto;padding:15px 0 12px}
+#front{width:min(100%,max(1110px,calc((100dvh - 204px)*2.18)))}
+#front.enlarge{width:min(100%,max(760px,calc((100dvh - 110px)*1.34)))}
+#coach,#bench{width:min(100%,1370px);margin:14px auto 0}
+#foot{text-align:center;color:#61758d;font-size:12px;line-height:1.55;padding:12px 0}
+#notice:not(:empty){position:fixed;top:68px;left:50%;transform:translateX(-50%);box-shadow:0 5px 19px #17253a20;background:#102b49ee;color:white;padding:10px 21px;border-radius:14px;z-index:30;font-size:14px;line-height:1.6;max-width:min(95vw,720px);width:max-content;pointer-events:none}
+@media(max-width:990px){
+ main{width:min(97%,660px);padding:9px 0}
+ #front{width:100%}
+ .apphead{padding:8px 2%;flex-wrap:wrap;font-size:13px;gap:5px}
+ .logo{gap:5px}
+ .logo strong{font-size:17px}
+ .logo svg{width:26px}
+ #subtitle{display:none}
+ .tools button{padding:6px;gap:4px}
+ .tools svg{width:17px;height:17px}
+ .segments{font-size:13px}
+ .segments button{padding:6px 13px}
+}
+@media(max-width:670px){
+ #practice{order:3;width:100%}
+ #practice button{flex:1}
+ #notice:not(:empty){top:7px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Instrument geometry in percentages of an original front elevation */
+#front{container-type:inline-size;margin:auto;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.case{aspect-ratio:1512/692;position:relative;font:700 .81cqw/1 Arial,sans-serif;color:#232328}
+.case *{box-sizing:border-box}
+.skin,.feet,.handle,.bezel,.rail,.right{position:absolute}
+.skin{inset:.7% 5.7% 9.4%;border-radius:1.2cqw .8cqw .6cqw 1.2cqw;background:linear-gradient(90deg,#838688,#dfe0e0 1%,#ecebea 2.6%,#f7f6f3 15%,#f6f5f3 77%,#e1e0df 98%,#b4b4b3 99%,#7a7b7e);box-shadow:0 2px 2px #0008,inset 0 2px 4px #fffd,inset 0 -.45cqw .35cqw #10172736}
+.skin:after{position:absolute;content:"";inset:0;border-radius:inherit;background:linear-gradient(0deg,#fff3,#3331 9%,transparent 27%,#fff4 88%,#fff6)}
+.feet{inset:88% 10% 1%;background:linear-gradient(90deg,#324052 4%,#14181e 43%,#4b4f52 62%,#242e36 91%);border-radius:0 0 4cqw 4cqw;box-shadow:0 .6cqw 1.4cqw -.5cqw #05224066}
+.feet:before,.feet:after{content:"";position:absolute;width:13%;height:100%;background:radial-gradient(ellipse at 43% 85%,#eeeeed,#b8babd 61%,#65696e 90%);border-radius:0 0 3.2cqw 3.2cqw}
+.feet:after{right:0}
+.handle{top:0;bottom:6.5%;width:8.9%;background:linear-gradient(90deg,#6e9bc2,#497cb0 12%,#305e90 39%,#477db2 80%,#2c4560);clip-path:polygon(1% 0,100% 0,100% 1%,78% 1%,78% 12%,34% 12%,34% 86%,74% 86%,74% 97%,92% 97%,18% 100%,0 100%);border-radius:.7cqw}
+.handle:before{content:"";position:absolute;inset:4% 65% 4% 3%;background:linear-gradient(90deg,#306394,#79a2c8 19%,#5f92c2 54%,#3a72a9 90%,#356490);border-radius:.4cqw;box-shadow:inset 0 0 4px #fff5}
+.handle:after{content:"";position:absolute;inset:12% 64% 13% 22%;border-radius:.2cqw;background:linear-gradient(90deg,#f1f3f6,#b9c7da 55%,#71859f);box-shadow:1px 0 1px #0006}
+.last{right:0;transform:scaleX(-1)}
+.bezel{inset:3.1% 37.1% 11.9% 14.45%;border-radius:.6cqw;background:linear-gradient(123deg,#42699c,#466b9d 65%,#385984);box-shadow:inset 0 1px 3px #1626419a,inset 0 -1px 1px #fff9}
+.label{height:6.5%;display:flex;align-items:center;justify-content:space-between;padding:0 5% 0 3%;font-size:1.17cqw;letter-spacing:.1cqw;color:#f3f6f9}
+.label b{display:flex;align-items:center;gap:.5cqw}
+.label svg{width:2.5cqw}
+.label span{display:flex;gap:1.5cqw;align-items:center;justify-content:center;background:linear-gradient(#dddbd7,#f8f6f3);border-radius:.28cqw;box-shadow:0 0 0 .12cqw #fff8,inset 0 0 3px #0005;color:#50759c;letter-spacing:.055cqw;font-size:1cqw;width:60%;height:68%}
+.label small{font-size:.72em}
+.screen-frame{height:85%;margin:0 4.9%;border-radius:1.2cqw;padding:2.45% 2.6%;background:linear-gradient(136deg,#fcfaf7,#deddda 40%,#efefee);box-shadow:0 1px 1px #19385977,inset 0 2px 2px #fff}
+#lcd{position:relative;container-type:inline-size;isolation:isolate;border:.28cqw solid #17181a;width:100%;height:100%;background:#10111a;border-radius:.39cqw;box-shadow:0 1px 1px white,0 -2px 3px #1e25289e;overflow:hidden;color:#fff;font-weight:400}
+.pad{display:grid}
+.hard{display:flex;align-items:center;justify-content:center;flex-direction:column;line-height:1.02;padding:0;border:1px solid #545355;color:#282829;box-shadow:0 .13cqw .07cqw .02cqw #030306e3,0 .23cqw .26cqw #383d4a60,inset 0 0 .24cqw #665e574f,inset 0 2px 2px white;background:linear-gradient(160deg,#fff,#eeedeb 70%,#dedddb);border-radius:.31cqw;font:bold .78cqw/1.02 Arial,sans-serif;position:relative;min-width:0;-webkit-tap-highlight-color:transparent}
+.hard em,.hard small{font-size:.82em;display:block;font-style:normal;margin-top:.12em}
+.hard em{color:#117aa3}
+.hard svg{height:64%;width:80%}
+.hard:hover,.knob:hover{filter:brightness(1.07);outline:2px solid #06abed;z-index:1}
+.hard:active,.hard.pushed{transform:translateY(.13cqw);box-shadow:inset 0 .17cqw .39cqw #0008}
+.hard.charcoal,.bottom .hard{background:linear-gradient(130deg,#535356,#38383b 75%,#252526);color:#fff;text-shadow:0 1px 1px #111;box-shadow:0 .14cqw .11cqw #000,0 .22cqw .25cqw #0004,inset 0 .1cqw .1cqw #fff3;border-color:#19191a}
+.hard.preset{background:linear-gradient(#06bcb8,#00999e);color:#00212c}
+.hard.yellow{background:linear-gradient(#ffb200,#ffd137)}
+.hard.indicated,.knob.indicated{outline:.18cqw solid #0071df;outline-offset:.18cqw;z-index:1}
+.bottom{height:5.35%;margin:1.15% 6.5% 0;grid-template-columns:repeat(3,1fr) .68fr repeat(5,1fr);gap:2%}
+.bottom .hard{border:.16cqw solid #ccc;font-size:.66cqw}
+.bottom .hard:nth-child(3){grid-column:4}
+.bottom .hard:nth-child(6){grid-column:8}
+.rail{inset:4.6% 86.65% 11.1% 7.55%;display:grid;grid-template-rows:58% 19% 21%;gap:1%}
+.rail>div,.pad:not(.bottom,.arrows),.entry,.ports{border-radius:.7cqw;box-shadow:inset 0 .08cqw .21cqw #363b4728,0 .085cqw .05cqw #fff9;background:linear-gradient(100deg,#cccccc13,#ffffff36)}
+.system{grid-template-rows:repeat(15,1fr);justify-content:center;grid-template-columns:44%;padding:8% 0}
+.system .hard{font-size:.55cqw}
+.system .hard:nth-child(1){grid-row:1/3}
+.system .hard:nth-child(2){grid-row:4/6}
+.system .hard:nth-child(3){grid-row:6/8}
+.system .hard:nth-child(4){grid-row:8/10}
+.system .hard:nth-child(5){grid-row:11/13}
+.system .hard:nth-child(6){grid-row:14/16}
+.system .hard{margin-bottom:12%}
+.usb,.power{display:flex;align-items:center;justify-content:center;gap:.6cqw;font-size:.8cqw}
+.usb{flex-direction:column}
+.usb div{width:56%;height:44%;display:flex;justify-content:space-between}
+.usb b{width:32%;border-radius:.17cqw;background:linear-gradient(90deg,#17181a,#221917 42%,#d2bb89 44% 65%,#473a28 74%);box-shadow:inset 0 0 .18cqw #0b0b0b;border:.14cqw solid #544831}
+.power{flex-wrap:wrap;align-content:center;gap:13% 8%}
+.power i{width:23%;height:7%;border-radius:1cqw;background:#afb3b1;box-shadow:inset 0 1px 2px #0006}
+.power i:first-child{background:#12ca91}
+.power .hard{width:61%;height:34%;border:.17cqw double #72716f}
+.right{inset:4.25% 7.6% 11.9% 63.8%;display:grid;grid-template-rows:26% 40.5% 31.5%;gap:1%}
+.topkeys{display:grid;grid-template-columns:63.5% 35.5%;grid-template-rows:63% 34%;gap:3% 1%}
+.topkeys .pad{grid-template-columns:repeat(4,1fr);padding:2.8% 6%;column-gap:5%;row-gap:18%}
+.topkeys .markers,.topkeys .run{grid-template-columns:1fr 1fr;padding:5% 12%;column-gap:10%}
+.topkeys .hard{font-size:.73cqw}
+.topkeys .hard.charcoal{font-size:.66cqw}
+.entry{display:grid;grid-template-columns:49% 49%;gap:2%;padding:1.8% 4% 2%}
+.numeric{display:grid;grid-template-columns:repeat(4,18.4%) 7%;justify-content:space-between;grid-template-rows:repeat(5,15.3%);align-content:space-between}
+.numeric .digit{font-size:.96cqw}
+.numeric .unit{font-size:.69cqw}
+.numeric>span{font-size:.54cqw;align-self:center}
+.numeric>div{grid-column:1/5;display:grid;grid-template-columns:repeat(3,1fr);gap:7%}
+.numeric>div button{font-size:.68cqw}
+.navpad{position:relative}
+.knobwell{position:absolute;inset:1% 28% 44% 10%;border-radius:50%;background:radial-gradient(#575754 65%,#e9e6e4 67%,#a1a09e 69%,#efefee 70%);box-shadow:inset 0 2px 2px #24221f91,0 2px 2px #fff}
+.knob{position:absolute;inset:7%;border-radius:50%;border:1px solid #98999a;background:linear-gradient(115deg,#f5f5f3,#e7e5e5 48%,#fff);box-shadow:inset -.24cqw -.2cqw .45cqw #fff,inset .15cqw .18cqw .4cqw #d6d5d4,0 .13cqw .18cqw .1cqw #0009;cursor:grab;touch-action:none;padding:0}
+.knob:active{cursor:grabbing}
+.knob span{position:absolute;bottom:9%;left:40%;width:32%;height:32%;background:linear-gradient(#dcdad8,#fff);border-radius:50%;box-shadow:inset 0 1px .24cqw #ccc,0 1px 1px white}
+.stamp{position:absolute;right:5%;top:5%;writing-mode:vertical-rl;font-size:1.58cqw;color:#476281;letter-spacing:.06em;transform:rotate(180deg)}
+.stamp small{font-size:.55em;letter-spacing:.08em}
+.arrows{position:absolute;inset:64% 0 0 6%;grid-template-columns:repeat(3,20%) 1fr 20%;grid-template-rows:44% 44%;gap:12% 4.5%}
+.arrows .hard svg{width:76%;height:auto;aspect-ratio:1}
+.arrows .hard:first-child,.arrows .hard:nth-child(4){grid-row:1/3;grid-column:1;border-radius:100% .3cqw .3cqw 100%/50% .35cqw .35cqw 50%;margin:16% 0}
+.arrows .hard:nth-child(4){grid-column:3;border-radius:.3cqw 100% 100% .3cqw/.35cqw 50% 50% .35cqw}
+.arrows .hard:nth-child(3){grid-row:2;grid-column:2}
+.arrows .hard:nth-child(n+5){grid-column:5;font-size:.65cqw}
+.arrows .hard:first-child svg{transform:rotate(-90deg)}
+.arrows .hard:nth-child(4) svg{transform:rotate(90deg)}
+.arrows .hard:nth-child(3) svg{transform:rotate(180deg)}
+
+.ports{padding:1.6% 2.8%;display:grid;grid-template-rows:7% 41% 7% 45%}
+.tape{background:linear-gradient(90deg,#7a9bc0,#426ba1);font-size:.53cqw;color:white;text-align:center;border-radius:1cqw;display:flex;align-items:center;justify-content:space-around}
+.portrow{display:flex;align-items:center;justify-content:space-around;font-size:.85cqw}
+.portrow>*{border-radius:50%;aspect-ratio:1;padding:0}
+.phones{width:6.5%;background:radial-gradient(circle,#171310 32%,#7e7774 37%,#161616 45%,#000 65%,#aaa 70%)}
+.vol{width:13%;background:radial-gradient(#fff,#ddd 60%,#aba7a6 64%,#eee 68%);box-shadow:0 1px 3px #333}
+.bnc{width:10.5%;background:radial-gradient(#68411a 9%,#dcab5a 15%,#e6e3d9 20% 34%,#888 43%,#fff 51%,#888 63%,#222 70%)}
+.multi,.probe{width:11%;background:radial-gradient(black 4%,transparent 6%) center/20% 20%,radial-gradient(#363330,#262320 47%,#090909 51%,#777 55%,#dad9d3 58%,#544f49 68%)}
+.probe{width:8%;background:radial-gradient(#c8b593 6%,transparent 8%) 50% 50%/40% 40%,radial-gradient(#222,#080706 65%,#777 68%)}
+.portrow.rf{justify-content:space-between;padding:0 4%}
+.socket,.cap{width:17%;background:radial-gradient(closest-side,#171718,#222 90%,#43403e 100%);border:0;box-shadow:0 .16cqw .36cqw #0006}
+.socket{background:radial-gradient(closest-side,#281804 8%,#986325 11%,#efcb89 17%,#332e28 20%,#070604 28%,#77716b 39%,#c6beb0 41%,#efe9de 47%,#6f6b68 51%,#15120d 58%,transparent 66%,#aaa 70%,transparent 76%,#0c0a09 96%,#686666),conic-gradient(#fff,#423d39,#fff,#95856f,#fff,#59544c,#aaa,#080503,#eee,#59554f,#fff)}
+.rf small{font-size:.5cqw;line-height:1.3;text-align:center}
+#front.enlarge .case{aspect-ratio:auto}
+#front.enlarge .case>.bezel{position:relative;inset:auto;margin:auto;width:min(100%,1120px);padding:.8cqw 1cqw;border-radius:1cqw}
+#front.enlarge .case>:not(.bezel),#front.enlarge .label,#front.enlarge .bottom{display:none}
+#front.enlarge .screen-frame{margin:0;height:auto;aspect-ratio:1.335;padding:1%}
+@media(max-width:990px){
+ #front:not(.whole) .case{aspect-ratio:auto;display:grid;grid-template-columns:100%;gap:1.6cqw;border-radius:2cqw;background:linear-gradient(#f5f5f4,#e6e6e4);box-shadow:0 2px 4px #0a17234d,inset 0 0 2px #51555a;padding:1.5cqw}
+ .case .feet,.case .skin,.case .handle,.case .ports,.case .usb,.case .power{display:none}
+ .case .bezel,.case .right,.case .rail{position:relative;inset:auto}
+ .rail{grid-template-rows:auto}
+ .case .bezel{grid-row:1;border-radius:1.5cqw;padding:0 1.1cqw .9cqw}
+ .label{height:5.6cqw;padding:0 3%;font-size:2.3cqw}
+ .label svg{width:5cqw}
+ .label span{font-size:1.96cqw}
+ .screen-frame{margin:0;padding:1cqw;height:auto;aspect-ratio:1.305;border-radius:1cqw}
+ #lcd{border:.5cqw solid #171819;border-radius:.8cqw}
+ .bottom{height:6cqw;margin:1cqw .7cqw 0;gap:1%;grid-template-columns:repeat(7,1fr)}
+ .bottom .hard{grid-column:auto!important;font-size:1.92cqw}
+ .right{grid-row:2;grid-template-columns:100%;grid-template-rows:auto auto;gap:1cqw}
+ .topkeys{grid-template-rows:auto auto;gap:1.2cqw 1.6cqw;grid-template-columns:65% 33%}
+ .topkeys .pad{padding:0;column-gap:1.5cqw;row-gap:1.2cqw}
+ .topkeys .hard,.topkeys .hard.charcoal,.hard{font-size:2.2cqw;min-height:8.6cqw;border-radius:1cqw;box-shadow:0 .32cqw .24cqw #161619cc,inset 0 .2cqw .26cqw #fff4}
+ .entry{padding:2cqw 1cqw;gap:2%;grid-template-columns:50% 48%}
+ .numeric{row-gap:1.1cqw;grid-template-rows:auto}
+ .numeric .digit{font-size:3.6cqw}
+ .numeric .unit,.numeric>div button{font-size:2.2cqw}
+ .numeric>span{font-size:1.78cqw}
+ .arrows{inset:59% 0 0;gap:8% 4%;grid-template-columns:repeat(3,20%) 1fr 22%}
+ .arrows .hard:nth-child(n+5){font-size:2.15cqw}
+ .stamp{font-size:5.5cqw}
+ .knobwell{inset:1% 29% 45% 10%}
+ .system{padding:0;grid-template-rows:auto;grid-template-columns:repeat(6,1fr);gap:1.25cqw}
+ .system .hard{margin:0;grid-row:auto!important;font-size:2.06cqw}
+ .hard.indicated,.knob.indicated{outline-width:2px;outline-offset:.45cqw}
+ #front.enlarge .case>.bezel{width:100%}
+}
+
+.bottom{grid-template-columns:1fr 1fr .72fr 1fr 1fr 1fr .65fr 1fr 1fr;grid-template-rows:minmax(0,1fr);column-gap:1.7%}
+.bottom .hard{min-height:0}
+.bottom .hard svg{min-height:0}
+.system .hard{font-size:.6cqw}
+.topkeys .hard{font-size:.795cqw}
+.topkeys .hard.charcoal{font-size:.735cqw}
+.numeric>div button{font-size:.729cqw}
+@media(max-width:990px){
+ .bottom{grid-template-columns:repeat(7,1fr);height:7.1cqw}
+ .topkeys .hard,.topkeys .hard.charcoal,.numeric>div button,.system .hard{font-size:2.36cqw}
+ .bottom .hard{font-size:2.04cqw}
+ .system .hard{font-size:2.25cqw}
+}
+
+
+/* Receiver screen. The LCD is its own inline-size container. */
+.lcd-main{position:absolute;inset:0 12.7% 4.4% 0;display:flex;flex-direction:column;background:#000;font:400 1.92cqw/1.06 Arial,sans-serif}
+#info{background:#42484b;color:#fff;flex:0 0 auto;border-bottom:1px solid #303643}
+.channel{height:4.4cqw;background:#24292b;display:flex;justify-content:space-between;align-items:center;box-shadow:inset 0 -1px #111}
+.channel b{height:100%;display:flex;align-items:center;padding:0 1.55cqw;font-size:2.1cqw;font-weight:500;border-radius:1cqw 1cqw 0 0;background:linear-gradient(#565b5e,#42484b);border:1px solid #111;border-bottom:none}
+.channel span{color:#f1ee97;letter-spacing:.06em;font-size:1.72cqw}
+.channel button{background:linear-gradient(#53586a,#181a28);color:#fff;height:3.9cqw;border:1px solid #1a1a20;width:4.3cqw;padding:0;border-radius:.6cqw}
+.spec{padding:.32cqw .95cqw;display:flex;align-items:center;gap:1.65cqw;white-space:nowrap;font-size:1.78cqw;color:#e2e5e8}
+.spec strong{color:white;font-weight:bold}
+.spec em{font-style:normal;color:#68ed98}
+.spec button,#bars button{padding:0;color:inherit;background:none;border:0;border-radius:0;white-space:nowrap}
+.spec button:hover,#bars button:hover{text-decoration:underline}
+#bars{margin:.35cqw .5cqw .18cqw;background:#060606;border:1px solid #73747b;border-radius:.64cqw;box-shadow:0 0 0 .26cqw #35353e;overflow:hidden;flex:none}
+.level,.bar{display:grid;align-items:center;grid-template-columns:23% 17% 60%;white-space:nowrap}
+.level{background:linear-gradient(#42474a,#2d3336);color:#ebebeb;padding:0 .6cqw;font-size:2.55cqw;height:4.2cqw;letter-spacing:.01em}
+.level>span:nth-child(2){text-align:right}
+.level button{display:flex;min-height:3.9cqw;align-items:center;justify-content:flex-end;gap:1cqw}
+.level strong{font-size:3.02cqw;letter-spacing:-.015em;color:white;font-variant-numeric:tabular-nums}
+.bar{height:3.6cqw;font-size:2.47cqw;box-shadow:inset 0 1px #47474d;padding:0 .6cqw}
+.bar>b{text-align:right;font-variant-numeric:tabular-nums;padding-right:1.1cqw;font-size:2.8cqw}
+.bar>span{font-size:2.35cqw}
+.meter{height:70%;position:relative;background:repeating-linear-gradient(90deg,#070707 0 calc(12.5% - 1px),#444 calc(12.5% - 1px) 12.5%);box-shadow:0 0 0 1px #30323c}
+.meter i{display:block;background:linear-gradient(#ffffff5c,transparent 59%,#0003),currentColor;height:100%;transition:width .1s}
+.meter b{display:flex;justify-content:space-between;position:absolute;inset:0 .2cqw;color:#b8babc;align-items:center;mix-blend-mode:difference;font-weight:400;font-size:1.5cqw}
+.meter u{position:absolute;width:2px;top:0;bottom:0;background:currentColor}
+#scan{display:flex;flex-direction:column;min-height:0;flex:1}
+#tracehead{display:flex;gap:1.05cqw;background:linear-gradient(#43474c,#242a2c);padding:.28cqw 1.1cqw;color:#dadcdc;font-size:1.79cqw;align-items:center}
+#tracehead small{margin-left:auto;color:#bcc1c6;font-size:1.55cqw}
+.chart{flex:1;position:relative;min-height:0}
+#chart{display:block;position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:crosshair}
+#axis{padding:.28cqw 1cqw;font:bold 1.75cqw/1.1 Arial;display:flex;justify-content:space-between}
+#menu{position:absolute;right:0;top:0;bottom:4.4%;width:12.7%;display:grid;grid-template-rows:4.4cqw repeat(9,1fr);gap:.3cqw;background:#070715;padding:0 0 .1cqw .33cqw}
+#menu button,#menu .blank{background:linear-gradient(#464a67,#12152e 22%,#080b24 70%,#303452 90%,#76778e);border-radius:.85cqw;border:1px solid #858896;box-shadow:inset 0 .18cqw .27cqw #fff8;color:white;font:bold 1.88cqw/1.1 Arial;padding:0 .22cqw;text-align:center;overflow-wrap:anywhere;position:relative}
+#menu button.selected{background:linear-gradient(#5999fa,#065daa 42%,#00449b 76%,#136aba)}
+#menu button.dialogOpen{background:linear-gradient(#ffb15c,#c55b04 65%,#e78722)}
+#menu button.more:after{content:"▸";position:absolute;right:.32cqw;top:31%}
+#menu .blank{border-color:#222;box-shadow:none;background:#0a0a11}
+#menu button.inactive{color:#9698ab;background:linear-gradient(#333449,#111321)}
+#menu .menuTitle{letter-spacing:-.03em;background:linear-gradient(#3588e8,#0159b4 72%,#5f94ed);border-radius:.6cqw .6cqw 0 0;color:#eef8ff;font-size:1.83cqw}
+#menu button:hover,.panel button:hover,#editor button:hover{filter:brightness(1.26)}
+#menu .indicated,.panel .indicated{outline:2px solid #42edff;outline-offset:-2px}
+#status{position:absolute;inset:95.6% 0 0;display:flex;align-items:center;background:linear-gradient(#272d54,#060817);border-top:1px solid #9396b1;padding:0 .7cqw;font:1.7cqw/1 Arial;gap:1.3cqw;white-space:nowrap}
+#status b{color:#f9e28b}
+#status span{margin-left:auto}
+#status div{background:#20253e;width:13%;height:62%;border-radius:.3cqw;box-shadow:0 0 0 1px #656d92}
+#status i{display:block;height:100%;background:repeating-linear-gradient(90deg,#0565ba 0 1.4cqw,#5590c8 1.4cqw 1.56cqw)}
+#status time{font-size:1.5cqw}
+#overlay:empty,#editor:empty{display:none}
+#overlay{position:absolute;inset:4.2cqw .55cqw 4.4% .55cqw;z-index:3;font:2.04cqw/1.15 Arial,sans-serif;text-shadow:none}
+#overlay.partial{right:12.7%}
+.panel{height:100%;background:linear-gradient(165deg,#eeeceb,#c5c5ce);color:#12131c;border:1px solid #626168;box-shadow:0 .5cqw 1.4cqw #000a;border-radius:.55cqw;display:flex;flex-direction:column;overflow:hidden}
+.panel .titlebar,#editor .titlebar{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#4f6597,#182f61);color:white;padding:.38cqw .9cqw;min-height:4.3cqw;font-weight:600}
+.panel .titlebar span{font-weight:400;color:#cddceb;font-size:1.8cqw}
+.panel button,#editor button{position:relative;min-height:4.4cqw;color:#111122;background:linear-gradient(#fff,#d9d8df);border:1px solid #74747b;border-radius:.76cqw;box-shadow:inset 0 .19cqw .22cqw #fff9,0 .12cqw .09cqw #fff9;padding:.24cqw .77cqw;font:inherit;line-height:1.06}
+.panel .titlebar button{min-height:3.5cqw;padding:0 1cqw}
+.panel button.chosen,.panel button[aria-pressed="true"]{background:linear-gradient(#4474c8,#183d9a 75%,#345dbe);color:white}
+.panel button:disabled{color:#888;cursor:default}
+.panel .tabs{display:flex;gap:.18cqw;background:#b6b5bf;padding:.5cqw .44cqw 0}
+.panel .tabs button{flex:1;border-radius:.73cqw .73cqw 0 0;padding:.28cqw .18cqw;font-size:1.84cqw;min-height:5cqw;border-bottom:0}
+.panel .tabs button.here{background:#eeeded;font-weight:bold}
+.inside{padding:1cqw;flex:1;min-height:0;overflow:auto;scrollbar-width:thin;position:relative}
+.panel .actions{display:flex;gap:1cqw;padding:.65cqw 1cqw;border-top:1px solid #96969b}
+.panel .actions button{flex:1;font-weight:bold}
+.panel .switch{display:inline-flex;vertical-align:middle}
+.panel .switch button{border-radius:.46cqw;min-width:6.4cqw;min-height:3.8cqw}
+.panel .r{display:flex;align-items:center;justify-content:space-between;gap:.65cqw;margin:.6cqw auto}
+.panel .grid{display:grid;gap:1cqw;grid-template-columns:1fr 1fr}
+.panel fieldset{min-width:0;margin:.52cqw 0;border:1px solid #999ba4;padding:.6cqw 1cqw}
+.panel legend{font-weight:600;color:#222743}
+.panel .grid .r{min-height:4.3cqw}
+.panel .value{display:inline-flex;align-items:center;justify-content:start;background:#e4e3e7;padding:.22cqw .7cqw;min-width:9.5cqw;min-height:3.74cqw;box-shadow:inset 0 1px 2px #3838445e}
+.panel .value:focus,.panel .focused,.panel .value.chosen{outline:2px solid #fb8a20;outline-offset:0}
+.panel .value.chosen{background:#fff;color:#1c2343}
+.panel p{line-height:1.3;margin:.6cqw 0;font-size:1.9cqw}
+.panel .flow{display:grid;grid-template-columns:1fr .65fr 1fr .65fr 1fr;align-items:center;position:relative;gap:1cqw;margin:1cqw 0;text-align:center}
+.flow:before{content:"";position:absolute;top:29%;left:8%;right:8%;height:1px;background:black}
+.flow>div{display:flex;flex-direction:column;align-items:center;gap:.9cqw;position:relative}
+.flow button{padding:.62cqw;width:12cqw;height:9.5cqw}
+.flow button.junction{width:9cqw;height:6cqw;justify-self:center;margin-top:3cqw}
+.flow svg{width:100%;height:100%}
+.flow .file{grid-row:2;margin-top:1.2cqw}
+.flow .file:before{content:"";height:2.3cqw;width:1px;background:black;position:absolute;bottom:100%}
+.flow .file button{height:7cqw;width:9cqw}
+.flow .file:nth-child(6){grid-column:3}
+.flow .file:nth-child(7){grid-column:5}
+.panel .scantable{display:grid;grid-template-columns:1fr 1fr;gap:2cqw}
+.range{padding:.5cqw 1.2cqw;background:#a5a4aa;border:1px solid #737277;border-radius:.94cqw;outline:.36cqw solid #ef7f22;outline-offset:-.18cqw}
+.panel .range .value{width:51%;background:#f7f6f8}
+.panel .range .r{margin:.47cqw 0}
+.panel .sum{background:#fafafa;border:1px solid #8a8b96;padding:.84cqw;margin:1cqw 0}
+.panel .sheet{height:27cqw;overflow:auto;background:#fff;border:1px solid #455791;scrollbar-width:thin}
+.panel table{border-collapse:collapse;width:100%;font:1.92cqw/1.05 Arial;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.panel th{position:sticky;top:0;background:linear-gradient(#fbfbfc,#d7d7d9);font-weight:500}
+.panel th,.panel td{border:1px solid #afafb6;padding:.85cqw .6cqw;height:4.3cqw}
+.panel tr[data-k]{cursor:pointer}
+.panel tr[data-k]:hover{background:#e1eaff}
+.panel tr.selectedrow{background:#9395a0;color:#000}
+.panel td:first-child,.panel th:first-child{text-align:left}
+.panel .rowbuttons{display:flex;gap:.55cqw;margin:.75cqw 0}
+.panel .rowbuttons button{flex:1}
+.panel .chosenline{display:flex;align-items:center;justify-content:space-between;background:white;border:1px solid #a4a7b2;margin:.7cqw 0;padding:.7cqw}
+#editor{position:absolute;z-index:5;top:33%;left:16%;width:62%;box-shadow:0 1cqw 4cqw #000b;border:1px solid #929497;font:2.22cqw/1.22 Arial;color:#111324;background:#dedee5}
+#editor .digits{display:flex;justify-content:space-between;font-size:2.85cqw;align-items:center;background:white;box-shadow:inset 0 1px 4px #1116;padding:.6cqw .9cqw;margin:.6cqw;border:1px solid #d66b02;font-variant-numeric:tabular-nums}
+.digits b{background:#153c91;color:#fff;padding:0 .42cqw}
+.digits span{color:#44465c;font-size:1.85cqw}
+#editor p{margin:.78cqw;font-size:1.95cqw}
+#editor .err{color:#a02300}
+#editor .r{display:flex;justify-content:space-between;align-items:center;margin:.56cqw;gap:.37cqw}
+#editor .r button{flex:1}
+.lcd-main.bigBars #bars{margin:auto 0}
+.lcd-main.bigBars .bar{height:9cqw;font-size:3cqw}
+.lcd-main.bigBars .meter{height:55%}
+.lcd-main.bigBars .level{height:8cqw}
+.hide{display:none!important}
+@media(max-width:575px){
+ #menu button{font-size:2.1cqw}
+ #menu{width:15.8%;grid-template-rows:5cqw repeat(9,1fr)}
+ #menu .menuTitle,.spec,#tracehead,#axis,#status{font-size:1.92cqw}
+ .lcd-main{right:15.8%}
+ .bar{height:4.1cqw}
+ .bar>span{font-size:2.55cqw}
+ #info .spec{gap:1.15cqw}
+ .panel .tabs button{font-size:2.12cqw;min-height:6cqw}
+ .panel button,.panel .value{font-size:2.15cqw;min-height:4.9cqw}
+ .panel .range .r{margin:.26cqw 0}
+ .panel .range .value{min-height:4.1cqw}
+ .panel fieldset{padding:.34cqw .7cqw;margin:.2cqw 0}
+ .panel .switch button{padding:0 .43cqw}
+ .panel fieldset .r{margin:.25cqw 0}
+ .panel fieldset .switch button{min-height:4.25cqw}
+ .panel .switch button{min-height:4.6cqw}
+ .panel table{font-size:2.16cqw}
+ .panel .r{gap:.4cqw}
+ .panel .actions button{min-height:5.5cqw}
+ .inside{padding:.8cqw}
+ #editor{width:81%;left:5%;font-size:2.9cqw}
+ #editor .digits{font-size:3.6cqw}
+ #editor .r button{min-height:6.8cqw}
+}
+
+#menu button{font-size:1.99cqw}
+.spec{font-size:1.91cqw}
+#status,.channel span,#tracehead,#axis{font-size:1.91cqw}
+@media(max-width:575px){
+ #menu button{font-size:2.35cqw}
+ #menu .menuTitle,.spec,#tracehead,#axis,#status{font-size:2.08cqw}
+ .channel b{font-size:2.44cqw}
+ .spec{gap:1.1cqw}
+ .level{font-size:2.72cqw;height:5.1cqw}
+ .level strong{font-size:3.2cqw}
+ .bar{height:4.8cqw}
+ .bar>span{font-size:2.65cqw}
+ .bar>b{font-size:3.25cqw}
+ #status time{font-size:1.9cqw}
+}
+
+/* Optional touch-friendly view keeps instrument keys beneath the larger readout. */
+@media(max-width:990px){
+ #front.enlarge .case>.right,#front.enlarge .case>.rail,#front.enlarge .bottom{display:grid}
+ #front.enlarge .bottom{grid-template-columns:repeat(7,1fr)}
+ #front.enlarge .screen-frame{aspect-ratio:1.24}
+}
+@media(max-width:575px){
+ #front.enlarge .screen-frame{aspect-ratio:.86}
+ .enlarge #menu{width:23%;grid-template-rows:7cqw repeat(9,1fr);gap:.6cqw}
+ .enlarge #menu button,.enlarge #menu .menuTitle{font-size:3.17cqw}
+ .enlarge .lcd-main{right:23%}
+ .enlarge .channel{height:6.5cqw}
+ .enlarge .channel b{font-size:3.18cqw}
+ .enlarge .channel button{width:6cqw;height:6cqw}
+ .enlarge .spec{font-size:2.56cqw;gap:.96cqw;flex-wrap:wrap;padding:.48cqw 1cqw;justify-content:space-between}
+ .enlarge .spec>span:last-child{display:none}
+ .enlarge .level{display:flex;flex-wrap:wrap;height:auto;font-size:3.16cqw;justify-content:space-between;gap:1cqw;padding:.9cqw}
+ .enlarge .level button{width:100%;justify-content:space-between}
+ .enlarge .level strong{font-size:3.75cqw}
+ .enlarge .bar{height:6.5cqw;grid-template-columns:31% 18% 51%}
+ .enlarge .bar>span,.enlarge .bar>b{font-size:3.45cqw}
+ .enlarge .meter b{font-size:2cqw}
+ .enlarge #tracehead,.enlarge #axis,.enlarge #status{font-size:2.56cqw}
+ .enlarge #tracehead{flex-wrap:wrap}
+ .enlarge #tracehead small{font-size:2.52cqw}
+ .enlarge #axis{padding:1cqw .5cqw}
+ .enlarge #axis span:nth-child(2){display:none}
+ .enlarge #overlay{font-size:3.04cqw;inset:0}
+ .enlarge .panel .titlebar{height:7.7cqw}
+ .enlarge .panel .titlebar button{min-height:6cqw;min-width:8cqw}
+ .enlarge .panel .tabs{display:grid;grid-template-columns:repeat(3,1fr)}
+ .enlarge .panel .tabs button{font-size:3cqw;min-height:7.4cqw}
+ .enlarge .panel .tabs button.here{background:#315ca8;color:#fff}
+ .enlarge .panel button,.enlarge .panel .value,.enlarge .panel .switch button{font-size:2.92cqw;min-height:6.65cqw}
+ .enlarge .panel .range .value{min-height:6.8cqw}
+ .enlarge .inside{padding:1.5cqw}
+ .enlarge .panel p{font-size:2.75cqw}
+ .enlarge .panel .titlebar span{font-size:2.65cqw}
+ .enlarge .panel .actions button{min-height:8.5cqw;font-size:3.16cqw}
+ .enlarge .panel .sheet{height:43cqw}
+ .enlarge .panel table{font-size:2.85cqw}
+ .enlarge .panel th,.enlarge .panel td{height:6.5cqw}
+ .enlarge .flow button{width:15cqw;height:13cqw}
+ .enlarge .flow .file button{height:11cqw;width:13cqw}
+ .enlarge .panel .grid{gap:.8cqw}
+ .enlarge .panel .r{flex-wrap:wrap}
+ .enlarge .panel .switch button{min-width:8cqw}
+ .enlarge .panel .scantable p{font-size:2.88cqw}
+ .enlarge #editor{width:96%;left:2%;font-size:3.6cqw;top:25%}
+ .enlarge #editor p{font-size:3.1cqw}
+ .enlarge #editor .r button{font-size:3.25cqw;min-height:8.3cqw}
+ .enlarge #editor .digits{font-size:4.55cqw;padding:1cqw}
+ .enlarge #editor .titlebar button{min-width:7.1cqw;min-height:7cqw}
+}
+
+
+.row.wrap{flex-wrap:wrap}
+.row i,.benchTop i{flex:1}
+.blue,.textlink{color:var(--blue)}
+.textlink{font-size:inherit;padding:0}
+.primary{background:var(--blue);color:white}
+.primary:hover{background:#005bc2}
+.tinted,.tools button:hover,.segments button:hover,.blue:hover,.coach button:hover,.row>button:not(.primary):hover{background:#e9f2ff;color:#0062cf}
+.card{padding:16px 22px;background:white;border:1px solid var(--line);border-radius:17px;box-shadow:0 3px 12px #24456705;font-size:14px}
+.card p,.card small{font-size:13.5px;color:var(--muted);margin:4px 0 0;line-height:1.6}
+.coach,.instruction,.benchTop,.siteSettings,.values,.quizopts,.quiztitle{display:flex;align-items:center;gap:17px}
+.coach{justify-content:space-between}
+.coach .row{gap:4px;flex-shrink:0}
+.coach button{padding:9px 11px}
+.coach .row svg{margin-right:5px}
+.instruction{gap:14px;align-items:flex-start}
+.idx{display:grid;place-items:center;min-width:42px;height:42px;font-size:16px;font-weight:650;color:var(--blue);background:#edf5ff;border-radius:13px;font-variant-numeric:tabular-nums}
+.copy b{font-size:16px}
+.copy strong{color:#0064cc;font-size:13px;margin-left:14px}
+#bench:empty{display:none}
+.benchTop{font-size:16px;gap:12px;border-bottom:1px solid #e5eaf2;padding-bottom:12px}
+.benchTop span{color:var(--muted);font-size:13px}
+.labrow{display:grid;grid-template-columns:minmax(190px,30%) 1fr;gap:24px;align-items:center}
+#experiment{padding:15px 5px 5px}
+.site{display:block;width:100%;max-height:164px}
+.siteSettings{margin:16px 0;gap:28px}
+.slider{display:grid;grid-template-columns:1fr auto;gap:5px;flex:1;color:#455b76;font-weight:500}
+.slider input{accent-color:#0679f1;margin:6px 0;width:100%;grid-column:1/-1}
+.slider b{font-variant-numeric:tabular-nums;color:#132c49}
+.values{flex-wrap:wrap;gap:6px 18px;font-variant-numeric:tabular-nums;color:#344c67}
+.values strong,.values b{font-size:17px;letter-spacing:-.02em}
+.values strong{color:var(--blue)}
+.correction .values{margin:16px 0}
+.wave{grid-template-columns:1fr 1fr;gap:32px}
+.pulses{width:100%;max-height:180px;display:block}
+#livePulse .legend{margin:6px 0 12px}
+.pulseControls .row,.pulseControls .slider{margin-bottom:12px}
+.report{overflow:auto}
+.report table{width:100%;font-size:14px;text-align:left;border-collapse:collapse;margin:12px auto;white-space:nowrap}
+.report td,.report th{padding:8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.report th{color:var(--muted);font-size:13px}
+dialog{color:inherit;border:none;box-shadow:0 18px 80px #18294438;border-radius:22px;padding:0;width:min(94vw,820px);max-height:90dvh}
+dialog::backdrop{background:#06182966;backdrop-filter:blur(3px)}
+#ask{width:min(92vw,460px);padding:22px 25px}
+#ask h3{margin:0}
+#ask p{line-height:1.6;color:#38526d}
+#choices{text-align:right}
+#choices button{padding:9px 25px}
+.readerHead{padding:17px 24px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line)}
+.readerHead strong{font-size:19px}
+.readerHead .blue{margin-left:auto;font-size:14px}
+#reading button svg{width:18px;height:18px;vertical-align:middle}
+.readLayout{display:grid;grid-template-columns:185px 1fr;min-height:450px}
+.chapters{padding:10px;background:#f6f9fd;overflow:auto}
+.chapters button{display:block;width:100%;font-size:14px;text-align:left;padding:9px 11px;border-radius:8px;color:#415874}
+.chapters button.active{background:#e3efff;color:var(--blue)}
+.chapters button:hover{background:#e9f2fd}
+.readText{padding:20px 25px;min-width:0}
+.readText h3{margin:0 0 12px;font-size:21px}
+.readText p,.note p{font-size:15px;line-height:1.8;color:#334c67;margin:7px 0 17px}
+.readText .segments button{padding:8px;flex:1}
+.readText h4{margin:19px 0 6px;font-size:15px}
+.readText aside{font-size:14px;padding:13px 15px;line-height:1.75;background:#edf6ff;border-radius:12px;color:#164e89;margin:15px 0}
+.readText small{display:block;color:#58708a;font-size:12.5px;line-height:1.65}
+.readText a{color:#0067db}
+.readText svg.plotLesson{width:100%;max-height:155px}
+.readText .inline{display:flex;gap:12px;flex-wrap:wrap}
+.note{padding:18px 24px}
+.note h3{margin:0 0 8px;font-size:20px}
+#reader.compact{width:min(94vw,540px)}
+.quiztitle{justify-content:space-between;gap:6px}
+.quizopts{gap:10px;flex-wrap:wrap;margin:14px 0}
+.quizopts button{border:1px solid #cdd8e8;color:#173657;font-size:14px;text-align:left}
+.quizopts button.right{border-color:#0c9774;color:#007457;background:#effaf6}
+.quizopts button.wrong{border-color:#e38844;color:#924016;background:#fff4e9}
+@media(max-width:990px){
+ .coach,.benchTop,.siteSettings{flex-wrap:wrap;gap:9px}
+ .coach .row{flex-wrap:wrap}
+ .benchTop .segments{width:100%}
+ .benchTop .segments button{font-size:13px;padding:7px;flex:1}
+ .card{padding:13px}
+ .labrow,.wave{grid-template-columns:1fr;gap:12px}
+ .site{max-height:130px}
+ .idx{min-width:32px;height:32px;border-radius:10px;font-size:14px}
+ .instruction{gap:10px}
+ .copy strong{display:block;margin:3px 0 0}
+ .copy b{font-size:15px}
+ .coach .row{width:100%;justify-content:space-between}
+ .coach button{font-size:13px;padding:6px 9px}
+ .siteSettings{gap:16px}
+ .siteSettings label{min-width:40%}
+}
+@media(max-width:670px){
+ .readLayout{display:block}
+ .chapters{display:flex;gap:3px}
+ .chapters button{flex-shrink:0;width:max-content;font-size:13px}
+ .readerHead{padding:10px 14px}
+ .readerHead strong{font-size:16px}
+ .readText{padding:16px}
+ .readText .segments button{font-size:12px;padding:7px 2px}
+ .readText h3{font-size:18px}
+ .benchTop{gap:4px}
+ .benchTop b{font-size:14px}
+ .benchTop span{font-size:11px}
+ .benchTop .segments button{font-size:12px;padding:7px 4px}
+ .card p{font-size:13px}
+ .quiztitle{align-items:flex-start;flex-direction:column}
+ .quizopts{gap:5px}
+ .quizopts button{font-size:13px;flex:1;min-width:40%}
+}
+@media print{
+ body{background:white}
+ #tools,#practice,#coach,.segments,#foot{display:none}
+ #front{width:100%}
+ #bench{break-inside:avoid}
+}
+
+.testTabs{width:max-content;margin:0 0 12px}
+.taskTitle,.taskTitle>div{display:flex;align-items:center;gap:6px;justify-content:space-between}
+.taskTitle{margin:8px 0;flex-wrap:wrap}
+.taskTitle i{width:21px;height:5px;background:#dee7f2;border-radius:10px}
+.taskTitle .now{background:#0073ed}
+.taskTitle .used{background:#e4a246}
+.taskTitle .ok{background:#10ab87}
+#front{scroll-margin-top:67px}
+@media(max-width:670px){
+ #front{scroll-margin-top:96px}
+ .coach .row{gap:2px}
+ .coach button{font-size:12px;padding:7px 4px}
+ .card p{overflow-wrap:anywhere}
+ .coach .row svg{width:16px;height:16px}
+ .taskTitle{gap:9px}
+}
+
+.readText .tryLesson{margin:4px 0 14px;font-size:14px}
+</style>
+</head>
+<body>
+<header class="apphead">
+ <div class="logo"><svg viewBox="0 0 40 28" aria-hidden="true"><path d="M1 17 Q10 -5 19 14 T39 10" fill="none" stroke="#0071ec" stroke-width="2.8"/></svg><strong>EMI Lab</strong><span id="subtitle"></span></div>
+ <div id="practice" class="segments"></div>
+ <div id="tools" class="tools"></div>
+</header>
+<main>
+ <div id="front"></div>
+ <div id="notice" role="status" aria-live="polite"></div>
+ <section id="coach"></section>
+ <section id="bench"></section>
+ <footer id="foot"></footer>
+</main>
+<dialog id="reader"><div id="reading"></div></dialog>
+<dialog id="ask"><h3 id="askTitle"></h3><p id="askText"></p><div id="choices"></div></dialog>
+<noscript>需要在浏览器启用 JavaScript。 Enable JavaScript for the offline simulation.</noscript>
+<script>'use strict'
+// Original vector and CSS construction. Names on hardkeys remain English in both locales.
+const $=s=>document.querySelector(s), id=x=>document.getElementById(x)
+const qa=s=>Array.from(document.querySelectorAll(s))
+let en=false
+const T=(zh,eng)=>en?eng:zh
+const str=(v,n=2)=>Number(v).toFixed(n)
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
+const svg=(shape,rect='0 0 24 24')=>`<svg viewBox="${rect}" stroke="currentColor" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shape}</svg>`
+const glyph={
+  book:svg('<path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/>'),
+  globe:svg('<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/>'),
+  zoom:svg('<path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/>'),
+  close:svg('<path d="M5 5l14 14M19 5L5 19"/>'),
+  reset:svg('<path d="M3 10a9 9 0 1 1 1.5 7M3 4v6h6"/>'),
+  power:svg('<path d="M7 5a9 9 0 1 0 10 0M12 2v9"/>'),
+  split:svg('<path d="M1 3h12v7H1zM1 14h12v7H1zM15 12h7m-3-3 3 3-3 3M26 3h13v18H26z"/>','0 0 40 24'),
+  focus:svg('<path d="M10 6h20v13H10zM2 12c1-6 7-9 17-9l-5-2M38 12c-1 6-7 9-17 9l5 2M3 12l2-3M37 12l-2 3"/>','0 0 40 24'),
+  kbd:svg('<path d="M1 4h38v16H1ZM5 8h1m4 0h1m4 0h1m4 0h1m4 0h1m4 0h1M5 12h1m4 0h1m4 0h1m4 0h1m4 0h1m4 0h1M10 16h19"/>','0 0 40 24'),
+  display:svg('<path d="M2 3h20v14H2zM12 17v4m-5 0h10"/>'),
+  arrow:svg('<path d="M4 10l8-8 8 8h-5v10H9V10z"/>'),
+  bulb:svg('<path d="M9 17c0-2-4-4-4-8a7 7 0 1 1 14 0c0 4-4 6-4 8ZM10 21h4"/>'),
+  next:svg('<path d="M9 6l6 6-6 6"/>')
+}
+function btn(key,label,cl='',props=''){
+ return `<button type="button" data-k="${key}" class="${cl}" ${props}>${label}</button>`
+}
+function key(k,txt=k,c=''){
+ return btn(k,txt,'hard '+c,`aria-label="${k}"`)
+}
+function group(cls,keys){
+ return '<div class="pad '+cls+'">'+keys.map(a=>Array.isArray(a)?key(...a):key(a)).join('')+'</div>'
+}
+const unitKeys=['GHz','MHz','kHz','Hz']
+function numeric(){
+ return '<div class="numeric">'+[7,4,1,0].map((n,i)=>{
+  const row=n?[n,n+1,n+2]:[0,'.','−']
+  return row.map(j=>key(String(j),j,'digit')).join('')+
+    key(unitKeys[i],unitKeys[i]+'<small>'+['−dBm','dBm','dB','dB'][i]+'</small>','unit charcoal')+
+    '<span>'+['s<br>V','ms<br>mV','µs<br>µV','ns<br>nV'][i]+'</span>'
+ }).join('')+'<div>'+key('ESC','ESC','charcoal')+key('BACKSPACE','BACK<br>SPACE','charcoal')+key('ENTER','ENTER','charcoal')+'</div></div>'
+}
+function face(){
+ const top=group('config',[
+ ['FREQ','FREQ<em>CHANNEL</em>'],'SPAN',['AMPT','AMPT<em>SCALE</em>'],['AUTO SET','AUTO<br>SET'],
+ 'BW','SWEEP','TRACE','TRIG'])
+ const mark=group('markers',['MKR',['PEAK SEARCH','PEAK<br>SEARCH','charcoal'],['MKR FUNC','MKR<br>FUNCT'],['MKR→','MKR ➞']])
+ const meas=group('measurement',['MEAS',['MEAS CONFIG','MEAS<br>CONFIG'],'LINES',['INPUT/OUTPUT','INPUT /<br>OUTPUT']])
+ const run=group('run',[['RUN SINGLE','RUN<br>SINGLE','charcoal'],['RUN CONT','RUN<br>CONT','charcoal']])
+ const sys=group('system',[['PRESET','PRESET','preset'],['SAVE/RCL','SAVE /<br>RCL','charcoal'],['SETUP','SETUP','charcoal'],['PRINT','PRINT','charcoal'],['HELP','HELP','yellow'],['MODE','MODE','charcoal']])
+ const bottom=group('bottom',[['Desktop',glyph.display],['Keyboard',glyph.kbd],'DISPLAY',['Split',glyph.split],['Focus',glyph.focus],'USER','HOME'])
+ const arrows=group('arrows',[['Left',glyph.arrow,'charcoal'],['Up',glyph.arrow,'charcoal'],['Down',glyph.arrow,'charcoal'],['Right',glyph.arrow,'charcoal'],'UNDO','REDO'])
+ id('front').innerHTML=`<div class="case">
+ <div class="feet" aria-hidden="true"></div><div class="skin" aria-hidden="true"></div>
+ <div class="handle first"></div><div class="handle last"></div>
+ <div class="rail">${sys}<div class="usb">USB  ⑂<div><b></b><b></b></div></div><div class="power"><i></i><i></i>${key('Power',glyph.power)}</div></div>
+ <div class="bezel">
+  <div class="label"><b><svg viewBox="0 0 36 24"><path d="M1 14L6 14L11 2L16 21L21 9L26 14H35" fill="none" stroke="currentColor" stroke-width="2.5"/></svg> EMI LAB</b><span>RX · EMI TEST RECEIVER <small>SIMULATOR</small></span></div>
+  <div class="screen-frame"><div id="lcd">
+   <div class="lcd-main">
+    <div id="info"></div><div id="bars"></div>
+    <div id="scan"><div id="tracehead"></div><div class="chart"><canvas id="chart" aria-label="Scan · M1" tabindex="0"></canvas></div><div id="axis"></div></div>
+   </div>
+   <div id="menu"></div><div id="status" role="status"></div>
+   <div id="overlay"></div><div id="editor"></div>
+  </div></div>
+  ${bottom}
+ </div>
+ <div class="right">
+ <div class="topkeys">${top+mark+meas+run}</div>
+ <div class="entry">${numeric()}<div class="navpad">
+  <div class="knobwell"><button aria-label="Rotary knob" data-k="Knob" class="knob"><span></span></button></div>
+  <b class="stamp">RX <small>LAB</small></b>${arrows}</div>
+ </div>
+ <div class="ports">
+  <div class="tape"><span>AF OUTPUT</span><span>NOISE SOURCE CONTROL</span><span>PROBE POWER</span></div>
+  <div class="portrow">♧<b class="phones"></b><b class="vol"></b>⊿<b class="bnc"></b><b class="multi"></b><b class="probe"></b></div>
+  <div class="tape"><span>GEN OUTPUT 50Ω</span><span>RF INPUT 2　50Ω</span><span>RF INPUT 1　50Ω</span></div>
+  <div class="portrow rf"><b class="cap"></b><small>△<br>DEMO</small>${btn('RF2','','socket','aria-label="RF Input 2"')}<small>△<br>SIM ONLY</small>${btn('RF1','','socket','aria-label="RF Input 1"')}</div>
+ </div></div>
+ </div>`
+}
+
+
+// SI prefixes are part of variable conventions: MHz, kHz for bandwidth/step, ms for time.
+const deg=Math.PI/180, round=x=>Math.round(x*1e7)/1e7
+const db=a=>20*Math.log10(Math.max(a,1e-10))
+const names={pk:'Max Peak',qp:'Quasipeak',av:'Average',off:'None'}
+const tags={pk:'PK',qp:'QP',av:'AV',off:'OFF'}
+const colors={pk:'#ffe928',qp:'#ff38cc',av:'#e5e5e3'}
+const trColors=['#fae433','#408cff']
+const cfgDefault=()=>({
+ start:30,stop:130,step:50,bw:120,stepMode:'LIN',mt:1,count:1,
+ scan:['pk','av'],final:['qp','av'],mode:['ClrW','ClrW'],
+ interactive:true,includePeak:false,includeFinal:false,finalTime:1000,
+ kind:'Peaks',numPeaks:6,bands:5,perBand:1,excursion:6,margin:10,
+ ref:48,assigned:true,symbols:true,check:true,linear:true,
+ rx:118.99,rxStep:100,tune:'Manual',rbw:120,mtBar:1000,bars:['qp','av'],maxhold:false,
+ correction:true,att:10,preamp:false,min:0,range:80,rf:1,
+ m:48.05,marker:true,track:false,nextMode:'abs',mtrace:0,rxCoupled:true,
+ view:'both',site:{az:0,h:1,v:0,hz:20,delay:0},barRun:true
+})
+// Synthetic sources: carrier, optimum corrected field, azimuth, height, polarization, pulse gate.
+// No commercial product data. Samples are output-referred, not antenna-calibration files.
+const tones=[
+ [37.213,40,180,2,0,0],[48.026,54,90,2.5,1,0],
+ [60.01,42,270,1.5,0,0],[72.065,59,135,3,0,1],
+ [83.988,41,0,2,1,0],[96.02,52,225,2,0,0],
+ [108.008,40,45,1,1,0],[118.99,46,315,1.5,0,1],[126.024,38,0,3,0,0]]
+const factor=8 // Antenna factor 16 dB/m + cable loss 2 dB − external gain 10 dB.
+const unit=()=>s.correction?'dBµV/m':'dBµV'
+const display=v=>v-(s.correction?0:factor)
+const useLimit=()=>s.assigned&&s.check&&s.correction
+const nearest=(x)=>tones.reduce((a,b)=>Math.abs(a[0]-x)<Math.abs(b[0]-x)?a:b)
+const spacing=c=>c.stepMode==='AUTO'?c.bw/3:c.step
+const npts=c=>Math.floor((c.stop-c.start)*1000/spacing(c)+1e-7)+1
+const maxPointCount=45000
+const pulseMs=.2
+// Normalized intermittent envelope and an educational weighting model.
+// Filter reference times per ESR v13 p.139, C/D. The second stage is only a single pole.
+// No IF transient, actual CISPR indicating instrument or compliance tolerances modeled.
+function pulseResponse(mt,site,collect=false){
+ const period=1000/site.hz,offset=site.delay?period/2:0
+ let y=0,z=0,peak=0,total=0,hits=0
+ const samples=[]
+ function segment(t,d,on){
+  if(d<=1e-10)return
+  const tau=on?1:550
+  // Continuous solution for two first-order stages in series. Sample intermediate maxima.
+  const q0=y,g0=z
+  const steps=collect?Math.min(90,Math.ceil(d/Math.max(.02,mt/600))):1
+  function at(u,keep){
+   const a=Math.exp(-u/tau),b=Math.exp(-u/100)
+   y=on+(q0-on)*a
+   z=on+(g0-on)*b+(q0-on)*tau/(tau-100)*(a-b)
+   peak=Math.max(peak,z)
+   if(keep)samples.push([t+u,on,y,z])
+  }
+  // When y = z the second stage is at an extremum.
+  const ratio=1-(g0-on)*(tau-100)/((q0-on)*tau)
+  if(ratio>0){
+   const u=Math.log((ratio*tau)/100)/(1/100-1/tau)
+   if(u>0&&u<d)at(u,false)
+  }
+  if(collect)samples.push([t,on,q0,g0])
+  for(let i=1;i<=steps;i++)at(i*d/steps,collect)
+ }
+ if(offset>0)segment(0,Math.min(offset,mt),0)
+ for(let t=offset;t<mt-1e-8;t+=period){
+  hits++
+  let d=Math.min(pulseMs,mt-t)
+  total+=d
+  segment(t,d,1)
+  segment(t+d,Math.min(period-d,mt-t-d),0)
+ }
+ return {pk:hits?1:0,qp:peak,av:total/mt,hits,samples}
+}
+function floorAt(x,bw,c){
+ // Smooth broadband trend plus a repeatable fine noise texture. No PRNG between sweeps.
+ let trend=17+5*Math.cos((x-33)/21)+3.3*Math.sin(x/6.9)+1.4*Math.cos(x/2.3)
+ let ripple=Math.sin(x*113.1)+1.6*Math.sin(x*45.3)+2.2*Math.sin(x*921.85)+.9*Math.cos(x*70.66)
+ return trend+ripple+10*Math.log10(bw/120)+(c.att-10)*.17-(c.preamp?2.4:0)
+}
+function level(x,bw,site,c=s,pulse=null){
+ const [f,dbm,az,h,pol,gated]=nearest(x)
+ const floor=floorAt(x,bw,c)
+ // One-lobe didactic pattern, not a propagation solver.
+ const line=dbm-3*(1-Math.cos((site.az-az)*deg))-1.6*Math.abs(h-site.h)-(pol===site.v?0:5)-6*((x-f)*2000/bw)**2
+ const noise={pk:floor+2,qp:floor-1,av:floor-4}
+ const out={gated:!!gated&&line>noise.pk,source:f,off:NaN}
+ for(const k of ['pk','qp','av']){
+  const ratio=gated&&pulse?pulse[k]:1
+  out[k]=Math.max(noise[k],line+db(ratio))
+ }
+ return out
+}
+function live(mt=s.mtBar,x=s.rx,bw=s.rbw){
+ const pulse=pulseResponse(mt,s.site)
+ return {...level(x,bw,s.site,s,pulse),hits:pulse.hits}
+}
+function sample(c){
+ const arr=[],response=pulseResponse(c.mt,c.site)
+ for(let i=0;i<npts(c);i++){
+  const x=round(c.start+i*spacing(c)/1000),r=level(x,c.bw,c.site,c,response)
+  arr.push({x,y:c.scan.map(type=>r[type])})
+ }
+ return arr
+}
+function pointAt(x,arr=trace){
+ if(!arr.length)return null
+ const i=Math.round((x-arr[0].x)*1000/spacing(scanCfg))
+ return arr[clamp(i,0,arr.length-1)]
+}
+// Local peaks require a rise and fall of at least excursion on both sides.
+// A peak on the first or last sample is deliberately flagged for manual review.
+function candidates(t=0,ex=s.excursion){
+ const found=[]
+ for(let i=1;i<trace.length-1;i++){
+  const p=trace[i],v=p.y[t]
+  if(!Number.isFinite(v)||v<trace[i-1].y[t]||v<=trace[i+1].y[t])continue
+  const edge=dir=>{
+   for(let j=i+dir;j>=0&&j<trace.length;j+=dir){
+    const next=trace[j].y[t]
+    if(next>v)return false
+    if(v-next>=ex)return true
+   }
+   return false
+  }
+  if(edge(1)&&edge(-1))found.push({x:p.x,v,t})
+ }
+ return found.sort((a,b)=>b.v-a.v||a.x-b.x)
+}
+function reduced(){
+ // This profile uses trace 1 as the automatic candidate source, with trace 2 for comparison.
+ let pool=candidates()
+ if(useLimit())pool=pool.filter(a=>a.v>=s.ref-s.margin)
+ if(s.kind==='Peaks')return pool.slice(0,s.numPeaks)
+ const used=Array(s.bands).fill(0)
+ return pool.filter(a=>{
+  let ix=clamp(Math.floor((a.x-scanCfg.start)/(scanCfg.stop-scanCfg.start)*s.bands),0,s.bands-1)
+  return used[ix]++<s.perBand
+ })
+}
+function samePoint(a,b){return Math.abs(a-b)<1e-6}
+const missing=()=>reduced().filter(a=>!list.some(b=>samePoint(a.x,b.x)))
+function bestSetup(x){
+ let best=-Infinity,site={...s.site}
+ for(let v=0;v<=1;v++)for(let az=0;az<360;az+=5)for(let i=10;i<=40;i++){
+  const p={...s.site,v,az,h:i/10},val=level(x,s.rbw,p).pk
+  if(val>best){best=val;site=p}
+ }
+ return site
+}
+function finePeak(x){
+ let max=-Infinity,at=x
+ for(let i=-150;i<=150;i++){
+  let f=round(x+i/1000)
+  if(f<30||f>130)continue
+  let v=level(f,s.rbw,s.site).pk
+  if(v>max){max=v;at=f}
+ }
+ return at
+}
+const fc=v=>Math.max(30,Math.min(130,round(v)))
+const mhz=(v,n=7)=>str(v,n)+' MHz'
+function tuneStep(cursor=false){
+ if(s.tune==='Manual')return s.rxStep/(cursor?1000:100000)
+ if(s.tune==='Harmonic')return s.rxStep/1000
+ const digits=s.tune==='Fine'?(cursor?5:7):(cursor?2:4)
+ return 10**(Math.floor(Math.log10(s.rx))+1-digits)
+}
+function project(x){
+ let a=scanCfg.start,b=scanCfg.stop
+ return s.linear?(x-a)/(b-a):Math.log(x/a)/Math.log(b/a)
+}
+function unproject(r){
+ let a=scanCfg.start,b=scanCfg.stop
+ return s.linear?a+r*(b-a):a*(b/a)**r
+}
+
+
+let s=cfgDefault(),scanCfg,trace=[],list=[],results=[],selected=0
+let phase='demo',menu='meas',pane='',edit=null,traceNum=0
+let fraction=0,startAt=0,cycleMs=4800,passes=0,continuous=false,frameTime=0
+let queue=[],pending=null,auto=false,measureStart=0,measureDuration=0
+let rotation=0,barPeak={},barLast=null,barKey='',lastConfig=null,prevEntry=null
+let practice='guide',chapter='scan',levelPage=0,lab='site'
+let expanded=false,localHelp=false,keyboard=false
+let historyStack=[],redoStack=[],changes=[],path=[],reported=false
+let noticeTimer,confirmFn=null
+const isScanning=()=>phase==='scan'||phase==='hold'
+const inFinal=()=>['final','auto','read','pause'].includes(phase)
+const canAnalyze=()=>trace.length>0&&!isScanning()&&!inFinal()
+const modeNames={meas:'Meas',config:'Meas Config',freq:'Freq',step:'Stepsize',span:'Span',bw:'Bandwidth',sweep:'Sweep',trace:'Trace',traceMode:'Trace',mkr:'Marker',to:'Marker To',amp:'Amplitude',det:'Detector',lines:'Lines',disp:'Display',scan:'Scan',hold:'Scan',final:'Final Meas',input:'Input',trig:'Trigger',home:'Receiver'}
+function normalMenu(){
+ return isScanning()?phase:inFinal()?'final':'meas'
+}
+function setMenu(k){menu=k;pane='';edit=null;keyboard=false}
+function softkeys(){
+ const avail=(k,on)=>on?k:'~'+k
+ const pair=(key,txt,on)=>[key,txt,on]
+ const go=(k,name)=>[k,name,true,'more']
+ switch(menu){
+ case 'meas':return [
+  ['e:rx','Receiver<br>Frequency'],go('m:det','Bargraph<br>Detector'),['e:mtBar','Meas Time'],['~Demod','Demod ▸'],
+  ['add','Add to<br>Peak List'],pair('both','Bargraph +<br>Scan',s.view==='both'),['~IF','Bargraph +<br>IF Analysis'],
+  go('m:disp','More Display<br>Options'),['auto:over','Test<br>Automation']]
+ case 'home':return [['FREQ','Frequency'],['AMPT','Amplitude'],['BW','Bandwidth'],['SWEEP','Sweep'],['TRACE','Trace'],['MKR','Marker'],['MEAS','Meas'],['MEAS CONFIG','Meas Config'],['LINES','Lines']]
+ case 'freq':return [['e:rx','Receiver<br>Frequency'],go('m:step','Stepsize'),null,['e:start','Start'],['e:stop','Stop'],null,['~IF','Signal<br>Track ▸']]
+ case 'step':return [pair('t:Coarse','Auto<br>Coarse',s.tune==='Coarse'),pair('t:Fine','Auto<br>Fine',s.tune==='Fine'),pair('e:rxStep','Stepsize<br>Manual',s.tune==='Manual'),null,null,null,null,null,['m:freq','↑ Up']]
+ case 'span':return [['~IF','IF Span<br>Manual'],null,['~IF','Full Span'],['~IF','Last Span']]
+ case 'bw':return [['e:rbw','Res BW<br>Manual'],pair('rb:120','120 kHz',s.rbw===120),pair('rb:9','9 kHz',s.rbw===9),null,pair('uncouple','CISPR RBW<br>Uncoupled',!s.rxCoupled),['~filter','Filter Type ▸'],null,['~IF','IF Analysis<br>RBW']]
+ case 'sweep':return [['RUN CONT','Run<br>Continuous'],['RUN SINGLE','Run Single'],null,['auto:table','Edit Scan<br>Table'],pair('linear','Freq Axis<br>'+(s.linear?'Lin':'Log'),s.linear),['~fixed','Fixed<br>Frequency'],null,null,['auto:over','Test<br>Automation']]
+ case 'amp':return [['e:att','RF Atten<br>Manual'],pair('preamp','Preamp<br>'+(s.preamp?'On':'Off'),s.preamp),null,['~unit','Unit ▸'],['e:range','Grid Range'],['e:min','Grid Min<br>Level'],null,null,['~input','Input<br>50Ω']]
+ case 'lines':return [pair('assigned','Select<br>Limit Line',s.assigned),pair('limit','Limit Check<br>'+(s.check?'On':'Off'),s.check),null,['e:ref','DEMO Level'],null,null,null,null,['auto:search','Peak<br>Search']]
+ case 'input':return [pair('rf:1','RF Input 1',s.rf===1),pair('rf:2','RF Input 2',s.rf===2),null,null,['~input','Transducer']]
+ case 'trig':return [pair('~trig','Free Run',true),['~trig','External'],['~trig','Video']]
+ case 'disp':return [pair('view:bar','Bargraph',s.view!=='scan'),pair('view:scan','Scan',s.view!=='bar'),['~IF','IF Analysis'],['~spectro','Spectrogram'],null,null,null,null,['m:meas','↑ Up']]
+ case 'config':return [pair('barCont','Continuous<br>Bargraph',s.barRun),pair('barOnce','Single<br>Bargraph',!s.barRun),pair('barHold','Bargraph<br>Maxhold',s.maxhold),['maxReset','Maxhold<br>Reset'],null,null,null,null,['auto:over','Test<br>Automation']]
+ case 'det':return [...['pk','qp','av'].map(k=>pair('bar:'+k,names[k],s.bars.includes(k))),['~ca','CISPR<br>Average'],['~rms','RMS'],null,['~couple','Couple to<br>Scan Trace'],null,['m:meas','↑ Up']]
+ case 'trace':return [['trace:0','Trace 1 ▸'],['trace:1','Trace 2 ▸'],['~trace','Trace 3 ▸'],null,null,null,['traceExport','ASCII Trace<br>Export'],null,['auto:traces','Trace /<br>Final Meas']]
+ case 'traceMode':return [pair('tm:ClrW','Clear Write',s.mode[traceNum]==='ClrW'),pair('tm:MaxH','Max Hold',s.mode[traceNum]==='MaxH'),null,['auto:traces','Scan<br>Detector'],['auto:traces','Final Meas<br>Detector'],null,null,null,['m:trace','↑ Up']]
+ case 'mkr':return [pair('marker','Marker 1',s.marker),['mtrace','Marker to<br>Trace '+(s.mtrace+1)],null,['tune','Tune to<br>Marker'],pair('track','Marker<br>Track',s.track),['mkstep','Marker to<br>Stepsize'],null,null,['off','All Marker<br>Off']]
+ case 'to':return [['marker','Select<br>Marker (1)'],['peak','Peak'],['next','Next Peak'],['modeNext','Next Mode<br>'+({'<':'&lt;','>':'&gt;',abs:'abs'}[s.nextMode])],null,['e:excursion','Peak<br>Excursion'],null,null,['MKR','Marker']]
+ case 'scan':return [['hold','Hold Scan'],null,null,null,null,null,null,null,['stop','Stop Scan']]
+ case 'hold':return [['resume','Continue<br>at Hold'],['rec','Continue at<br>Rec Freq'],['~frame','Continue<br>at Frame'],null,['e:rx','Receiver<br>Frequency'],null,null,null,['stop','Stop Scan']]
+ case 'final':return [
+  [avail('holdFinal',phase==='auto'||phase==='read'),'Hold Final<br>Meas'],
+  pair('selectAuto','Automatic<br>Final',auto),pair('selectInt','Interactive<br>Final',!auto),null,
+  [avail('skip',!auto&&phase!=='read'),'Skip<br>Frequency'],[avail('getmax',!auto&&phase!=='read'),'Get<br>Maxhold'],
+  [avail('measure',phase==='final'||phase==='pause'),'Measure'],null,['abort','Stop Final<br>Meas']]
+ default:return []
+ }
+}
+function menuView(){
+ const items=softkeys()
+ const key=(v,n)=>{
+  if(!v)return '<div class="blank"></div>'
+  const [k,title,active,kind]=v
+  const cl=k.startsWith('~')?'inactive':k==='e:'+edit?.key?'dialogOpen':active&&!kind?'selected':''
+  return btn(k,title,cl+' '+(kind||''),'aria-label="'+title.replaceAll('<br>',' ').replace(' ▸','')+'"')
+ }
+ id('menu').innerHTML=btn('menuTop',modeNames[menu]+(menu==='traceMode'?' '+(traceNum+1):''),'menuTitle')+Array.from({length:9},(_,i)=>key(items[i],i)).join('')
+}
+function currentBars(){
+ const k=JSON.stringify([s.rx,s.site,s.rbw,s.mtBar,s.att,s.preamp,s.barRun])
+ if(!barLast||(s.barRun&&k!==barKey)){
+  barLast=live();barKey=k
+  for(let d of s.bars)barPeak[d]=Math.max(barLast[d],barPeak[d]??-Infinity)
+ }
+ return barLast
+}
+function channels(){
+ const u=unit(),l=currentBars(),showScan=s.view!=='bar'
+ $('.lcd-main').classList.toggle('bigBars',!showScan)
+ id('bars').classList.toggle('hide',s.view==='scan')
+ id('scan').classList.toggle('hide',!showScan)
+ const rbwFine=s.rbw!==120&&!s.rxCoupled?'*':''
+ id('info').innerHTML=`<div class="channel"><b>Receiver</b><span>${inFinal()?'Final · '+(results.length+1)+' / '+list.length:!s.barRun?'SGL · HELD':''}</span>
+ ${btn('MODE','▾')}</div>
+ <div class="spec"><strong>${s.correction?'RE SIM':'RF SIM'}</strong>${btn('BW','<strong>RBW</strong> '+s.rbw+' kHz'+rbwFine)}${btn('e:mtBar','<strong>MT</strong> '+s.mtBar+' ms')}<span>${s.correction?'AF + Cable − Gain':'Input level'}</span></div>
+ <div class="spec">${btn('INPUT/OUTPUT','<strong>Input</strong> '+s.rf+' DC <em>●</em>')}${btn('AMPT','<strong>Att</strong> '+s.att+' dB')}<span><strong>Preamp</strong> ${s.preamp?'On':'Off'}</span>${btn('auto:table','<strong>Step</strong> '+str(spacing(scanCfg),1)+' kHz')}</div>`
+ const meter=v=>clamp((display(v)-s.min)*100/s.range,0,100)
+ id('bars').innerHTML=`<div class="level"><span>Level</span><span>${u}</span>${btn('e:rx','Frequency <strong>'+mhz(s.rx)+'</strong>')}</div>`+
+ s.bars.map(k=>`<div class="bar" style="color:${colors[k]}"><span>${btn('m:det',names[k])}</span><b>${str(display(l[k]))}</b><div class="meter"><i style="width:${meter(l[k])}%"></i>
+ ${s.maxhold?'<u style="left:'+meter(barPeak[k]??l[k])+'%"></u>':''}<b>${Array.from({length:5},(_,i)=>'<span>'+str(s.min+i*s.range/4,0)+'</span>').join('')}</b></div></div>`).join('')
+ id('tracehead').innerHTML='Scan '+scanCfg.scan.map((d,i)=>d==='off'?'':`<span><b style="color:${trColors[i]}">●</b> ${i+1}${tags[d]} ${scanCfg.mode[i]}</span>`).join('')+
+ `<small>${scanCfg.bw} kHz　${scanCfg.mt} ms　${npts(scanCfg)} pts</small>`
+ id('axis').innerHTML=`<span>Start ${mhz(scanCfg.start,2)}</span><span>${s.linear?'Lin':'Log'}</span><span>Stop ${mhz(scanCfg.stop,2)}</span>`
+}
+function stateLine(){
+ const txt={demo:'Measuring…',idle:trace.length?'Scan complete':'No data',scan:'Scanning…',hold:'Hold Scan',read:'Measuring…',auto:'Auto Final',pause:'Final on hold',final:'Ready · Measure'}[phase]
+ const detail=isScanning()?mhz(unprojectLinear(fraction),3):inFinal()?mhz(s.rx,4):list.length?'Peak List · '+list.length:''
+ id('status').innerHTML=`<b>SIM</b> ${detail}<span>${txt}</span><div><i></i></div><time>${phase==='scan'?passes+1+'/'+(continuous?'∞':s.count):'LOCAL'}</time>`
+}
+function unprojectLinear(v){return scanCfg.start+(scanCfg.stop-scanCfg.start)*v}
+function progressView(){
+ const v=phase==='read'?clamp((performance.now()-measureStart)/measureDuration,0,1):inFinal()?results.length/Math.max(1,list.length):fraction
+ const el=$('#status i');if(el)el.style.width=(100*v)+'%'
+}
+function draw(){
+ const cv=id('chart'),w=cv.clientWidth,h=cv.clientHeight
+ if(w<50||h<28)return
+ const d=Math.min(2.5,Math.max(1.6,window.devicePixelRatio)),ctx=cv.getContext('2d')
+ if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+ ctx.setTransform(d,0,0,d,0,0)
+ ctx.fillStyle='#020203';ctx.fillRect(0,0,w,h)
+ const font=Math.max(9,w*.0233),Y=v=>h-2-(h-6)*(display(v)-s.min)/s.range,X=x=>project(x)*(w-2)+1
+ const txt=(msg,x,y,color,align='left',bold=false)=>{
+  ctx.fillStyle=color;ctx.font=(bold?'600 ':'')+font+'px Arial';ctx.textAlign=align
+  ctx.fillText(msg,x,y)
+ }
+ function line(x,y,a,b,c){
+  ctx.strokeStyle=c;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()
+ }
+ ctx.lineWidth=.68
+ for(let i=1;i<8;i++){
+  let v=s.min+s.range*i/8,y=h-2-(h-6)*i/8
+  line(0,y,w,y,'#555860')
+  if(y>font*3&&(!s.assigned||!s.correction||Math.abs(y-Y(s.ref))>font*1.25))txt(str(v,0),3,y-2,'#adadb3')
+ }
+ for(let i=1;i<20;i++){
+  let x=(w-2)*i/20
+  if(i%2)ctx.setLineDash([2,3])
+  line(x,0,x,h,i%2?'#363a44':'#595e66')
+  ctx.setLineDash([])
+ }
+ const yref=Y(s.ref)
+ if(s.assigned&&s.correction){
+  line(0,yref,w,yref,'#e53940')
+  txt('DEMO '+s.ref,3,yref-3,'#ff5757')
+ }
+ const end=isScanning()?Math.floor(fraction*trace.length):trace.length
+ function curve(t,n,c){
+  if(n<1||scanCfg.scan[t]==='off')return
+  ctx.strokeStyle=c;ctx.lineWidth=.92;ctx.beginPath()
+  for(let i=0;i<n;i++)ctx.lineTo(X(trace[i].x),Y(trace[i].y[t]))
+  ctx.stroke()
+ }
+ for(const t of [1,0]){
+  if(phase==='demo')curve(t,trace.length,t?'#295491':'#ad9925')
+  curve(t,phase==='demo'?Math.floor(fraction*end):end,trColors[t])
+ }
+ if(isScanning()||phase==='demo'){
+  const px=X(unprojectLinear(fraction))
+  line(px,0,px,h,'#bfffff9c')
+ }
+ if(!trace.length){txt('RUN SINGLE',w/2,h*.52,'#ddd','center',true);return}
+ if(s.symbols&&list.length){
+  ctx.lineWidth=1.5
+  for(const v of list){
+   let x=X(v.x),y=Y(v.v)
+   line(x-3,y,x+3,y,'#ff2829');line(x,y-3,x,y+3,'#ff2829')
+  }
+ }
+ if(s.kind==='Subranges'&&list.length)for(let i=1;i<s.bands;i++){
+  let x=X(unprojectLinear(i/s.bands))
+  line(x,0,x,h,'#00c9df77')
+ }
+ ctx.fillStyle='#0009';ctx.fillRect(0,0,w*.39,font*2.8)
+ txt(s.correction?(s.assigned?'Line  DEMO   '+(s.check?'ON':'OFF'):'Limit line off'):'RF input · uncorrected',5,font*1.03,'#459edf','left',true)
+ txt(unit()+'   '+(s.correction?'+8 dB*':''),5,font*2.23,'#459edf')
+ const mk=pointAt(s.m)
+ if(s.marker&&mk&&Number.isFinite(mk.y[s.mtrace])&&(!isScanning()||mk.x<=unprojectLinear(fraction))){
+  const x=X(mk.x),y=Y(mk.y[s.mtrace]),cy='#4cffff'
+  ctx.fillStyle='#000b';ctx.fillRect(w*.60,0,w*.4,font*2.7)
+  txt('M1['+(s.mtrace+1)+']     '+str(display(mk.y[s.mtrace]))+' '+unit(),w-5,font*1.02,cy,'right',true)
+  txt(mhz(mk.x),w-5,font*2.26,cy,'right',true)
+  ctx.fillStyle=cy;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-4,y-8);ctx.lineTo(x+4,y-8);ctx.fill()
+  txt('M1',clamp(x,10,w-12),y-11,cy,'center',true)
+ }
+ if(project(s.rx)>=0&&project(s.rx)<=1){
+  let x=X(s.rx)
+  line(x,0,x,h,'#0bcac8a6')
+  txt('TF',clamp(x,10,w-10),h-4,'#57c7c8','center')
+ }
+}
+
+
+// Test Automation is a modal on the instrument, never a row of fictitious hardware keys.
+const tabList={over:'Overview',table:'Scan Table',search:'Peak Search',list:'Peak List',traces:'Trace / Final Meas',results:'Final Peak List'}
+const tabs=Object.keys(tabList)
+const toggle=(k,b)=>`<span class="switch">${btn(k+':0','OFF',b?'':'chosen')}${btn(k+':1','ON',b?'chosen':'')}</span>`
+const row=(title,content)=>`<div class="r"><span>${title}</span>${content}</div>`
+const value=(k,title)=>btn('e:'+k,title,'value'+(edit?.key===k?' chosen':''))
+const traceIcon='<rect x="0" y="0" width="42" height="30" fill="black" stroke="none"/><path d="M1 23l4-6 3 4 3-8 2 9 5-1 4-17 3 18 4-4 4 6 3-14 2 10 3 3" stroke="#ece33e" fill="none" stroke-width="1.1"/>'
+const crossIcon='<path d="M19 5h6m-3-3v6M8 13h6m-3-3v6M33 10h6m-3-3v6" stroke="#f5242b"/>'
+const gridIcon='<path d="M10 1h17l6 6v22H10Z" stroke="#838393" fill="white"/><path stroke="#1d899e" d="M12 8h19M12 12h19M12 16h19M12 20h19M12 24h19M17 8v16m7-16v16"/>'
+function overview(){
+ const box=(t,icon,file=false)=>`<div class="${file?'file':''}">${file?'':tabList[t]}${btn('auto:'+t,svg(icon,'0 0 42 30'),'','aria-label="Open '+tabList[t]+'"')}${file?tabList[t]:''}</div>`
+ const gate=(k,v)=>btn('gate:'+k,svg('<path d="M0 12h8m8 0h8M8 12l8 '+(v?'0':'-6')+'"/>'),v?'junction chosen':'junction','aria-label="Include '+k+'" aria-pressed="'+v+'"')
+ return `<div class="flow">
+ ${box('table',traceIcon)}${gate('Peak',s.includePeak)}${box('search',traceIcon+crossIcon)}
+ ${gate('Final',s.includeFinal)}${box('traces',traceIcon+crossIcon+'<path d="M1 2h11" stroke="#4ff"/>')}
+ ${box('list',gridIcon,true)}${box('results',gridIcon,true)}</div>
+ <div class="grid"><div>${row('Fixed Frequency',btn('~fixed','OFF'))}
+ ${row('Scan Parameter',btn('auto:table','Scan Table','chosen'))}</div>
+ <div>${row('Scan Count',value('count',s.count))}${row('Mode',s.interactive?'Interactive':'Automatic')}</div></div>`
+}
+function scanTable(){
+ const range=[['Range Start',value('start',mhz(s.start,3))],['Range Stop',value('stop',mhz(s.stop,3))],
+ ['Step Size',s.stepMode==='LIN'?value('step',s.step+' kHz'):btn('~step',str(spacing(s),2)+' kHz')],
+ ['Res BW',value('bw',s.bw+' kHz')],['Meas Time',value('mt',s.mt+' ms')],['RF Attenuation',value('att',s.att+' dB')],
+ ['Preamplifier',toggle('preamp',s.preamp)],['RF Input',btn('inputCycle',s.rf)]]
+ return `<div class="scantable">
+ <div class="range"><center>Range 1</center>${range.map(a=>row(...a)).join('')}</div>
+ <div>${row('Scan Start',value('start',mhz(s.start,3)))}${row('Scan Stop',value('stop',mhz(s.stop,3)))}
+ ${row('Step Mode','<span class="switch">'+['AUTO','LIN'].map(k=>btn('stepMode:'+k,k,k===s.stepMode?'chosen':'')).join('')+'</span>')}
+ ${row('Time Domain Scan',btn('~tds','OFF'))}
+ <div class="sum">${npts(s)} points　·　${str(npts(s)*s.mt*s.count/1000,3)} s*<p>${T('仅计驻留时间。这里练一个连续频段。','Dwell only. One training range.')}</p></div>
+ <p>${T('修改后按 RUN SINGLE 重扫。步进与调谐旋钮各自独立。','Press RUN SINGLE to apply. Tuning step is separate.')}</p>
+ </div></div>`
+}
+function searchPanel(){
+ const group=(k,content)=>`<fieldset>${btn('kind:'+k,k,k===s.kind?'chosen':'','style="width:100%"')}${content}</fieldset>`
+ return `<div class="grid">${group('Peaks',row('No. of Peaks',value('numPeaks',s.numPeaks)))}${group('Subranges',row('No. of Subranges',value('bands',s.bands))+row('Peaks/Subrange',value('perBand',s.perBand)))}
+ ${row('Peak Excursion',value('excursion',s.excursion+' dB'))}${row('Margin',value('margin',s.margin+' dB'))}</div>
+ <fieldset><legend>Select Limit Line</legend>
+ <div class="chosenline"><b>DEMO　${s.ref} dBµV/m</b> <span>${s.assigned?'Trace 1':'—'}　${s.correction?'Compatible':'Unit mismatch'}</span>${value('ref',s.ref+' dBµV/m')}</div>
+ ${row(btn('assign','Assign to Trace')+btn('unassign','Deselect All'),'Limitcheck '+toggle('check',s.check))}</fieldset>
+ <p>${T('本例仅用 Trace 1 选点。','Selection uses Trace 1 only. ')}${useLimit()?T('筛选线 ','Cutoff ')+(s.ref-s.margin)+' dBµV/m':T('未按练习线筛选。','No limit filter.')}</p>`
+}
+function tracePanel(){
+ const select=(k,options,active)=>'<div class="switch">'+options.map(x=>btn(k+x,names[x]||x,x===active?'chosen':'')).join('')+'</div>'
+ return `<div class="grid">${row('Final Meas Time',value('finalTime',s.finalTime+' ms'))}${row('Interactive Mode',toggle('interactive',s.interactive))}</div>`+
+ [0,1].map(i=>`<fieldset><legend>Trace ${i+1}</legend>
+ ${row('Trace Mode',select('mode:'+i+':',['ClrW','MaxH'],s.mode[i]))}
+ ${row('Scan Detector',select('scan:'+i+':',i?['pk','av','off']:['pk','av'],s.scan[i]))}
+ ${row('Final Detector',select('final:'+i+':',['pk','qp','av','off'],s.final[i]))}
+ </fieldset>`).join('')+
+ `<p>${T('改扫描检波器后需重扫。此练习只从 Trace 1 取点，Trace 2 在同频做对照。','Rescan after changing scan detectors. Trace 1 supplies peaks. Trace 2 compares at the same frequencies.')}</p>`
+}
+function tableRows(final){
+ if(!final)return list.map((r,i)=>({i,x:r.x,v:r.v,label:r.manual?'Manual':'1 '+names[scanCfg.scan[0]],note:r.manual?'TF':'Scan'}))
+ const rows=[]
+ results.forEach((r,i)=>{
+  if(r.kind!=='measure'){
+   rows.push({i,x:r.x,v:r.kind==='skip'?null:r.v,label:r.kind==='skip'?'Skipped':'Scan Max',note:r.kind==='skip'?'—':'Prescan'})
+  }else r.detectors.forEach((d,t)=>{
+   if(d!=='off')rows.push({i,x:r.x,v:r.reading[d],label:(t+1)+' '+names[d],note:r.time+' ms'})
+  })
+ })
+ return rows
+}
+function peakPanel(final=false){
+ let rows=tableRows(final)
+ const over=final?results.length:list.length
+ const head=`<div class="r"><b>${final?'Final Peak List':'Peak List'} · ${over}</b><span>${useLimit()?'Δ = Level − DEMO ('+s.ref+')':'Limit not applied'}</span></div>`
+ const body=rows.map(r=>`<tr data-k="row:${r.i}" class="${r.i===selected?'selectedrow':''}" tabindex="0" aria-selected="${r.i===selected}">
+ <td>${r.label}</td><td>${mhz(r.x,5)}</td><td>${r.v==null?'—':str(display(r.v))}</td><td>${useLimit()&&r.v!=null?str(r.v-s.ref):'—'}</td><td>${r.note}</td></tr>`).join('')
+ let currently=results[selected]
+ let explanation=final?(currently?.kind==='measure'?`${currently.site.az}° · ${currently.site.h} m · ${currently.site.v?'V':'H'}　${currently.site.hz} Hz　RBW ${currently.bw} kHz`:T('跳过及引用预扫值的行未做精测。','Skipped or scan-only rows are not final readings.')):T('单击选行，方向键移动。','Select a row, then use arrows.')
+ return head+`<div class="sheet"><table><thead><tr><th>Trace/Detector</th><th>Frequency</th><th>${unit()}</th><th>Δ Limit · dB</th><th>Source</th></tr></thead>
+ <tbody>${body||'<tr><td colspan="5">'+(final?'Run Final Test':'Peak Search / Insert Frequency')+'</td></tr>'}</tbody></table></div>
+ <div class="rowbuttons">${final?btn('auto:list','Peak List')+btn('review','Review'):btn('e:insert','Insert Frequency')+btn('delete','Delete Frequency')+btn('sort','Sort by Delta Limit')}</div>
+ ${row('Symbols '+toggle('symbols',s.symbols),btn('export','Peak List Export'))}<p>${explanation}</p>`
+}
+function autoView(){
+ const panels={over:overview,table:scanTable,search:searchPanel,list:()=>peakPanel(),results:()=>peakPanel(true),traces:tracePanel}
+ return `<div class="tabs">${tabs.map(k=>btn('auto:'+k,tabList[k],pane===k?'here':'')).join('')}</div>
+ <div class="inside">${panels[pane]()}</div><div class="actions">${btn('search','Peak Search')+btn('runFinal','Run Final Test')}</div>`
+}
+function overlayView(){
+ const el=id('overlay')
+ if(!pane){el.innerHTML='';return}
+ const titles={mode:'Mode',save:'Save / Recall',disp:'Display',lines:'Limit Lines',kb:'Keyboard',setup:'Setup'}
+ const automation=tabs.includes(pane)
+ let body=''
+ if(automation)body=autoView()
+ else if(pane==='mode')body=`<div class="rowbuttons">${btn('measMode','Receiver','chosen')+btn('~spectrum','Spectrum')+btn('~realtime','Real-Time Spectrum')}</div>
+ <p>${T('当前练习使用接收机模式。频谱分析和实时频谱的功能与菜单不在本课。','This lesson uses Receiver mode. Analyzer and real-time menus are outside this exercise.')}</p>`
+ else if(pane==='save')body=`<div class="rowbuttons">${btn('save','Save Settings')+btn('recall','Recall Settings','',lastConfig?'':'disabled')+btn('report','Training CSV')}</div>
+ <p>${T('设置仅保存在当前页面内，关闭后清除。导出的 CSV 是本课记录。','Settings remain in this page only. The CSV contains exercise results.')}</p>`
+ else if(pane==='disp')body=`<div class="rowbuttons">${btn('both','Bargraph + Scan')+btn('onlyScan','Scan')+btn('onlyBar','Bargraph')}</div>`
+ else if(pane==='lines')body=`${row('DEMO  '+s.ref+' dBµV/m',toggle('assigned',s.assigned))}${row('Limit Check',toggle('check',s.check))}
+ ${row('DEMO level',value('ref',s.ref))}<p>${T('水平练习线不代表任何产品限值。','Horizontal training line only.')}</p>`
+ else if(pane==='setup')body=`<h3>EMI Lab · Receiver</h3><p>${T('教学面板参考 ESR 用户手册第 13 版，固件 3.66。未仿真操作系统、许可证、校准和远程控制。','Teaching panel based on ESR manual v13, FW 3.66. No OS, licensing, calibration or remote control.')}</p>${btn('read:scope','Scope & references')}`
+ if(!automation)body='<div class="inside">'+body+'</div>'
+ el.innerHTML=`<div class="panel"><div class="titlebar">${automation?'Test Automation':titles[pane]}<span>SIM　${btn('ESC','×','','aria-label="Close dialog"')}</span></div>${body}</div>`
+ const item=el.querySelector('tr.selectedrow'),sheet=el.querySelector('.sheet')
+ if(item&&sheet)sheet.scrollTop=Math.max(0,item.offsetTop-sheet.offsetTop-item.offsetHeight*2)
+}
+
+
+const numericFields={
+ rx:['Receiver Frequency','MHz',30,130],m:['Marker 1','MHz',30,130],insert:['Insert Frequency','MHz',30,130],
+ start:['Start Frequency','MHz',30,129.999],stop:['Stop Frequency','MHz',30.001,130],
+ step:['Step Size','kHz',1,1000],rxStep:['Stepsize Manual','kHz',.01,10000],
+ bw:['Res BW / Scan','kHz',9,120],rbw:['Res BW Manual','kHz',9,120],
+ mt:['Meas Time / Scan','ms',.01,1000],mtBar:['Meas Time / Bargraph','ms',.01,5000],
+ finalTime:['Final Measurement Time','ms',.01,5000],att:['RF Atten Manual','dB',0,40],
+ min:['Grid Min Level','dB',-20,30],range:['Grid Range','dB',40,120],ref:['DEMO Line','dBµV/m',20,75],
+ excursion:['Peak Excursion','dB',1,40],margin:['Margin','dB',0,30],numPeaks:['No. of Peaks','',1,32],
+ bands:['No. of Subranges','',1,20],perBand:['Peaks per Subrange','',1,10],count:['Scan Count','',1,10]
+}
+function unitOptions(k){
+ const unit=numericFields[k][1]
+ return unit==='MHz'||unit==='kHz'?unitKeys:unit==='ms'?['s','ms','µs','ns']:[]
+}
+function editorView(){
+ let el=id('editor')
+ if(!edit){
+  el.innerHTML=keyboard?`<div class="titlebar">Keys ${btn('Keyboard','×')}</div><p>${T('点一个数值字段启动数字输入。','Select a numeric field to start entry.')}</p>`:''
+  return
+ }
+ const {key:k,buf,error}=edit
+ const [name,u]=numericFields[k],units=unitOptions(k)
+ const x=k==='insert'?s.rx:s[k]
+ const base=u==='MHz'?mhz(x):x+' '+u
+ const prompt=error||T('输入数字后按单位键。ESC 取消。','Type digits, then the unit. ESC cancels.')
+ el.innerHTML=`<div class="titlebar">${name}${btn('ESC','×')}</div><div class="digits">${buf?'<strong>'+buf+'▏</strong>':'<b>'+base+'</b>'}<span>${u}</span></div>
+ <p class="${error?'err':''}">${prompt}</p>
+ ${keyboard?[['7','8','9','BACKSPACE'],['4','5','6','ESC'],['1','2','3','ENTER'],['0','.','−']].map(arr=>'<div class="r">'+arr.map(d=>btn(d,d==='BACKSPACE'?'←':d)).join('')+'</div>').join(''):''}
+ <div class="r">${units.map((v,i)=>btn(unitKeys[i],v)).join('')}${btn('ENTER','ENTER')}</div>`
+}
+function begin(k){
+ if(k==='insert'&&!canAnalyze())return notify(T('请先完成预扫。','Finish a scan first.'))
+ if(inFinal()&&!['rx','mtBar','rxStep'].includes(k))return notify(T('精测时仅调整当前调谐和电平条。','Only tuning and bargraph entries are available in a final run.'))
+ if(k==='step'&&s.stepMode!=='LIN')return explain('step')
+ edit={key:k,buf:'',error:'',old:s[k]}
+ if(k==='m'){s.marker=true;mark(s.m)}
+}
+function remember(){
+ if(inFinal()||isScanning())return
+ historyStack.push({config:structuredClone(s),items:list.slice(),data:results.slice(),selected})
+ if(historyStack.length>45)historyStack.shift()
+ redoStack.length=0
+}
+function undo(redo=false){
+ if(inFinal()||isScanning())return notify(T('请先结束当前测量。','Finish this run first.'))
+ const a=redo?redoStack:historyStack,b=redo?historyStack:redoStack
+ if(!a.length)return notify(T('没有可恢复的设置。','No earlier setting.'))
+ b.push({config:s,items:list.slice(),data:results.slice(),selected})
+ const snap=a.pop()
+ s=structuredClone(snap.config);list=snap.items.slice();results=snap.data.slice();selected=snap.selected
+ edit=null;barLast=null
+}
+function acceptable(k,v){
+ const [name,u,a,b]=numericFields[k]
+ if(!Number.isFinite(v)||v<a||v>b)return T('练习范围 ','Training range ')+a+' … '+b+' '+u
+ if(u===''&&!Number.isInteger(v))return T('请用整数。','Enter a whole number.')
+ if(['m','insert'].includes(k)&&(v<scanCfg.start||v>scanCfg.stop))return T('超出已扫范围。','Outside the scanned range.')
+ if((k==='start'&&v>=s.stop)||(k==='stop'&&v<=s.start))return 'Start < Stop'
+ if(npts({...s,[k]:v})>maxPointCount)return T('超过 45000 点，请缩小范围或增大步进。','Over 45000 points. Narrow range or increase step.')
+ if(inFinal()&&k==='rx'&&Math.abs(v-queue[0].x)>.500001)return T('本练习仅允许在当前候选点 ±500 kHz 内微调。','Training fine-tune range is ±500 kHz around this entry.')
+ if(k==='rbw'&&v!==120&&s.rxCoupled&&s.bars.includes('qp'))return T('QP 频段耦合开启。先核对 CISPR RBW Uncoupled。','QP coupling enabled. Check CISPR RBW Uncoupled.')
+ return ''
+}
+function setValue(k,val,fromDial=false){
+ let v=round(val)
+ const error=acceptable(k,v)
+ if(error){if(edit)edit.error=error;else notify(error);return false}
+ if(['rbw','bw'].includes(k)&&v!==120&&v!==9){
+  v=120;notify(T('本课使用 9 和 120 kHz 两档，已上取至 120 kHz。','The exercise uses 9 and 120 kHz. Rounded up to 120 kHz.'))
+ }
+ if(k==='insert'){manualPeak(v);return true}
+ if(fromDial&&edit)edit.buf=edit.error=''
+ if(s[k]!==v){
+  remember()
+  prevEntry={k,v:s[k]}
+ }
+ if(k==='m'){mark(v);return true}
+ s[k]=v
+ if(k==='rxStep')s.tune='Manual'
+ if(k==='rx')changes.push('rxSet')
+ if(['mtBar','finalTime','mt'].includes(k))chapter='timing'
+ if(['bw','step','start','stop'].includes(k))chapter='scan'
+ if(k==='rbw')chapter='bandwidth'
+ return true
+}
+function numericPress(k){
+ if(!edit){
+  if(k==='ESC'){closeLayer();return}
+  if(k==='BACKSPACE'&&prevEntry){let {k:field,v}=prevEntry;setValue(field,v);return}
+  if(k==='ENTER'){if(pane==='list'&&list[selected]){mark(list[selected].x);notify(T('已标记此行，接收机频率未自动改变。','Row marked. Tuning follows only with tracking.'))}return}
+  if(pane||unitKeys.includes(k))return notify(T('先选择要编辑的字段。','Select an input field first.'))
+  begin('rx')
+ }
+ if(!edit)return
+ const key=edit.key
+ edit.error=''
+ if(k==='ESC'){edit=null;keyboard=false;return}
+ if(k==='BACKSPACE'){edit.buf=edit.buf.slice(0,-1);return}
+ if(k==='−'){edit.buf=edit.buf.startsWith('-')?edit.buf.slice(1):'-'+edit.buf;return}
+ if(k==='.'||/^[0-9]$/.test(k)){
+  if(k==='.'&&edit.buf.includes('.'))return
+  if(edit.buf.length<13)edit.buf+=k
+  return
+ }
+ if(!edit.buf){
+  if(k==='ENTER'&&key==='insert')manualPeak(s.rx)
+  edit=null;keyboard=false;return
+ }
+ const unit=numericFields[key][1],ix=unitKeys.indexOf(k)
+ const fac=unit==='MHz'?[1000,1,.001,.000001]:unit==='kHz'?[1000000,1000,1,.001]:unit==='ms'?[1000,1,.001,.000001]:null
+ const val=Number(edit.buf)*(fac?fac[ix<0?3:ix]:1)
+ if(setValue(key,val)){
+  if(key==='rx'&&ix===1)changes.push('MHz')
+  edit=null;keyboard=false
+ }else if(edit&&k==='ENTER'&&fac)edit.error+=T('　ENTER 按最小单位提交。',' ENTER uses the smallest unit.')
+}
+function spin(n,cursor=false){
+ if(!n)return
+ if(!cursor){rotation+=n*12;$('.knob').style.transform='rotate('+rotation+'deg)'}
+ if(!edit&&pane){
+  if(pane==='list'||pane==='results'){
+   const arr=pane==='list'?list:results
+   selected=clamp(selected+n,0,Math.max(0,arr.length-1))
+  }else if(tabs.includes(pane))openTab(tabs[(tabs.indexOf(pane)+n+tabs.length*20)%tabs.length])
+  render()
+  return
+ }
+ const k=edit?.key??((menu==='mkr'||menu==='to')&&s.marker?'m':'rx')
+ if(['auto','read'].includes(phase))return
+ let inc=1
+ if(k==='rx')inc=tuneStep(cursor)
+ else if(k==='m')inc=spacing(scanCfg)/1000
+ else if(k==='start'||k==='stop'||k==='insert')inc=cursor?1:.01
+ else if(['bw','rbw'].includes(k))inc=111
+ else if(k==='mt'||k==='mtBar'||k==='finalTime')inc=cursor?10:1
+ else if(cursor&&['step','rxStep'].includes(k))inc=10
+ let v=(k==='insert'?s.rx:s[k])+inc*n
+ if(k==='insert'){
+  const initial=edit.buf?+edit.buf:s.rx
+  edit.buf=String(round(initial+n*inc));editorView();return
+ }
+ setValue(k,v,true)
+ if(!edit&&k==='rx')menu=inFinal()?'final':'freq'
+ if(k==='rx'||k==='m')changes.push('dial')
+ render()
+}
+function mark(x){
+ const p=pointAt(x)
+ if(!p)return
+ s.marker=true;s.m=p.x
+ if(s.track)s.rx=s.m
+}
+function moveMarker(next=false){
+ if(!canAnalyze())return notify(T('请先完成预扫。','Finish a scan first.'))
+ const pts=candidates(s.mtrace)
+ let target=pts[0]
+ if(next){
+  let active=pointAt(s.m)
+  if(s.nextMode==='abs'){
+   const ix=pts.findIndex(v=>samePoint(v.x,active.x))
+   target=ix<0?pts.find(v=>v.v<active.y[s.mtrace]):pts[ix+1]
+  }else target=pts.filter(v=>s.nextMode==='<'?v.x<s.m:v.x>s.m).sort((a,b)=>Math.abs(a.x-s.m)-Math.abs(b.x-s.m))[0]
+ }
+ if(!target)return notify(T('该方向未找到更多峰。','No more peaks in this direction.'))
+ remember();mark(target.x);changes.push('found');chapter='marker'
+}
+function manualPeak(x){
+ if(!canAnalyze())return notify(T('先完成一轮扫描。','Complete a scan first.'))
+ if(x<scanCfg.start||x>scanCfg.stop)return notify(T('当前调谐超出扫描范围。','Receiver frequency is outside the scan range.'))
+ const i=list.findIndex(r=>samePoint(r.x,x))
+ if(i>=0){selected=i;notify(T('该频点已在列表中。','Already in the list.'));return}
+ remember()
+ list.push({x,v:pointAt(x).y[0],t:0,manual:true})
+ results=[];selected=list.length-1;changes.push('manual')
+ notify(T('已加入接收机频率 ','Added frequency ')+mhz(x,5)+T('，预扫值取最近采样点。','. Level uses the nearest scan sample.'))
+}
+function searchPeaks(show=true){
+ if(!canAnalyze())return notify(T('先完成一轮预扫描。','Run a complete prescan first.'))
+ remember()
+ list=reduced();results=[];selected=0;changes.push('reduced');chapter='selection'
+ if(show)openTab('list')
+ if(!list.length)notify(T('没有入选点，请检查余量、扫描覆盖和峰值条件。','No peaks. Check margin, coverage and excursion.'))
+}
+function freshDemo(){
+ trial=null;s=cfgDefault();scanCfg=structuredClone(s);trace=sample(scanCfg)
+ list=[];results=[];selected=0;queue=[];pending=null
+ phase='demo';menu='meas';pane='';edit=null;keyboard=false;traceNum=0
+ fraction=.17;cycleMs=5400;startAt=performance.now()-fraction*cycleMs
+ passes=0;barPeak={};barLast=null;rotation=0;prevEntry=null
+ historyStack=[];redoStack=[];changes=[];path=[];chapter='scan';reported=false
+ s.m=pointAt(s.m).x;lab='site';localHelp=false
+ $('.knob').style.transform='rotate(0deg)'
+}
+function newSweep(){
+ scanCfg=structuredClone(s)
+ let points=sample(scanCfg)
+ if(passes&&trace.length===points.length){
+  for(let i=0;i<points.length;i++)for(let j=0;j<2;j++){
+   if(scanCfg.mode[j]==='MaxH')points[i].y[j]=Math.max(trace[i].y[j],points[i].y[j])
+  }
+ }
+ trace=points
+ // Accelerate long lab runs while keeping the effect of point count and dwell visible.
+ cycleMs=clamp(800+Math.sqrt(trace.length*s.mt)*42,1250,7700)
+ fraction=0;startAt=performance.now();phase='scan'
+}
+function run(cont){
+ if(inFinal())return notify(T('先完成或停止精测。','Finish or stop the final run first.'))
+ if(npts(s)>maxPointCount||npts(s)<3)return notify(T('本练习每次扫描需 3–45000 点。','Use 3 to 45000 samples per scan.'))
+ continuous=cont;passes=0;results=[];list=[];selected=0
+ historyStack=[];redoStack=[];barPeak={};prevEntry=null
+ changes=[];reported=false;chapter='scan'
+ if(s.view==='bar')s.view='both'
+ if(s.scan[s.mtrace]==='off')s.mtrace=0
+ setMenu('scan');newSweep()
+ mark(clamp(s.m,s.start,s.stop))
+}
+function finishSweep(){
+ passes++
+ if(continuous||passes<scanCfg.count){newSweep();render();return}
+ phase='idle';fraction=1
+ setMenu('meas');changes.push('scanned')
+ if(scanCfg.includePeak)searchPeaks(!scanCfg.includeFinal)
+ if(scanCfg.includeFinal&&list.length)startFinal()
+ render()
+}
+function openTab(k){
+ if(isScanning()||inFinal()){notify(T('先结束当前测量，再编辑测试序列。','Finish this run before editing Test Automation.'));return}
+ if(k!==pane)selected=0
+ pane=k;edit=null;keyboard=false
+ if(k==='table')chapter='scan'
+ if(k==='search'||k==='list')chapter='selection'
+ if(k==='traces')chapter='timing'
+ if(k==='results')chapter='report'
+}
+function closeLayer(){
+ if(edit){edit=null;keyboard=false}
+ else if(keyboard)keyboard=false
+ else if(pane)pane=''
+ else if(menu==='step')menu='freq'
+ else if(menu==='traceMode')menu='trace'
+ else menu=normalMenu()
+}
+function startFinal(){
+ if(!list.length)return notify(T('Peak List 为空。先进行 Peak Search 或手动添加。','Peak List empty. Search or add a frequency first.'))
+ if(!canAnalyze())return
+ if(s.final[0]==='off')return notify(T('本课候选点来自 Trace 1，请先选择它的精测检波器。','Select a final detector for Trace 1, the candidate source.'))
+ if(s.scan.some((v,i)=>scanCfg.scan[i]!==v))return notify(T('已调整扫描检波器，请重扫后再精测。','Rescan after changing scan detectors.'))
+ results=[];queue=list.slice();auto=!s.interactive;changes.push('finalStarted')
+ historyStack=[];redoStack=[];barLast=null;s.barRun=true
+ s.view='both';s.mtrace=0;s.marker=true;s.maxhold=false
+ s.rbw=scanCfg.bw
+ if(s.final.includes('qp')&&s.rxCoupled)s.rbw=120
+ s.bars=[...new Set(s.final.filter(d=>d!=='off'))]
+ lab='site';chapter='maximize';nextFinal()
+}
+function nextFinal(){
+ pending=null
+ if(!queue.length){
+  phase='idle';selected=0;menu='meas';openTab('results')
+  changes.push('finished');chapter='report';lab='results';reported=true
+  return
+ }
+ setMenu('final');s.rx=queue[0].x;s.m=pointAt(s.rx).x
+ phase=auto?'auto':'final'
+ barPeak={};barLast=null;measureStart=performance.now()
+}
+function measure(){
+ if(!queue.length||phase==='read')return
+ const q=queue[0]
+ pending={kind:'measure',orig:q.x,pre:q.v,x:s.rx,reading:live(s.finalTime),detectors:s.final.slice(),time:s.finalTime,bw:s.rbw,site:{...s.site}}
+ measureStart=performance.now();measureDuration=clamp(s.finalTime,260,2800);phase='read'
+ setMenu('final')
+}
+function finishPoint(kind){
+ const q=queue.shift()
+ results.push(kind==='measure'?pending:{kind,x:q.x,v:q.v,orig:q.x,pre:q.v})
+ changes.push(kind)
+ nextFinal()
+}
+function animate(now){
+ const visible=!document.hidden
+ if(now-frameTime>48&&visible){
+  frameTime=now
+  if(phase==='scan'||phase==='demo'){
+   fraction=clamp((now-startAt)/cycleMs,0,1)
+   if(fraction>=1){
+    if(phase==='demo'){fraction=0;startAt=now}
+    else finishSweep()
+   }
+   if(!pane)draw()
+   if(phase==='scan')stateLine()
+   progressView()
+  }else if(phase==='auto'&&now-measureStart>680){measure();render()}
+  else if(phase==='read'){
+   progressView()
+   if(now-measureStart>=measureDuration){finishPoint('measure');render()}
+  }
+ }
+ requestAnimationFrame(animate)
+}
+
+function exportData(type){
+ let rows=[],header=['EMI Lab educational data only','SIM','No compliance verdict']
+ const u=unit()
+ if(type==='trace'){
+  rows=[['Frequency MHz',...scanCfg.scan.map((d,i)=>'T'+(i+1)+' '+names[d]+' '+u)],...trace.map(p=>[str(p.x,7),...p.y.map(v=>Number.isFinite(v)?str(display(v)):'')])]
+ }else if(type==='list'){
+  rows=[['MHz','Level '+u,'Source','Delta dB'],...list.map(p=>[str(p.x,7),str(display(p.v)),p.manual?'Manual / nearest sample':names[scanCfg.scan[0]],useLimit()?str(p.v-s.ref):''])]
+ }else{
+  rows=[['Prescan MHz','Prescan '+u,'Tuned MHz','Source','Detector','Level '+u,'DEMO dBuV/m','Level minus DEMO dB','Final time ms','RBW kHz','Azimuth deg','Height m','Pol','Pulse rate Hz','Phase','Scan time ms','Scan step kHz','Scan RBW kHz','Antenna + cable - gain dB']]
+  for(const r of results){
+   if(r.kind!=='measure'){rows.push([r.orig,str(display(r.pre)),r.x,r.kind==='skip'?'Skipped':'Prescan only']);continue}
+   for(const d of r.detectors)if(d!=='off')rows.push([str(r.orig,7),str(display(r.pre)),str(r.x,7),'Simulated final',names[d],str(display(r.reading[d])),useLimit()?s.ref:'',useLimit()?str(r.reading[d]-s.ref):'',r.time,r.bw,r.site.az,r.site.h,r.site.v?'V':'H',r.site.hz,r.site.delay?'Half cycle':'Aligned',scanCfg.mt,spacing(scanCfg),scanCfg.bw,factor])
+  }
+ }
+ if(rows.length===1)return notify(T('暂无可导出的记录。','Nothing to export yet.'))
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+[header,...rows].map(row=>row.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}))
+ a.download='EMI-Lab-'+type+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+function displayReset(){
+ barLast=null;barPeak={}
+}
+function command(k){
+ const [op,a,b]=k.split(':')
+ if(op==='e'){begin(a);return}
+ if(op==='m'){setMenu(a);return}
+ if(op==='auto'){openTab(a);return}
+ if(op==='read'){learn(a);return}
+ if(op.startsWith('~'))return explain(op.slice(1))
+ if(op==='site'){siteAction(a);return}
+ 
+ if(op==='lab'){lab=a;return}
+ if(op==='practice'){practice=a;return}
+ if(op==='review'){pane='';lab='results';return}
+ if(op==='row'){
+  selected=+a
+  if(pane==='list')mark(list[selected].x)
+  return
+ }
+ switch(k){
+ case 'PRESET':
+  ask(T('重新载入教学预设？','Restore training preset?'),T('将清空本轮选点、记录与撤销历史。实际实验室操作前先按流程保存配置，不要直接复位。','Clears candidates, results and undo history. In a lab, preserve the configuration before resetting.'),freshDemo)
+  return
+ case 'SAVE/RCL':pane='save';return
+ case 'SETUP':pane='setup';return
+ case 'PRINT':explain('print');return
+ case 'HELP':learn(chapter);return
+ case 'MODE':pane='mode';return
+ case 'Power':case 'Desktop':case 'USER':case 'AUTO SET':case 'MKR FUNC':case 'RF1':case 'RF2':explain(k);return
+ case 'Keyboard':keyboard=!keyboard;return
+ case 'DISPLAY':pane='disp';return
+ case 'Split':s.view=s.view==='both'?'scan':'both';return
+ case 'Focus':if(pane==='list'||pane==='results')closeLayer();else if(!inFinal()&&!isScanning())openTab('list');return
+ case 'HOME':setMenu('home');return
+ case 'menuTop':case 'measMode':setMenu(normalMenu());return
+ case 'FREQ':setMenu('freq');begin('rx');chapter='entry';return
+ case 'SPAN':setMenu('span');return
+ case 'AMPT':setMenu('amp');chapter='levels';return
+ case 'BW':setMenu('bw');chapter='bandwidth';return
+ case 'SWEEP':setMenu('sweep');chapter='scan';return
+ case 'TRACE':setMenu('trace');chapter='traces';return
+ case 'TRIG':setMenu('trig');return
+ case 'MEAS':setMenu('meas');chapter='screen';return
+ case 'MEAS CONFIG':setMenu('config');return
+ case 'LINES':setMenu('lines');chapter='levels';return
+ case 'INPUT/OUTPUT':setMenu('input');return
+ case 'MKR':setMenu('mkr');chapter='marker';return
+ case 'MKR→':setMenu('to');chapter='marker';if(!s.marker)moveMarker();return
+ case 'PEAK SEARCH':
+  if(tabs.includes(pane)){searchPeaks();return}
+  setMenu('to');moveMarker();return
+ case 'RUN SINGLE':case 'RUN CONT':run(k==='RUN CONT');return
+ case 'hold':if(phase==='scan'){phase='hold';setMenu('hold')}return
+ case 'resume':case 'rec':
+  if(k==='rec')fraction=clamp((s.rx-scanCfg.start)/(scanCfg.stop-scanCfg.start),0,fraction)
+  startAt=performance.now()-fraction*cycleMs;phase='scan';setMenu('scan');return
+ case 'stop':
+  phase='idle';trace=[];list=[];results=[];fraction=0;setMenu('meas')
+  notify(T('本次扫描已丢弃。按 RUN SINGLE 重新扫描。','Scan data discarded. Use RUN SINGLE to restart.'));return
+ case 'peak':moveMarker();return
+ case 'next':moveMarker(true);return
+ case 'off':remember();s.marker=false;return
+ case 'marker':if(s.marker&&menu==='mkr'&&edit?.key==='m'){s.marker=false;edit=null}else begin('m');return
+ case 'tune':
+  if(!s.marker||!trace.length)return notify(T('先打开标记。','Activate a marker first.'))
+  setValue('rx',s.m);changes.push('tuned');chapter='marker';return
+ case 'track':remember();s.track=!s.track;if(s.track)mark(s.m);return
+ case 'mkstep':remember();s.rxStep=s.m*1000;s.tune='Harmonic';return
+ case 'modeNext':s.nextMode=rotate(['abs','>','<'],s.nextMode);return
+ case 'mtrace':if(scanCfg.scan[1]!=='off')s.mtrace=1-s.mtrace;return
+ case 'add':manualPeak(s.rx);return
+ case 'uncouple':
+  remember();s.rxCoupled=!s.rxCoupled;if(s.rxCoupled&&s.bars.includes('qp'))s.rbw=120;return
+ case 'barHold':s.maxhold=!s.maxhold;barPeak={};barLast=null;return
+ case 'maxReset':displayReset();return
+ case 'barOnce':s.barRun=false;displayReset();return
+ case 'barCont':s.barRun=true;displayReset();return
+ case 'assigned':pane='lines';return
+ case 'assign':case 'unassign':remember();s.assigned=k==='assign';return
+ case 'limit':remember();s.check=!s.check;return
+ case 'preamp':remember();s.preamp=!s.preamp;return
+ case 'inputCycle':s.rf=3-s.rf;return
+ case 'linear':s.linear=!s.linear;return
+ case 'both':case 'onlyScan':case 'onlyBar':
+  s.view=k==='both'?'both':k==='onlyBar'?'bar':'scan';pane='';return
+ case 'UNDO':undo();return
+ case 'REDO':undo(true);return
+ case 'save':lastConfig=structuredClone(s);pane='';notify(T('已在本页保存设置。','Settings saved in this page.'));return
+ case 'recall':if(lastConfig){
+  s=structuredClone(lastConfig);scanCfg=structuredClone(s);trace=[];historyStack=[];redoStack=[];prevEntry=null
+  results=[];list=[];phase='idle';fraction=0;changes=[];displayReset();setMenu('meas')
+  notify(T('已载入设置。按 RUN SINGLE 获取新数据。','Recalled. Run a new scan.'))
+ }return
+ case 'search':searchPeaks();return
+ case 'delete':if(list[selected]){remember();list.splice(selected,1);selected=Math.max(0,Math.min(selected,list.length-1));results=[];changes.push('deleted')}return
+ case 'sort':
+  if(!useLimit())return notify(T('先启用兼容的练习线。','Enable a compatible line first.'))
+  remember();list.sort((p,q)=>q.v-p.v);selected=0;return
+ case 'runFinal':startFinal();return
+ case 'selectAuto':auto=true;phase='auto';measureStart=performance.now();pending=null;return
+ case 'selectInt':auto=false;phase='final';pending=null;return
+ case 'holdFinal':phase='pause';pending=null;return
+ case 'measure':measure();return
+ case 'skip':finishPoint('skip');return
+ case 'getmax':finishPoint('max');return
+ case 'abort':
+  ask(T('结束本轮精测？','Stop final measurement?'),T('已收集的本轮精测结果将丢失，预扫候选表保留。','Final readings will be lost. Prescan candidates are kept.'),()=>{
+   results=[];queue=[];pending=null;phase='idle';setMenu('meas');openTab('list')
+  });return
+ case 'export':exportData(pane==='results'?'final':'list');return
+ case 'report':exportData('final');return
+ case 'traceExport':if(canAnalyze())exportData('trace');else notify(T('需要完整扫描记录。','Finish a scan.'));return
+ }
+ switch(op){
+ case 't':remember();s.tune=a;break
+ case 'rb':setValue('rbw',+a);break
+ case 'rf':s.rf=+a;notify(T('两端口共用同一合成信号。','Both inputs use the same synthetic signal.'));break
+ case 'trace':traceNum=+a;setMenu('traceMode');break
+ case 'tm':remember();s.mode[traceNum]=a;break
+ case 'mode':case 'scan':case 'final':
+  remember();s[op][+a]=b;break
+ case 'stepMode':
+  if(npts({...s,stepMode:a})>maxPointCount)return notify('Max. 45000 points')
+  remember();s.stepMode=a;break
+ case 'view':s.view=s.view==='both'?(a==='scan'?'bar':'scan'):s.view===a?a:'both';break
+ case 'bar':
+  if(s.bars.length===1&&s.bars[0]===a)return notify(T('至少保留一个检波器。','Keep one detector active.'))
+  remember();s.bars=s.bars.includes(a)?s.bars.filter(k=>k!==a):[...s.bars,a]
+  if(s.bars.includes('qp')&&s.rxCoupled)s.rbw=120
+  displayReset();chapter='detectors';break
+ case 'gate':
+  remember();s['include'+a]=!s['include'+a]
+  if(a==='Peak'&&!s.includePeak)s.includeFinal=false
+  if(a==='Final'&&s.includeFinal)s.includePeak=true
+  break
+ case 'kind':remember();s.kind=a;break
+ case 'assigned':case 'check':case 'preamp':case 'symbols':case 'interactive':remember();s[op]=a==='1';break
+ }
+}
+function rotate(arr,v){return arr[(arr.indexOf(v)+1)%arr.length]}
+
+
+// Short original lessons. Every lesson is paired with a concrete control and a check.
+const bookURL='https://scdn.rohde-schwarz.com/ur/pws/dl_downloads/dl_common_library/dl_manuals/dl_user_manual/ESR_UserManual_en_13.pdf'
+const productURL='https://www.rohde-schwarz.com/us/products/test-and-measurement/emi-test-receivers/rs-esr-emi-test-receiver_63493-17877.html'
+const officialURL='https://www.rohde-schwarz.com/sg/manual/rs-esr-user-manual_78701-28851.html'
+function chapters(){
+ return {
+ screen:['§4.1 · §7.1 · §10.1.1',112,
+ T('先读屏幕','Read the screen'),
+ T('上面的条形图回答“现在调到哪儿，读到多大”。下面的曲线回答“上次扫过哪些频率，哪里有峰”。','The bars answer “what is here at the tuned frequency?” The trace answers “where were the peaks in the sweep?”'),
+ T('从 MODE 确认 Receiver。按 MEAS，选择 Bargraph + Scan。看右上角 Frequency，再看曲线里的 M1。点另一根峰，先别转旋钮。','Check Receiver under MODE. Choose MEAS, Bargraph + Scan. Compare Frequency and M1. Tap a different peak before turning the knob.'),
+ T('调谐接收机像把话筒移到一个位置。扫描像依次走过整排座位，记下每个位置的声音。','Tuning is like holding a microphone at one seat. Scanning records a reading at each seat in turn.'),
+ T('TF 表示当前调谐频率。电平条按自己的带宽、检波器和测量时间计算。M1 从已采样迹线取值。两者即使同频，也可能使用不同的检波器和时间。','TF is the tuned frequency. Bars use their own bandwidth, detector and time. M1 reads the stored trace. Even at the same frequency these settings can differ.'),
+ T('调到 96.020 MHz，改变下方外部布置。电平条应变，冻结的曲线不应变。要更新整条曲线，需要重新扫描。','Tune 96.020 MHz and vary the site. The bars change while the stored sweep stays fixed. Run another scan to refresh it.')],
+ entry:['§7.2.4–6 · §7.3.1 · §10.3.1',61,
+ T('数字键与调谐','Numeric entry'),
+ T('数字和单位是一组指令。面板上同一列单位键在不同字段里有不同作用。','A number and its unit form one instruction. The same column of keys serves frequency and time fields.'),
+ T('按 FREQ，输入 7 2 . 0 6 5，按 MHz。改电平条时间时，MEAS → Meas Time → 2 0 0 → MHz / ms。按 ESC 放弃未提交的输入。','Press FREQ, enter 7 2 . 0 6 5, then MHz. For a bar time use MEAS, Meas Time, 2 0 0, MHz / ms. ESC cancels typed digits.'),
+ T('就像写下“72.065”还没有说是赫兹还是兆赫，接收机需要最后一个按键消除歧义。','A bare 72.065 could mean Hz or MHz. The last key supplies the scale.'),
+ T('频率字段中 ENTER 的作用相当于 Hz。手动调谐步长设 100 kHz 时，方向键上下每次动 100 kHz，旋钮每格是其 1%，即 1 kHz。旋钮按下相当于 ENTER。','ENTER acts like Hz for frequency. At a manual step of 100 kHz the up/down keys move 100 kHz. One dial detent moves 1% of that, or 1 kHz. Press the knob for ENTER.'),
+ T('试输入 72.065 后误按 ENTER。这里会报告超出训练频段，保留输入让你再按 MHz。这个保护范围不代表实机能替你发现单位错误。','Try ENTER after 72.065. This exercise warns about its training range and lets you press MHz. A real instrument may accept a wrong unit.')],
+ scan:['§10.1.3 · §10.1.7.4 · §10.3.7.2',115,
+ T('预扫与时间','Prescan'),
+ T('预扫描先找值得仔细看的频率。快扫节省时间，也可能漏掉暂时没出现的信号。','A prescan locates candidates for closer inspection. A quick sweep can miss an intermittent source.'),
+ T('SWEEP → Edit Scan Table。看起止频率、Step Size、Res BW 和 Meas Time。RUN SINGLE 执行设定次数，RUN CONT 重复。Hold Scan 保留进度，Stop Scan 丢弃这轮数据。','Open SWEEP, Edit Scan Table. Read bounds, step, Res BW and Meas Time. RUN SINGLE runs the count. RUN CONT repeats. Hold Scan preserves data. Stop Scan discards it.'),
+ T('假设要查一排灯是否闪烁。走得太快，可能刚好经过一盏熄灭的灯。','Walking past a row of blinking lights too quickly, you may pass a lamp while it is dark.'),
+ T('等间隔步进扫描的点数约为频宽除以步进再加一。30–130 MHz、50 kHz 步进有 2001 点，每点 1 ms 仅驻留就约 2 s，未计切换或稳定时间。可选时域扫描采用不同机制，这里只模拟步进扫描。','For linear steps, count is floor(span / step) + 1. At 30–130 MHz and 50 kHz there are 2001 points. At 1 ms each, dwell alone is about 2 s. Switching and settling add time. Optional time-domain scans work differently.'),
+ T('选外部实验条件里的脉冲页，设半周期延迟、20 Hz。用 1 ms 和 30 ms 分别扫描。记录宽脉冲间隔对检出率的影响。本练习各点共用起始相位。','Choose half-cycle delay at 20 Hz in Pulse. Compare 1 and 30 ms scans. Notice the effect of pulse spacing. This demonstration resets pulse phase at every point.')],
+ bandwidth:['§10.2.1 · §10.3.3 · §10.3.7.2',136,
+ T('RBW 与步进','RBW vs step'),
+ T('带宽决定每次能看多宽，步进决定每次往前移多少。另一个“调谐步长”只决定手调频率移动多少。','Bandwidth sets the width seen at each position. Scan step moves that window. The tuning step controls manual motion separately.'),
+ T('在 Scan Table 设 LIN 和 120 kHz Res BW，Step Size 设 200 kHz，跑一轮，再改为 25 kHz 重扫。比较 72 MHz 附近的峰。','Use LIN and 120 kHz Res BW in Scan Table. Run a 200 kHz step scan, then 25 kHz. Compare the peak near 72 MHz.'),
+ T('拿一束手电照墙，光斑宽度像带宽，相邻照射中心的间距像步进。间距过大就有暗区。','A flashlight beam has a width. Moving it too far between positions leaves dark gaps.'),
+ T('本例用简化的 6 dB 带宽响应。偏离中心半个 RBW，单音示意衰减 6 dB。真实滤波器并非矩形。手册所述步进扫描 AUTO 约取带宽的三分之一，时域扫描规则不同。','This illustrative filter is down 6 dB at half the RBW offset. A real filter has a shape. For stepped scans the manual describes AUTO as about one third of RBW. Time-domain spacing differs.'),
+ T('72.065 MHz 位于 72.000 和 72.200 MHz 之间。粗扫可能低估它，不能保证一定消失。试用 9 kHz 扫描带宽加深对比。该设置仅用于示意，不能照搬到实测。','72.065 MHz lies between 72.000 and 72.200 MHz. A coarse grid can underread it without losing it entirely. Compare an intentionally narrow 9 kHz scan for teaching only.')],
+ marker:['§10.4.2.1–2 · §10.1.7.6',173,
+ T('找峰与调谐','Marker and tune'),
+ T('找峰移动 M1。Tune to Marker 改接收机调谐。Add to Peak List 取当前接收机频率。','Peak moves M1. Tune to Marker retunes the receiver. Add to Peak List uses the current receiver frequency.'),
+ T('按 MKR ➞，再按 Peak。看曲线读数，按 MKR → Tune to Marker。此时 TF 与 M1 重合。按 MEAS → Add to Peak List 手动加入该点。','Press MKR ➞, then Peak. Read M1. Press MKR, Tune to Marker. TF now meets M1. MEAS, Add to Peak List adds the tuned frequency.'),
+ T('标记像地图上的图钉，调谐像把人带到那里。点了一根峰，接收机不一定已调过去。','A marker is a pin on a map. Tuning takes you there. A pin alone need not move the receiver.'),
+ T('Marker Track 开启时，移动标记也会更新调谐。Next Mode 可按电平顺序或向左、向右找下一个峰。在 Receiver 的自动化窗口里，Peak Search 面向候选表。','Marker Track couples marker motion to tuning. Next Mode searches by lower amplitude or to the left or right. In Test Automation, Peak Search populates a list.'),
+ T('刻意关掉 Marker Track。用 Next Peak 换到另一峰后直接 Add to Peak List，检查加入的究竟是哪一个频率，再用 Tune to Marker 纠正。','Turn tracking off, move to Next Peak and use Add to Peak List directly. Check the frequency you added. Now tune explicitly and compare.')],
+ selection:['§10.1.4 · §10.3.7.3–4',162,
+ T('选点与数据缩减','Peak selection'),
+ T('峰高、相邻谷深和距离练习线有多远，回答的是三个不同的问题。','Peak level, depth of nearby valleys and distance to a line answer different questions.'),
+ T('MEAS → Test Automation → Peak Search。先选 Peaks，再试 Subranges。调 Margin 后按底部 Peak Search。Peak List 中可插入、删除和排序。','Open MEAS, Test Automation, Peak Search. Compare Peaks with Subranges. Set Margin and press the bottom Peak Search. Insert, delete or sort rows in Peak List.'),
+ T('全班选前五名，和每组都选一名，结果往往不同。分段有助于保留频段分散的候选点。','Picking the five highest scores differs from selecting one from each group. Subranges can spread candidates across the band.'),
+ T('Peak Excursion 看局部峰与两侧的相对起伏。Margin 在练习线下留出筛选空间。这里 48 减 10 得 38 dBµV/m。手动删点不改变原迹线，候选表只代表已采样的输入。','Excursion tests local prominence. Margin extends search below the line. Here 48 minus 10 gives 38 dBµV/m. Deleting a row leaves the stored trace alone. Only sampled signals are searchable.'),
+ T('将 No. of Peaks 设为 2。观察漏掉哪些峰。恢复 6 再比较。没有入表可能是筛选，也可能是漏扫，要回看原曲线。','Set No. of Peaks to 2. Compare with 6. Missing entries can be a search issue or a sampling issue. Inspect the original trace.')],
+ traces:['§10.2.3 · §10.4.1',141,
+ T('PK 与 Max Hold','PK vs Max Hold'),
+ T('PK 在一个测量窗口内找最大值。Max Hold 跨多轮保留每个频点的最高读数。','PK takes the maximum within one observation. Max Hold keeps the highest value per frequency across sweeps.'),
+ T('TRACE → Trace 1 → Max Hold。按 RUN CONT，改变实验布置，比较连续两轮，再试 Clear Write。','Choose TRACE, Trace 1, Max Hold. Run continuously and change the setup between passes. Compare with Clear Write.'),
+ T('每场挑最快一圈，是单场峰值。保留所有比赛最快的一圈，是跨场保持。','Selecting a fastest lap per race is one operation. Keeping the best result over many races is another.'),
+ T('第一项是检波器，第二项是迹线更新方式。Max Hold 形成的不同峰可能来自不同布置，不能把整条包络当成同一瞬间的频谱。','One is a detector. The other updates trace memory. Max Hold peaks can come from different positions and need not coexist at one instant.'),
+ T('某峰在改善后仍留在屏幕上，先核对迹线更新方式，重新开始一轮。本例只有同一次连续或多次扫描内部累积。','If a level stays high after a change, check the trace mode and restart. Here holds accumulate within one repeated run.')],
+
+ detectors:['§10.2.2 · pp. 137–140',139,
+ T('PK、QP 与 AV','PK, QP and AV'),
+ T('PK 关注窗口里出现过的最高包络。QP 还体现脉冲重复和间隔的影响。普通 AV 关注这段时间的线性包络平均。','PK captures the highest envelope in the window. QP also responds to pulse spacing and repetition. Ordinary AV averages the linear envelope over the window.'),
+ T('MEAS → Bargraph Detector，加入 Max Peak。打开实验条件 → 脉冲与检波。选 72.065 MHz，时间 1000 ms，先试 2 Hz 再试 100 Hz。最后用连续源对照。','Add Max Peak under MEAS, Bargraph Detector. In Pulse, select 72.065 MHz, 1000 ms. Compare 2 and 100 Hz, then try the steady input.'),
+ T('把脉冲想成一勺勺水。一次最高水流决定 PK。水来得越勤，漏水桶越来不及排空，QP 越高。把总水量除以观察时间，对应普通 AV。','Each pulse is a splash. PK sees the strongest splash. A leaking bucket stays fuller when splashes arrive frequently. Ordinary AV resembles total volume divided by time.'),
+ T('72 MHz 示意采用手册 C/D 段列出的 1 ms 充电、550 ms 放电、100 ms 指示时间参数。图中用一阶平滑近似指示器，初值为零，取窗口内最大平滑响应。AV 在线性域求均值后转 dB，不直接平均 dB。CISPR Average 有规定的加权，本练习未实现。','For 72 MHz the teaching model uses the manual’s C/D reference times of 1 ms, 550 ms and 100 ms. It takes the maximum of a first-order smoothed charge response starting at zero. AV averages linear envelope before converting to dB. The standardized CISPR Average detector is outside this simulation.'),
+ T('若 PK 也变小，核实窗口是否错过脉冲、频率是否偏离、输入是否变了。稳定连续信号在本模型三种读数相等，间歇信号没有固定 dB 差。','If PK drops, check pulse capture, tuning and source stability. A steady tone gives equal readings here. There is no fixed dB offset between detectors.')],
+ timing:['§10.1.7.6 · §10.2.2 · §10.3.7.5',166,
+ T('三个测量时间','Three time settings'),
+ T('一个时间用于扫过每个点，一个用于看当前频点，一个用于候选表精测。改错字段就看不到预期效果。','One time applies per scan point, another to the tuned bars and another to the final list. Changing the wrong one can leave your result unchanged.'),
+ T('Scan Table → Meas Time 控制预扫。MEAS → Meas Time 控制电平条。Test Automation → Trace / Final Meas → Final Meas Time 控制精测。','Scan Table, Meas Time sets the prescan. MEAS, Meas Time sets the bars. In Test Automation, Trace / Final Meas, Final Meas Time sets the final dwell.'),
+ T('站在路边只看 10 ms，可能一辆车也看不到。看 1 秒，可能已看到多辆车。','A 10 ms look at a road can miss every car. A full second may include several.'),
+ T('20 Hz 的周期为 50 ms。若首个脉冲在 25 ms 后到达，10 ms 的测量窗口没有脉冲。QP 还需要足够的加权时间。手册对未知信号给出测量时间建议，实际按适用方法和源周期确定，不能照搬动画速度。','At 20 Hz the period is 50 ms. If the first pulse arrives at 25 ms, a 10 ms window misses it. QP also needs weighting time. Choose dwell from the relevant procedure and source cycle, never from the animation speed.'),
+ T('把电平条设为 10 ms，精测仍为 1000 ms。观察同一脉冲源的电平条和最终行。对比前先确认检波器相同。','Set the bars to 10 ms and final time to 1000 ms. Compare the same pulse source in the bars and the final row. First match detectors.')],
+ maximize:['§10.1.4–5 · §10.1.7.5',119,
+ T('追峰与场地','Maximization'),
+ T('先确认干扰实际在哪个频率，再找哪个方位、高度和极化读到最强。接收机只负责测量，场地动作在机外练习。','Find the actual frequency, then the strongest azimuth, height and polarization. Site controls live outside the receiver.'),
+ T('交互精测停在每个候选点。先转旋钮看电平条，当峰两边都下降时再调外部布置。保留角度、高度和极化，按 Measure。','Interactive final stops at each candidate. Tune until moving either way lowers the bars. Then vary site geometry. Record angle, height and polarization with Measure.'),
+ T('像先把收音机调准电台，再移动天线。转台改变受测物朝向，天线高度会改变直达与反射的叠加。','Tune the station first, then move the antenna. Rotation changes source orientation. Height can change direct and reflected interference.'),
+ T('实测还受方向图、测试距离、场地、线缆、工作状态和频漂影响。本课用单峰函数示意位置，场地核对在固定频率上按 5°、0.1 m、H/V 遍历；这些是练习参数。','Pattern, distance, site, cabling, operating mode and drift matter. The example is a single-lobe approximation. Its fixed-frequency site check tries 5° steps, 0.1 m steps and H/V for teaching only.'),
+ T('默认 72.050 MHz 是最接近的采样点，模拟源位于 72.065 MHz。试在 135°、3 m、H 复现 59 dBµV/m 的 PK，再改成 V 对照。换到 48 MHz 不要沿用同一布置。','The default 72.050 MHz sample is near the synthetic carrier at 72.065 MHz. Try 135°, 3 m, H for 59 dBµV/m PK, then V. The best setup near 48 MHz differs.')],
+ levels:['§10.2.6–7 · §10.3.2 · §10.4.3',145,
+ T('单位、修正与限值','Units and limits'),
+ T('接收机输入电压用 dBµV。由天线测量换算的场强常用 dBµV/m。比较前先看量纲，再看检波器和限值条件。','Receiver input voltage uses dBµV. Antenna-derived field strength often uses dBµV/m. Match quantity, detector and conditions first.'),
+ T('打开实验条件 → 场强修正，比较输入电压和场强。切回场强，用 LINES 检查练习线。AMPT 里的 Grid Range 只改变显示。','Open Lab controls, Field. Compare voltage and field. Return to field view. Check the line via LINES. Grid Range under AMPT changes display only.'),
+ T('接收机读到的是走完一段路后的信号。补上沿途损耗，减掉额外放大的部分，再用天线系数换回场强。','The input has already traveled through a chain. Restore losses, subtract external gain and use the antenna factor to obtain field strength.'),
+ T('示例固定修正为天线系数 16 dB/m 加线损 2 dB，减外部增益 10 dB。内置前放增益由仪器计入读数，不应再次扣除。真实修正依赖校准和频率。','The example adds 16 dB/m antenna factor and 2 dB cable loss, then subtracts 10 dB external gain. Built-in preamp gain is already accounted for. Real corrections depend on calibration and frequency.'),
+ T('若差值恰好接近增益或线损，检查有没有重复修正。确认频段、距离、产品、工作状态和检波器后再选实际限值。48 只是一条训练线。','A discrepancy near the gain or loss suggests double correction. Verify band, distance, product, operating mode and detector. The 48 line is only for training.')],
+ report:['§10.1.7.5 · §10.3.7.4–5',130,
+ T('精测与复核','Final measurement'),
+ T('Measure 新测，Skip Frequency 跳过，Get Maxhold 沿用预扫最大值。三种来源在复核表里要分开看。','Measure takes a new reading. Skip Frequency omits a point. Get Maxhold reuses the prescan maximum. Inspect their different sources.'),
+ T('先在 Trace / Final Meas 确认 Interactive Mode 与 Final Detector，再按 Run Final Test。自动模式可暂停后切换交互。Stop Final Meas 会丢弃本轮数据。','Set Interactive Mode and Final Detector under Trace / Final Meas. Press Run Final Test. Automatic final can be held and changed to interactive. Stop discards this run.'),
+ T('像复查作业。沿用上次的答案和重新计算，即使数字一样，记录的证据也不同。','Reusing an earlier answer and doing the calculation again are different evidence, even when the numbers match.'),
+ T('结果应连同频率、单位、检波器、时间、布置、限值来源一起保存。本课把 Δ 定义为读数减练习线。若另一份报告使用余量等于限值减读数，符号正好相反。','Preserve frequency, units, detector, time, setup and limit source. Here Δ is reading minus training line. A report using margin as limit minus reading reverses the sign.'),
+ T('做一轮混合记录，第一点按 Measure，第二点用 Get Maxhold，第三点 Skip。看实测计数是否只增加一次，再导出 CSV。','Measure the first candidate, use Get Maxhold for the next, then Skip. Check that only one new measurement is counted. Export the CSV.')],
+ scope:['Fig. 4-1 · §4.1 · §7 · §10',26,
+ T('实机差异与资料','Scope and sources'),
+ T('这是独立教学模拟器，依据 ESR 正面照与第 13 版用户手册，固件 3.66。不是厂商软件。真实实验室请按机型、固件、选件和作业程序复核。','Independent training simulator based on the ESR front view and manual v13, firmware 3.66. Verify your instrument, firmware, options and procedure in the lab.'),
+ T('英文键名保留。发亮提示、点谱峰吸附、跟练、外部布置和复核属于教学层。实机界面可能有不同分页、软键顺序和功能。灰色项目可点开看范围说明。','Labels stay in English. Highlights, peak snapping, coaching, geometry and review are training aids. Real softkey order, pages and available options can differ. Gray keys describe their scope.'),
+ T('重点练读屏、单位输入、选择和验证。复位、保存、自动量程、外部输入及接线必须以现场流程为准。','Practice reading, entry, selection and verification. Follow the lab procedure for reset, saving, ranging, RF inputs and connections.'),
+ T('仅模拟 30–130 MHz 单段步进、两条迹线和有限带宽。以 Trace 1 建表，Trace 2 同频对照。预设、峰值算法、场地、噪声和检波均为简化，不模拟过载、硬件保护、校准、网络控制或真实标准判定。','One 30–130 MHz stepped range, two traces and selected bandwidths. Trace 1 supplies candidates and Trace 2 is a comparison. Presets, search, geometry, noise and detection are approximate. No overload, protection, calibration, network control or compliance tests.'),
+ T('第一次上机请由熟悉实验室流程的人员带教。先核对接收机模式、频段、输入限制、校准和测试计划，再对照屏幕。此处不提供实际接线和安全确认。','Have a lab instructor supervise your first session. Check mode, band, input ratings, calibration and test plan before comparing screens. This trainer does not verify connections or safety.')]
+ }
+}
+
+function diagram(){
+ if(['detectors','timing'].includes(chapter))return pulseDiagram(s.site,s.mtBar)+'<small>'+T('浅蓝输入 · 蓝色充放电 · 粉色平滑响应','Input in pale blue · charge in blue · smoothed response in pink')+'　'+s.site.hz+' Hz</small>'
+ if(chapter==='maximize')return scene()
+ if(chapter==='bandwidth'||chapter==='scan'){
+  let a=[200,25]
+  return `<svg viewBox="0 0 480 138" class="plotLesson">${a.map((step,j)=>{
+   const xs=Array.from({length:Math.floor(400/step)+1},(_,i)=>step*i-200)
+   const x=f=>15+(f+200)*.51,y=f=>Math.min(109,28+((f-65)/60)**2*17)
+   return `<g transform="translate(${j*239},0)"><rect width="235" height="137" fill="#f1f6fc" rx="9"/><text x="11" y="19" font-size="12" fill="#22456a">Step ${step} kHz</text>
+   <path d="M${Array.from({length:81},(_,i)=>x(i*5-200)+' '+y(i*5-200)).join('L')}" fill="none" stroke="#1671cd" stroke-width="2"/>
+   ${xs.map(f=>'<circle cx="'+x(f)+'" cy="'+y(f)+'" r="2.9" fill="#cc5d1b"/>').join('')}
+   <text x="116" y="128" font-size="12" text-anchor="middle" fill="#48647f">72 MHz</text></g>`
+  }).join('')}</svg><small>${T('同一模拟峰，橙色点为接收机采样位置。','Same synthetic peak. Orange dots are samples.')}</small>`
+ }
+ if(chapter==='marker'||chapter==='screen')return `<aside>M1　${s.marker?mhz(s.m):'OFF'}<br>TF　${mhz(s.rx)}<br>${T('标记跟踪','Marker Track')}　${s.track?'ON':'OFF'}</aside>`
+ return ''
+}
+function external(url,name){return `<a target="_blank" rel="noopener noreferrer" href="${url}">${name} ↗</a>`}
+function learn(k){
+ const book=chapters()
+ if(!book[k])k='screen'
+ chapter=k
+ const [ref,page,title,short,task,analogy,why,check]=book[k]
+ const heads=T(['L1 识别','L2 操作','L3 原理','L4 排查'],['L1 Read','L2 Use','L3 Why','L4 Check'])
+ const body=[
+  '<p>'+short+'</p>'+diagram()+'<aside>'+task+'</aside>',
+  '<p>'+task+'</p>'+diagram()+'<aside>'+short+'</aside>',
+  '<h4>'+T('直观理解','Intuition')+'</h4><p>'+analogy+'</p>'+diagram()+'<h4>'+T('信号与读数','What changes the result')+'</h4><p>'+why+'</p><h4>'+T('手册依据','Manual basis')+'</h4>',
+  '<p>'+check+'</p><aside>'+why+'</aside>'
+ ][levelPage]
+ id('reader').className=''
+ id('reading').innerHTML=`<div class="readerHead"><strong>${T('组件解说','Receiver guide')}</strong>${btn('keyHelp',T('点键查用途','Identify a key'),'blue')+btn('close',glyph.close,'','aria-label="Close"')}</div>
+ <div class="readLayout"><div class="chapters">${Object.entries(book).map(([item,vals])=>btn('lesson:'+item,vals[2],item===k?'active':'')).join('')}</div>
+ <article class="readText"><h3>${title}</h3><div class="segments">${heads.map((txt,i)=>btn('depth:'+i,txt,i===levelPage?'active':'')).join('')}</div>
+ ${body}${chapter==='scope'?'':btn('doExample',T('回到面板试一试','Try it on the panel'),'tinted tryLesson')}<small>${external(bookURL+'#page='+page,'ESR · 1175.7068.02 v13 · '+ref)}<br>${T('示意数据。外部参考资料需联网。','Simulated data. External references require a network connection.')}</small>
+ ${k==='scope'?'<p class="inline">'+external(productURL,T('官方正面照','Official photos'))+external(officialURL,T('手册版本','Manual edition'))+'</p>':''}</article></div>`
+ if(!id('reader').open)id('reader').showModal()
+ id('reader').scrollTop=0
+ const nav=$('.chapters'),active=$('.chapters .active');nav.scrollLeft=active.offsetLeft-nav.offsetLeft-12
+}
+
+function explain(k){
+ const pairs={
+  IF:T('IF Analysis 属于选件功能。本练习只模拟 Bargraph + Scan。SPAN 不用于修改这里的扫描表。','IF Analysis requires an option. This exercise uses Bargraph + Scan. Use Scan Table rather than SPAN to set scan bounds.'),
+  ca:T('CISPR Average 使用规定的加权，普通 Average 不能直接替代。此模型只计算普通 AV。','CISPR Average has defined weighting. The simulated ordinary average cannot replace it.'),
+  rms:T('RMS 对样本平方求均值再开方，和普通线性平均不同。本课只计算 PK、QP、AV。','RMS is the square root of mean squared samples. This lesson models only PK, QP and ordinary AV.'),
+  fixed:T('此处固定频率随时间扫描未模拟。单频读数可以用 MEAS → Receiver Frequency。','Fixed-frequency time analysis is outside scope. Use MEAS and Receiver Frequency for live readings.'),
+  tds:T('时域扫描需要对应选件。这里练逐点步进扫描，不能用动画速度估算实机时间。','Time-domain scanning requires the applicable option. We practice stepped scanning. Animation speed is not an instrument timing specification.'),
+  step:T('AUTO 步进随带宽变化。如需手动输入，先选 LIN。','AUTO derives the step from RBW. Select LIN for manual entry.'),
+  unit:T('AMPT 负责显示与输入设置。场强换算还需要修正数据，单改单位不能得到有效场强。请用外部实验条件中的场强修正练习。','A unit selection alone cannot supply calibration data. Use Lab controls, Field to practice corrections.'),
+  input:T('端口和频响仅作识别。未模拟阻抗变换、保护、校准表或实际连接。','No impedance conversion, protection, calibration files or physical connections are simulated.'),
+  Power:T('面板电源仅供识别。请按本机开关机流程操作。','Power key for orientation only. Use the lab startup and shutdown procedure.'),
+  Desktop:T('此位置用于访问操作系统。本页面不执行系统操作。','The instrument offers OS access here. No system action is taken.'),
+  USER:T('实机可定义用户配置软键，本课未加载现场配置。','Custom configuration softkeys are not loaded in this exercise.'),
+  'AUTO SET':T('自动设置可能改变测量条件。这里不模拟自动量程，不以自动设置代替测试计划。','Automatic setup can change conditions. Auto ranging is not simulated and cannot replace a test plan.'),
+  'MKR FUNC':T('实机可按模式提供附加标记分析。本课使用 MKR 和 MKR ➞ 进行常用的标记和找峰。','Additional marker tools depend on mode. Practice MKR and MKR ➞ here.'),
+  print:T('实机用于打印和硬拷贝。这里可在复核页导出 CSV。','Hardcopy and printer setup are not modeled. Export a training CSV in Results.'),
+  trace:T('实机可以有更多迹线。本课只保留两条，以便比较不同检波器。','Only two traces are implemented for detector comparisons.'),
+  frame:T('此功能依赖频谱图及适用的保持方式，当前练习未启用。','This option depends on spectrogram and hold mode. It is not enabled here.'),
+  RF1:T('RF INPUT 1 仅用于识别。输入上限、耦合及保护要求请查具体实机和实验室规程。','RF input 1 for recognition only. Use the specific ratings and laboratory procedure.'),
+  RF2:T('RF INPUT 2 是另一个输入。仿真没有接线，两路使用同一个教学信号。','RF input 2 is a separate input. Both virtual ports use the same teaching signal.'),
+  couple:T('实机可耦合电平条和扫描迹线检波器。本课分开设置，便于比较同频的不同检波结果。','The hardware can couple detectors. Here bar and scan selections are independent for comparison.'),
+  trig:T('本课使用自由运行。脉冲相位由外部练习设定，不模拟真实触发链。','Free run only. Pulse phase is educational, not a hardware trigger.'),
+  filter:T('本课用简化 6 dB 带宽响应，保留 9 kHz 与 120 kHz 用于对照。','A simplified 6 dB profile uses only 9 and 120 kHz for comparison.')
+ }
+ const categories={
+  'FREQ':'entry','Knob':'entry','ESC':'entry','BACKSPACE':'entry','ENTER':'entry','MKR':'marker','MKR→':'marker','PEAK SEARCH':'selection','SWEEP':'scan','TRACE':'traces','MEAS':'screen','MEAS CONFIG':'screen','BW':'bandwidth','AMPT':'levels','LINES':'levels','RUN SINGLE':'scan','RUN CONT':'scan','MODE':'screen','SPAN':'IF',
+  'INPUT/OUTPUT':'input','TRIG':'trig','tune':'marker','next':'marker','peak':'marker','track':'marker','add':'marker','auto:over':'selection','e:rx':'entry','e:mtBar':'timing','m:det':'detectors','measure':'report','skip':'report','getmax':'report','auto:table':'scan','Keyboard':'entry',
+  'PRESET':'scope','SAVE/RCL':'report','MaxHold':'traces','HOME':'screen','both':'screen','DISPLAY':'screen'
+ }
+ if(k==='SPAN')k='IF'
+ const name=categories[k]||(unitKeys.includes(k)||/^[0-9.−]$/.test(k)||['Up','Down','Right','Left','UNDO','REDO'].includes(k)?'entry':null)
+ if(name&&chapters()[name]){levelPage=1;learn(name);return}
+ const help=pairs[k]??T('这个功能依赖实机的模式、选件或系统设置。本课没有完整实现，练习请使用 Receiver 模式。','This function depends on instrument mode, options or system settings. It is outside the Receiver exercise.')
+ id('reader').className='compact'
+ id('reading').innerHTML=`<div class="readerHead"><strong>${k}</strong>${btn('close',glyph.close,'blue','aria-label="Close"')}</div><div class="note"><p>${help}</p>${btn('lesson:scope',T('实机差异与资料','Sources & limits'),'tinted')}</div>`
+ if(!id('reader').open)id('reader').showModal()
+}
+
+const questions=[
+ ['marker',1,'M1 已移到峰上，Frequency 没变。要让电平条跟过去，用什么？','M1 moved but Frequency stayed put. How do you retune the bars?',['Next Peak','Tune to Marker','Max Hold'],'关闭 Marker Track 时，移动标记只读取存储的迹线。','With tracking off the marker reads the stored trace only.'],
+ ['entry',2,'已输入 72.065，要调到 72.065 MHz，按哪一键？','After entering 72.065, how do you commit megahertz?',['ENTER','kHz','MHz'],'ENTER 等效于 Hz，必须确认数值和单位。','ENTER acts as Hz. Confirm number and unit.'],
+ ['selection',0,'练习线 48，Margin 10，已开启限值筛选。哪个峰会先通过电平门槛？','Line 48, margin 10, limit filtering enabled. Which level clears the first cutoff?',['39 dBµV/m','37 dBµV/m','32 dBµV/m'],'门槛为 38，峰的突出度和数量还会进一步筛选。','The cutoff is 38. Excursion and count still apply.'],
+ ['detectors',1,'固定脉冲幅度和宽度，提高重复率，每次都捕获脉冲。通常会看到什么？','With equal pulse height and width, what tends to happen at higher repetition rates when both windows catch pulses?',['PK ↑, QP ↓','PK ≈, QP ↑','PK ↓, QP ≈'],'PK 已抓到相同最高幅度，准峰值的放电间隔变短。','PK sees the same crest. QP has less time to discharge.'],
+ ['timing',2,'想改变精测时长，在哪一处改？','Where do you change the final dwell?',['MEAS / Meas Time','Scan Table / Meas Time','Trace / Final Meas'],'三处时间分别用于电平条、扫描和精测。','Bar, scan and final use different times.'],
+ ['traces',0,'改变布置后，要跨多轮留下每个频率的最高值，选哪项？','Which setting preserves per-frequency highs across a series of scans?',['Max Hold','Max Peak','Clear Write'],'Max Peak 是检波方式，Max Hold 是迹线更新方式。','Max Peak is a detector. Max Hold updates memory.'],
+ ['report',1,'哪项会取得新的精测读数？','Which takes a new final reading?',['Get Maxhold','Measure','Skip Frequency'],'Get Maxhold 引用预扫结果，Skip Frequency 跳过。','Get Maxhold reuses the scan. Skip Frequency omits it.'],
+ ['levels',2,'接收机电压 34 dBµV，天线系数 16 dB/m，线损 2 dB，外部增益 10 dB。场强是多少？','Input 34 dBµV, factor 16 dB/m, loss 2 dB and external gain 10 dB. What is the field?',['62 dBµV/m','42 dBµV','42 dBµV/m'],'34 + 16 + 2 − 10 = 42。要核对场强单位。','34 + 16 + 2 − 10 = 42. Check the field unit.']
+]
+function quizView(){
+ const [topic,answer,cn,eng,opts,why,whyEn]=questions[examIndex],v=score[examIndex],answered=v!==undefined
+ const hits=questions.filter((q,i)=>score[i]===q[1]).length,done=Object.keys(score).length===questions.length
+ return `<div class="quiztitle"><b>${examIndex+1}/${questions.length}　${T(cn,eng)}</b><span>${T('答对','Correct')} ${hits} / ${questions.length}</span></div>
+ <div class="quizopts">${opts.map((v0,i)=>btn('quiz:'+i,v0,answered?(i===answer?'right':i===v?'wrong':''):'',answered?'disabled':'')).join('')}</div>
+ <div class="row wrap">${answered?'<p>'+(v===answer?T('正确。','Correct. '):T('再想一步。','Check again. '))+T(why,whyEn)+'</p>':''}<i></i>${btn('read:'+topic,T('看原理','Why?'),'blue')+btn('resetQuiz',T('重试','Retry'),'tinted')+(answered?btn('nextQuiz',done?T('回看','Review'):T('下一题','Next'),'primary'):'')}</div>`
+}
+
+function tryLesson(){
+ id('reader').close()
+ if(trial&&trial.step<6)trial.hint=true
+ if(['detectors','timing','maximize','levels','report'].includes(chapter)){
+  benchOpen=true;lab=({detectors:'pulse',timing:'pulse',maximize:'site',levels:'correction',report:'results'})[chapter]
+  render()
+  id('bench').scrollIntoView({block:'nearest'})
+  return
+ }
+ if(pane||edit){notify(T('请先结束当前输入或退出窗口。','Finish input or close the dialog first.'));return}
+ const target=({screen:'MEAS',entry:'FREQ',scan:'SWEEP',bandwidth:'SWEEP',marker:'MKR→',selection:'MEAS',traces:'TRACE'})[chapter]
+ const key=qa('.hard').find(el=>el.dataset.k===target)
+ if(expanded&&key&&!key.offsetWidth){expanded=false;id('front').classList.remove('enlarge');toolbar()}
+ if(key){
+  key.classList.add('indicated')
+  key.focus({preventScroll:true})
+  key.scrollIntoView({block:'nearest'})
+  notify(T('先按 ','Start with ')+target)
+ }
+}
+
+
+// In this mode a tap explains a control without dispatching an instrument command.
+function keyNote(k){
+ const entries={
+ PRESET:['恢复预设','Preset','载入默认状态，之前的撤销记录会失效。本机只恢复教学预设。上机时先确认配置已保存。','Restores defaults and clears undo history. This page restores a teaching preset. Preserve the lab setup first.','scope'],
+ 'SAVE/RCL':['保存和调用','Save and recall','在实机管理测量设置和数据。本课保存一份页面内设置，刷新后清空。精测数据另行导出。','Manages settings and data. Here one preset lives in the page until reload. Export final data separately.','report'],
+ SETUP:['系统配置','Instrument setup','核对设备、固件和系统配置。训练器提供版本与范围说明，不接管实机。','Check instrument configuration and firmware. Here it opens training scope and version.','scope'],
+ PRINT:['硬拷贝','Hardcopy','实机用于打印设置和硬拷贝，保留现场证据时还需要设置和原始结果。','Controls printing and captures. Keep setup and raw results in addition to pictures.','report'],
+ HELP:['上下文帮助','Context help','真实接收机有随功能变化的帮助。这里按最近的操作打开讲解。','Real instruments offer contextual help. This page opens the topic for the current operation.','screen'],
+ MODE:['应用模式','Application mode','先确认 Receiver。Spectrum 模式也能见到峰，但测量流程和可用参数不同。','Check for Receiver first. Spectrum also shows peaks, with different setup and analysis.','screen'],
+ FREQ:['接收机频率','Receiver frequency','定频查看信号，先键入数字，再按正确单位键。FREQ 里手动步长控制旋钮和方向键，不等于扫描步进。','Tune by typing a number and pressing a unit. Frequency steps affect the knob and arrow keys, separately from scan spacing.','entry'],
+ SPAN:['频宽显示','Span','接收机模式下的 IF Span 依赖 IF 分析选件。这里要改扫频范围，请走 SWEEP → Edit Scan Table。','IF Span requires IF analysis in Receiver mode. Set the scan bounds using SWEEP and Edit Scan Table.','scan'],
+ AMPT:['显示刻度与射频输入','Scale and input','Grid Range 改显示范围。RF Atten 与前放影响前端条件。内部增益通常已计入显示，不能当外部修正再扣一次。','Grid Range changes scale. Attenuation and preamp influence the front end. Do not subtract internally compensated gain again.','levels'],
+ 'AUTO SET':['自动设置','Automatic settings','实机可按模式自动调整参数。自动选择的参数仍需对照试验方法复核，本课不模拟自动量程。','May adjust settings by mode. Verify selections against the method. This course omits auto ranging.','levels'],
+ BW:['分辨率带宽','Resolution bandwidth','设置当前接收机滤波带宽。扫频表中各段有自己的 Res BW。QP 的默认带宽与频段耦合。','Sets the tuned filter. The scan table owns its range bandwidth. QP defaults are band-coupled.','bandwidth'],
+ SWEEP:['配置扫描','Scan settings','打开 Edit Scan Table 核对起止频率、步进、带宽和测量时间。更改下次扫描的参数不会重算旧迹线。','Edit Scan Table contains bounds, step, bandwidth and time. Future settings do not recompute a stored sweep.','scan'],
+ TRACE:['迹线','Trace','选择检波器和迹线更新方式。Clear Write 会覆盖，Max Hold 保留逐点最大值。','Select detectors and update modes. Clear Write replaces data. Max Hold retains maxima by frequency.','traces'],
+ TRIG:['触发','Trigger','触发回答何时开始采集。这里仅模拟自由运行，外部脉冲实验可改变首脉冲相位。','Trigger controls when acquisition begins. Free run only here. Use the pulse lab to shift pulse phase.','timing'],
+ MKR:['标记','Marker','读出扫频数据中的一个位置。Tune to Marker 让接收机跟过去，Marker Track 则使后续标记移动也带动调谐。','Read a trace position. Tune to Marker transfers its frequency once. Marker Track couples later moves too.','marker'],
+ 'PEAK SEARCH':['峰值搜索','Peak search','本课在曲线页对活动标记找峰，在 Test Automation 内生成候选表。为避免歧义，练标记用 MKR ➞ 中的 Peak，批量选点用对话框底部 Peak Search。','This lesson searches for a marker peak on the chart and builds a list in Test Automation. Prefer MKR ➞, Peak for the former and the bottom Peak Search for the latter.','selection'],
+ 'MKR FUNC':['附加标记功能','Marker functions','附加分析功能取决于模式。移动标记与寻找下一个峰使用 MKR 和 MKR ➞。','Extra analysis depends on mode. Use MKR and MKR ➞ for marker position and next peak.','marker'],
+ 'MKR→':['标记定位','Marker positioning','按 Peak 找最大峰，Next Peak 找下一个。Next Mode 决定按幅度或向左、向右找。','Peak locates the highest maximum. Next Peak follows Next Mode by level or direction.','marker'],
+ MEAS:['测量与显示','Measurement and display','常用入口。可设电平条检波器、定频测量时间、加入候选频率和打开 Test Automation。','Choose the bar detector, set bar time, add the tuned frequency or open Test Automation.','screen'],
+ 'MEAS CONFIG':['测量配置','Measurement configuration','切换持续与单次电平条、保持条形图最大值，也可进入测试自动化。注意区分条形图保持和整条迹线保持。','Switch continuous/single bar readings, hold the bar maximum or open automation. Bar hold differs from whole-trace hold.','traces'],
+ LINES:['显示线与限值线','Display and limit lines','本课内置一条场强练习线。实际限值要按产品和试验条件选择，并分配到相符的迹线。','One field-strength practice line is provided. Use applicable limits and assign compatible traces in the lab.','levels'],
+ 'INPUT/OUTPUT':['输入与输出','Input and output','识别输入端口与信号路径。本课两路为同一仿真信号。这里不核对任何真实设备的接线或输入额定值。','Identify the input path. Both inputs share the simulation. Real connections and ratings are not validated.','scope'],
+ 'RUN SINGLE':['单次运行','Single run','按当前次数和序列运行后停下，便于查找标记。若自动化已接通后续阶段，还会进行选点或精测。','Runs the configured count and sequence, then stops. Enabled automation stages may also search or measure.','scan'],
+ 'RUN CONT':['连续运行','Continuous run','反复扫描。与 Max Hold 配合可观察变化，本课连续扫描期间通过 Hold Scan 暂停。','Repeated sweeps. Combine with Max Hold to study changes, or use Hold Scan to pause.','traces'],
+ ENTER:['确认','Enter','无量纲输入直接确认。频率输入时相当于 Hz；要输入 MHz，直接按 MHz。','Confirms a dimensionless value. In a frequency field this means Hz. Use MHz for megahertz.','entry'],
+ ESC:['退出或取消','Escape','取消还没提交的数字，或退出当前对话框。训练器在测量菜单外还可按 ESC 返回当前测量。','Cancel uncommitted digits or exit a dialog. In the trainer ESC also returns to the active measurement menu.','entry'],
+ BACKSPACE:['退格','Backspace','编辑数字时删除末位，无活动输入时可调回上次输入的值。','Deletes the last typed digit or restores the previous numeric setting outside entry.','entry'],
+ Knob:['旋转与按压','Turn and press','旋转做微调，按下相当于 ENTER。列表中改变选中行。可用滚轮、拖动或点按。','Turn to tune or move through a list. Press to confirm. Scroll, drag or click.','entry'],
+ HOME:['根菜单','Root menu','打开当前应用的根菜单，不清空测量数据。它和 PRESET 不同。','Return to the current application’s root without resetting the instrument.','screen'],
+ DISPLAY:['显示内容','Display','在本课中切换电平条、扫频图和组合显示。看不到曲线时先查显示方式。','Choose bargraph, scan or both. Check the view if the trace disappears.','screen'],
+ Split:['最大化与分屏','Maximize / split','切换聚焦区域的最大化显示。本练习在扫频图和组合显示之间切换。','Toggle the focused display size. Here this switches between scan and combined view.','screen'],
+ Focus:['切换焦点','Switch focus','实机用于在表格与图形间移动焦点。本练习可在候选表和曲线间切换。','Move focus between a table and diagram. Here this toggles the candidate list.','selection'],
+ Keyboard:['屏幕键盘','On-screen keyboard','选择数值字段后可打开屏幕数字键盘。录入后按字段需要的单位键。','Open the on-screen keypad after selecting a numeric field. Commit using its unit.','entry']
+ }
+ if(['Up','Down','Left','Right'].includes(k))return ['方向键','Cursor keys','上下在数值字段里大步调节，在列表里移动行。此处左右键也可移动选中项。','Up and down take larger steps or move between rows. Left and right also navigate selections here.','entry']
+ if(['UNDO','REDO'].includes(k))return ['恢复操作','Undo / redo','本课支持撤销与重做常用设置。复位、重新扫描和精测后清空可撤销记录。','This exercise reverses common setting changes. Reset, a new scan and final measurement clear history.','entry']
+ if(unitKeys.includes(k))return ['单位结束输入','Unit completes entry','本键给频率指定 '+k+'，给时间指定 '+unitOptions('mt')[unitKeys.indexOf(k)]+'。检查编辑框标题再确认。','Commits '+k+' for frequency and '+unitOptions('mt')[unitKeys.indexOf(k)]+' for time. Check the field title.','entry']
+ if(/^[0-9.−]$/.test(k))return ['数据输入','Data entry','先打开参数输入框，再输入数字和小数点。负号仅适用于允许负数的参数。','Choose a field first. Enter digits and decimal point. The sign key applies only to signed parameters.','entry']
+ return entries[k]
+}
+function showKey(k){
+ const item=keyNote(k)
+ if(!item){explain(k.replace(/^~/,''));return}
+ const [cn,eng,zh,description,lesson]=item
+ id('reader').className='compact'
+ id('reading').innerHTML=`<div class="readerHead"><strong>${k} · ${T(cn,eng)}</strong>${btn('close',glyph.close,'blue','aria-label="Close"')}</div>
+ <div class="note"><p>${T(zh,description)}</p><div class="row wrap">${btn('keyHelp',T('再认一个键','Another key'),'tinted')+btn('lesson:'+lesson,T('查看原理','Concepts'),'blue')}</div></div>`
+ if(!id('reader').open)id('reader').showModal()
+}
+
+
+// The practical check observes the same UI actions as free practice.
+// There is no separate hidden shortcut that drives the instrument.
+let testType='theory',trial=null
+function trialStart(){
+ const start=()=>{
+  freshDemo();benchOpen=false;practice='exam';testType='hands'
+  trial={step:0,entries:[],hint:false,assisted:0}
+ }
+ if(list.length||results.length||inFinal()||isScanning())
+  ask(T('用教学预设开始实操？','Start from the training preset?'),T('本轮会重新扫描并清空页面内的候选表和结果。需要保留时请先导出。','The exercise replaces current candidates and results. Export first if needed.'),start)
+ else start()
+}
+function observeTrial(){
+ if(!trial||trial.step>=6||practice!=='exam'||testType!=='hands')return
+ const q=trial.step
+ const pass=[
+  ()=>s.rx===72.065&&changes.includes('MHz')&&!edit,
+  ()=>phase==='idle'&&changes.includes('scanned')&&spacing(scanCfg)===25&&scanCfg.bw===120&&scanCfg.scan[0]==='pk',
+  ()=>s.marker&&samePoint(s.m,72.075)&&s.m===s.rx&&changes.includes('found')&&(s.track||changes.includes('tuned')),
+  ()=>list.length>0&&list.length<=3&&list.some(p=>samePoint(p.x,72.075))&&s.kind==='Peaks'&&s.numPeaks===3&&changes.includes('reduced')&&pane==='list',
+  ()=>phase==='final'&&s.interactive&&s.final[0]==='qp'&&s.finalTime===1000&&samePoint(queue[0].x,72.075),
+  ()=>results.some(r=>r.kind==='measure'&&samePoint(r.x,72.065)&&r.site.az===135&&r.site.h===3&&!r.site.v&&r.detectors[0]==='qp'&&r.time===1000)
+ ][q]()
+ if(pass){
+  trial.entries.push({assisted:trial.hint})
+  if(trial.hint)trial.assisted++
+  trial.step++;trial.hint=false
+ }
+}
+function practical(){
+ if(!trial)return `<div class="quiztitle"><b>${T('在面板上独立完成一轮','Operate the panel unaided')}</b>${btn('beginTrial',T('开始实操','Start'),'primary')}</div>
+ <p>${T('六个任务从单位输入到逐点精测。系统检查实际设置和记录，需要时再打开提示。使用合成信号，不评定实机操作资质。','Six tasks use the actual settings and result records. Hints are optional. Synthetic data only. This is not an operator qualification.')}</p>`
+ const n=trial.step
+ const prompts=T([
+ '将接收机调至 72.065 MHz，用数字和兆赫单位键完成。',
+ '按 25 kHz 线性步进、120 kHz 带宽完成一轮 PK 预扫。保留默认扫描范围。',
+ '在第一条迹线上找出最高峰，让接收机调谐频率与 M1 相同。',
+ '在全频段最多选 3 个峰，生成候选表。确认主峰仍在表里。',
+ '让接收机在首个候选点停下，准备做 1 s 的交互式 QP 精测。',
+ '在首个候选点微调频率，寻找最大场强，取得一次新的 QP 读数。'],
+ ['Tune to 72.065 MHz with digits and the MHz unit key.',
+ 'Complete one PK prescan at a linear 25 kHz step and 120 kHz bandwidth. Keep the default span.',
+ 'Find the highest peak on trace 1 and tune the receiver to M1.',
+ 'Build a list of up to three peaks across the full range. Retain the main peak.',
+ 'Stop at the first candidate for an interactive 1 s QP final measurement.',
+ 'Fine-tune and maximize the first candidate, then acquire a new QP reading.'])
+ const help=[
+ 'FREQ → 7 2 . 0 6 5 → MHz',
+ 'SWEEP → Edit Scan Table → Step Size → 2 5 → kHz → RUN SINGLE',
+ 'MKR ➞ / Peak　·　MKR / Tune to Marker',
+ 'MEAS → Test Automation → Peak Search → No. of Peaks → 3 → ENTER → Peak Search',
+ 'Trace / Final Meas → Interactive Mode ON · Trace 1 Quasipeak · 1000 ms → Run Final Test',
+ T('调至 72.065 MHz，用下方场地控件找到 135°、3 m、H，再按 Measure。','Tune to 72.065 MHz. Set 135°, 3 m, H in Site, then Measure.')
+ ]
+ let wrong=n===5&&results.some(r=>samePoint(r.orig,72.075))
+ const progress=Array.from({length:6},(_,i)=>'<i class="'+(i<n?(trial.entries[i].assisted?'used':'ok'):i===n?'now':'')+'"></i>').join('')
+ return `<div class="taskTitle"><strong>${n===6?T('六项实操已完成','Six tasks completed'):(n+1)+'/6　'+prompts[n]}</strong><div>${progress}</div></div>
+ <div class="row wrap"><p>${n===6?T('本轮未使用提示或自动核对的任务 '+(6-trial.assisted)+' 项。首个频点已记录，继续测其余候选点后复核来源。',(6-trial.assisted)+' tasks without hints or automatic checks. First point recorded. Finish the remaining points and review their sources.'):wrong?T('首点未满足目标。停止本轮精测，再从候选表重新测量。','First reading missed the target. Stop final, then run it again from the list.'):trial.hint?help[n]:T('直接操作上方面板，达到目标会自动进入下一步。','Operate the instrument. The next task appears when the target is met.')}</p>
+ <i></i>${n<6?btn('trialHint',T('提示','Hint'),'blue'):btn('practice:free',T('继续测量','Continue'),'primary')}${btn('beginTrial',T('重练','Restart'),'tinted')}</div>`
+}
+function checkView(){
+ observeTrial()
+ return `<div class="segments testTabs">${btn('test:theory',T('原理快答','Concepts'),testType==='theory'?'active':'')+btn('test:hands',T('实操自测','Practical'),testType==='hands'?'active':'')}</div>
+ ${testType==='hands'?practical():quizView()}`
+}
+
+// Training controls deliberately live outside the simulated receiver.
+let benchOpen=false,highlight=false,score={},examIndex=0
+function nextHint(){
+ const ref=()=>inFinal()?'maximize':'screen'
+ const hint=(n,title,body,target,topic,route='')=>({n,title,body,target,topic,route})
+ if(!s.barRun&&!inFinal()&&pane==='')return hint(1,T('电平条停在上次读数','Bargraph is held'),T('恢复连续读数后再改变频率，观察上方电平。','Resume continuous readings before retuning.'),menu==='config'?'barCont':'MEAS CONFIG','screen','MEAS CONFIG → Continuous Bargraph')
+ if(edit){
+  const u=numericFields[edit.key][1]
+  return hint(null,numericFields[edit.key][0],edit.error||(u==='MHz'?T('按 MHz 完成兆赫输入。ENTER 按 Hz 提交，ESC 取消未提交的数字。','MHz commits megahertz. ENTER uses Hz. ESC cancels typed digits.'):u==='ms'?T('毫秒用面板的 MHz / ms 键确认，秒用 GHz / s。','Use MHz / ms for milliseconds or GHz / s for seconds.'):u==='kHz'?T('用 kHz 键提交，步进和带宽是两个不同的量。','Commit with kHz. Step and bandwidth are distinct.'):T('数字键输入，按 ENTER 确认，按 ESC 取消。','Type a value, then ENTER. ESC cancels.')),unitKeys[unitOptions(edit.key).indexOf(u)]||'ENTER','entry')
+ }
+ if(phase==='hold')return hint(1,T('从哪里继续扫描？','Where should the scan resume?'),T('Continue at Hold 从暂停点继续。若要重扫前一段，先调低接收频率，再按 Continue at Rec Freq。','Continue at Hold resumes here. Tune lower and use Continue at Rec Freq to repeat a section.'),'resume','scan')
+ if(phase==='scan')return hint(1,T('观察扫描光标','Follow the sweep'),T('黄色为第一条迹线，蓝色为第二条。Hold Scan 保留当前进度，Stop Scan 丢弃这一轮。','Yellow is T1, blue is T2. Hold Scan retains progress. Stop Scan discards this run.'),'hold','timing')
+ if(phase==='read'||phase==='auto')return hint(6,T('正在逐点精测','Measuring the list'),T('本轮使用 Trace / Final Meas 的时间和检波器。自动模式不会代你调整转台、极化或天线高度。','Detector and time come from Trace / Final Meas. Automatic mode does not adjust site geometry.'),'holdFinal','timing')
+ if(phase==='pause')return hint(6,T('精测暂停','Final on hold'),T('可切换为逐点交互，按 Measure 继续。','Select interactive mode for point-by-point tuning or Measure to continue.'),'measure','report')
+ if(inFinal()){
+  const q=queue[0],v=live(),response=nearest(s.rx)
+  const off=Math.abs(response[0]-s.rx)
+  let title=T('第 '+(results.length+1)+' / '+list.length+' 点 · ','Point '+(results.length+1)+' / '+list.length+' · ')+mhz(q.x,4)
+  if(menu!=='final')return hint(5,title,T('按 ESC 退出编辑，回到精测菜单。微调不会改写黄色预扫曲线。','Use ESC to return to final control. Fine tuning leaves the scan trace intact.'),'ESC','entry')
+  const shift=off>.00001&&off<=.15
+  if(shift&&practice==='guide')return hint(5,title,T('转旋钮或用 FREQ 输入频率，找电平最大的附近频点。下方的场地控件独立于实机。','Tune with the knob or FREQ. Find the nearby maximum. The site controls below are external.'),'Knob','maximize',T('手动步长 100 kHz 时，旋钮每格 1 kHz。','At 100 kHz manual step, the dial changes by 1 kHz.'))
+  const gap=off<.15?response[1]-v.pk:0
+  return hint(6,title,gap>.15?T('还有更强的布置。先在下方调节转台、高度和极化，观察读数，再按 Measure。','Try other angles, heights and polarizations before Measure.'):T('按 Measure 才会取得此点的精测值。Get Maxhold 只引用预扫，Skip Frequency 会跳过。','Measure reads this point. Get Maxhold reuses the prescan. Skip Frequency leaves a gap.'),'measure','maximize')
+ }
+ if(pane==='results'||reported&&results.length===list.length&&results.length&&!pane){
+  const n=results.filter(r=>r.kind==='measure').length
+  return hint(7,T('复核记录 · 实际精测 ','Review · measured ')+n+' / '+list.length,T('先确认每行的来源。Δ 为读数减练习线，正数表示高于练习线。打开复核可回看追峰前后。','Check source first. Positive Δ is above the training line. Review shows before and after.'),pane?'review':'report','report')
+ }
+ if(pane==='table')return hint(1,T('看清三项扫描参数','Read three scan settings'),T('Step Size 是频点间距，Res BW 是滤波带宽，Meas Time 是每点测量时间。核对后按 RUN SINGLE。','Step Size is point spacing. Res BW is filter width. Meas Time is per point. Press RUN SINGLE.'),'RUN SINGLE','bandwidth')
+ if(pane==='traces')return hint(5,T('从预扫到精测','From prescan to final'),T('核对 Trace 1 的扫描和精测检波器。打开 Interactive Mode，按 Run Final Test 逐点操作。','Check Trace 1 scan and final detectors. Set Interactive Mode ON, then Run Final Test.'),!s.interactive?'interactive:1':list.length?'runFinal':'auto:search','timing')
+ if(pane==='list'&&list.length){
+  let n=missing().length
+  return hint(4,T('检查候选点 · ','Inspect candidates · ')+list.length,n?T('按当前筛选规则还有 '+n+' 个点未列入。可手动补点或重新搜索。','Current search would include '+n+' more. Insert or search again.'):T('检查靠近练习线的峰。点 Trace / Final Meas，核对精测时间和检波器。','Check peaks near the line. Open Trace / Final Meas to verify detector and time.'),n?'auto:search':'auto:traces','selection')
+ }
+ if(tabs.includes(pane))return hint(4,T('把整条曲线缩减为候选点','Reduce the trace to candidates'),T('Peaks 在全频段筛选，Subranges 分段找峰。选 Peak Search 页签，核对 Margin，再按底部同名按钮。','Peaks searches globally. Subranges divides the band. Review Margin in Peak Search, then press the bottom button.'),pane==='search'?'search':'auto:search','selection')
+ if(pane)return hint(null,T('返回接收机','Return to Receiver'),T('关闭当前对话框后可继续跟练。','Close the dialog to continue.'),'ESC',ref())
+ if(!changes.includes('scanned')&&!changes.includes('found')&&!list.length){
+  const target=menu==='sweep'?'auto:table':'SWEEP'
+  return hint(1,T('先跑一轮预扫描','Run a prescan'),T('上方电平条只看调谐频率，下方曲线覆盖一段频带。先打开扫描表，再跑一轮。','The bargraph reads one tuned frequency. The scan covers a band. Inspect the table and run once.'),target,'screen','SWEEP → Edit Scan Table → RUN SINGLE')
+ }
+ if(!changes.includes('found')&&!list.length){
+  return hint(2,T('用 M1 找到最高峰','Place M1 on the highest peak'),T('观察右上角 M1 的频率与上方 Frequency。它们可以不同。','Compare the M1 frequency with Frequency above the graph. They can differ.'),menu==='to'?'peak':'MKR→','marker','MKR →   /   Peak')
+ }
+ if(changes.includes('found')&&!changes.includes('tuned')&&!s.track&&!list.length)
+  return hint(3,T('把接收机调到标记处','Tune the receiver to M1'),T('把青色标记对应的频率送到接收机。比较黄色 PK 和上方 QP，先核对检波方式。','Transfer M1 to the receiver. Compare yellow PK with the QP bar and check the detector.'),menu==='mkr'?'tune':'MKR','marker','MKR → Tune to Marker')
+ return hint(4,T('建立精测候选表','Create the peak list'),T('打开测试自动化，选择 Peak Search。也可用 Add to Peak List 手动加入当前接收机频率。','Open Test Automation and select Peak Search. Add to Peak List uses the receiver frequency.'),menu==='meas'||menu==='config'?'auto:over':'MEAS','selection','MEAS → Test Automation → Peak Search')
+}
+function toolbar(){
+ id('subtitle').textContent=T('EMC 测量接收机','EMI test receiver')
+ id('practice').innerHTML=['guide','free','exam'].map((k,i)=>btn('practice:'+k,T(['跟练','自由操作','自测'],['Guided','Free','Check'])[i],practice===k?'active':'')).join('')
+ id('tools').innerHTML=btn('learn',glyph.book+T('组件解说','Learn'),'blue')+btn('expand',expanded?glyph.close:glyph.zoom,'','aria-label="'+T('放大屏幕','Enlarge screen')+'" title="'+T('放大屏幕','Enlarge screen')+'"')+btn('lang',glyph.globe+(en?'中文':'EN'))
+ document.documentElement.lang=en?'en':'zh-CN'
+ id('foot').innerHTML=T('接收机离线仿真 · 练习数据不作合规判定','Offline receiver simulation · No compliance verdict')+'　'+btn('read:scope',T('依据与差异','Sources & limits'),'textlink')
+}
+function trainingView(){
+ toolbar()
+ const h=nextHint(),target=h.target
+ qa('.indicated').forEach(b=>b.classList.remove('indicated'))
+ const wanted=qa('#front [data-k]').filter(b=>b.dataset.k===target&&b.offsetWidth&&!b.closest('[inert]')).sort((a,b)=>b.classList.contains('hard')-a.classList.contains('hard'))[0]
+ if(practice==='guide'&&highlight&&wanted)wanted.classList.add('indicated')
+ let body=`<div class="instruction">
+  <span class="idx">${h.n?('0'+h.n):'↳'}</span><div class="copy"><b>${h.title}</b>${h.route?'<strong>'+h.route+'</strong>':''}<p>${h.body}</p></div></div>`
+ if(practice==='free')body=`<div class="instruction"><div class="copy"><b>${T('自由操作','Free practice')}</b><p>${T('按 HELP 查概念，或点「认键」后点面板按键查看用途。','HELP opens concepts. Identify a key to learn its role.')}</p></div></div>`
+ if(localHelp)body=`<div class="instruction"><span class="idx">?</span><div class="copy"><b>${T('点一次要认识的键','Select any key to inspect')}</b><p>${T('这次点击只解释用途，保留当前参数。','Your next tap will explain the key without changing settings.')}</p></div></div>`
+ const actions=(practice==='guide'?btn('highlight',T('定位按键','Locate'),highlight?'tinted':''):btn('identify',T('认键','Identify'),localHelp?'tinted':''))+
+ (practice==='guide'?btn('identify',T('认键','Keys'),localHelp?'tinted':''):'')+btn('enableBench',T('实验条件','Lab controls'),benchOpen?'tinted':'')+
+ btn('read:'+h.topic,glyph.bulb+T('看原理','Why?'),'blue')
+ id('coach').innerHTML=practice==='exam'&&!localHelp?checkView():body+'<div class="actions row">'+actions+'</div>'
+ id('coach').className=practice==='exam'&&!localHelp?'card quiz':'card coach'
+ const visible=benchOpen||inFinal()||reported
+ id('bench').innerHTML=visible?`<div class="benchTop"><b>${T('外部实验条件','External lab controls')}</b><span>${T('教学辅助 · 不属于接收机按键','Learning aids · outside receiver')}</span><i></i>
+ <div class="segments">${['site','pulse','correction','results'].map((k,i)=>btn('lab:'+k,T(['场地追峰','脉冲与检波','场强修正','复核'],['Site','Pulse','Field','Results'])[i],lab===k?'active':'')).join('')}</div></div>
+ <div id="experiment">${benchView()}</div>`:''
+ id('bench').className=visible?'card':''
+}
+function range(key,name,v,min,max,inc,unit){
+ return `<label class="slider">${name}<b id="v-${key}">${v}${unit}</b><input data-field="${key}" type="range" min="${min}" max="${max}" step="${inc}" value="${v}" aria-label="${name}"></label>`
+}
+function scene(){
+ const {az,h,v}=s.site
+ const y=131-h*25, r=az*deg
+ return `<svg class="site" viewBox="0 0 340 175" role="img" aria-label="EUT · ${az}° · ${h} m · ${v?'V':'H'}">
+ <defs><linearGradient id="plate"><stop stop-color="#b5c9dd"/><stop offset="1" stop-color="#f7fafc"/></linearGradient></defs>
+ <path fill="#f1f6fd" d="M3 133L232 114L335 151L84 172Z"/>
+ <ellipse cx="84" cy="133" rx="69" ry="24" fill="#9bacbe"/>
+ <ellipse cx="84" cy="129" rx="69" ry="24" fill="url(#plate)" stroke="#8ea6c0"/>
+ <g transform="translate(84 129) scale(1 .34) rotate(${az})"><circle r="58" fill="none" stroke="#597596" stroke-dasharray="2 6"/><path d="M0 0H64m-13-9 13 9-13 9" fill="none" stroke="#006cdd" stroke-width="5"/></g>
+ <path d="M44 101h75l19-12H63z" fill="#bcd0e3"/>
+ <path d="M50 103v22m60-22v22m18-33v23" stroke="#8199b1" stroke-width="5"/>
+ <path d="M62 94V51h51v43Z" fill="#e8eff5" stroke="#8ba3bc"/><path d="M62 51l13-8h50l-12 8z" fill="#cddfed"/><path d="M113 51l12-8v43l-12 8Z" fill="#98acbf"/>
+ <rect x="67" y="56" width="40" height="30" rx="2" fill="#26445d"/><path d="M69 73h9l3-7 3 13 5-18 3 12h12" stroke="#4ef6bd" fill="none" stroke-width="1.6"/>
+ <path d="M122 70L245 ${y}" stroke="#0578e7" stroke-width="2" stroke-dasharray="6 6"><animate attributeName="stroke-dashoffset" from="24" to="0" dur="1s" repeatCount="indefinite"/></path>
+ <path d="M277 11V144M256 145H299" stroke="#8596aa" stroke-width="6"/><path d="M282 12V139" stroke="#a5bbc8" stroke-width="2" stroke-dasharray="2 5"/>
+ <g transform="translate(257 ${y})"><path d="M-32 0H22" stroke="#546a81" stroke-width="5"/>
+ ${[-22,-11,0,11].map((x,i)=>'<path stroke="#086ac6" stroke-width="3" d="M'+x+' 0l'+(v?'0 '+(24-i*4):(-14+i*2)+' '+(7-i))+'M'+x+' 0l'+(v?'0 '+(-24+i*4):(14-i*2)+' '+(-7+i))+'"/>').join('')}</g>
+ <g fill="#24517c" font-size="12"><text x="70" y="164">${az}°</text><text x="292" y="${y+5}">${h} m</text><text x="253" y="165">${v?'V':'H'}</text></g></svg>`
+}
+function siteStatus(){
+ const l=live(),q=queue[0]||pointAt(s.rx)
+ return `<div class="values"><strong>${mhz(s.rx,4)}</strong>${['pk','qp','av'].map(k=>'<span>'+tags[k]+' <b>'+str(display(l[k]))+'</b></span>').join('')} ${unit()}</div>
+ <p>${T('电平条模型','Bargraph model')} · ${s.mtBar} ms　${q?T('预扫','Prescan')+' '+tags[scanCfg.scan[0]]+' '+str(display(q.v??q.y[0]))+' '+unit()+' @ '+mhz(q.x,4):''}</p>`
+}
+function siteView(){
+ return `<div class="labrow"><div id="scene">${scene()}</div><div><div id="liveValues">${siteStatus()}</div><div class="siteSettings">
+ ${range('az',T('转台方位','Azimuth'),s.site.az,0,355,5,'°')}${range('h',T('天线高度','Height'),s.site.h,1,4,.1,' m')}
+ <div class="row"><small>${T('极化','Pol.')}</small>${btn('site:H','H',!s.site.v?'primary':'tinted')+btn('site:V','V',s.site.v?'primary':'tinted')}</div></div>
+ <div class="row wrap">${btn('site:fine',T('核对频率峰','Check tuning'),'tinted')+btn('site:best',T('核对场地最大值','Check geometry'),'tinted')+btn('site:initial',T('还原布置','Reset site'))+btn('read:maximize',T('为什么分两步？','Why two steps?'),'blue')}</div></div></div>`
+}
+function pulseDiagram(site,mt,width=530,height=148){
+ const r=pulseResponse(mt,site,true)
+ const px=t=>15+(width-33)*t/mt,py=v=>height-26-v*(height-35)
+ const curve=(col,k)=>'<path stroke="'+col+'" stroke-width="1.8" fill="none" d="'+r.samples.map((v,i)=>(i?'L':'M')+str(px(v[0]),2)+' '+str(py(v[k]),2)).join('')+'"/>'
+ return `<svg class="pulses" viewBox="0 0 ${width} ${height}" role="img" aria-label="Envelope · Charge · Weighted response">
+ <rect width="100%" height="100%" fill="#f5f8fd" rx="10"/><path d="M15 9V${height-26}H${width-18}" fill="none" stroke="#bdcad9"/>
+ ${curve('#8eb6ea',1)}${curve('#0071d8',2)}${curve('#d62782',3)}
+ <g fill="#55718e" font-size="12"><text x="15" y="${height-7}">0</text><text x="${width-18}" y="${height-7}" text-anchor="end">${mt} ms</text></g></svg>`
+}
+function pulseMeter(){
+ const l=live()
+ return `${pulseDiagram(s.site,s.mtBar)}<p class="legend">${T('浅蓝为输入包络，蓝色为充放电，粉色为平滑响应。','Input in pale blue, charge in blue, smooth response in pink.')}</p>
+ <div class="values">${['pk','qp','av'].map(k=>'<span>'+tags[k]+' <b>'+str(display(l[k]))+'</b></span>').join('')} ${unit()}</div>
+ <p>${l.gated?T('窗口内捕获 '+l.hits+' 个脉冲。','Captured '+l.hits+' pulses in the window.'):T('此调谐点没有明显脉冲，图中为独立示例，读数来自当前调谐。','No strong pulses here. The plot is illustrative. Numbers reflect the tuned input.')}</p>`
+}
+function pulseView(){
+ return `<div class="labrow wave"><div id="livePulse">${pulseMeter()}</div>
+ <div class="pulseControls"><div class="row wrap">${btn('site:pulse',T('脉冲源 72.065 MHz','Pulsed 72.065 MHz'),'tinted')+btn('site:steady',T('连续源 96.020 MHz','Steady 96.020 MHz'),'tinted')}</div>
+ ${range('hz',T('脉冲重复率','Pulse rate'),s.site.hz,1,200,1,' Hz')}
+ <div class="row wrap"><small>${T('电平条时间','Bargraph MT')}</small>${[10,200,1000].map(t=>btn('site:mt'+t,t+' ms',s.mtBar===t?'primary':'tinted')).join('')}</div>
+ <div class="row wrap">${btn('site:delay',s.site.delay?T('半周期延迟','Half-cycle delay'):T('首脉冲对齐','Aligned'),s.site.delay?'primary':'tinted')+btn('read:detectors',T('QP 如何加权？','How QP works'),'blue')}</div>
+ <p>${T('尝试 20 Hz、10 ms 和半周期延迟。窗口里没有脉冲时，PK 也会漏掉它。','Try 20 Hz, 10 ms and half-cycle delay. Even PK misses pulses outside its window.')}</p></div></div>`
+}
+
+function benchView(){
+ if(lab==='site')return siteView()
+ if(lab==='pulse')return pulseView()
+ if(lab==='correction'){
+  const d=s.bars[0],v=live()[d]
+  return `<div class="correction"><b>${names[d]} · ${mhz(s.rx,4)}</b><div class="values">
+  <span>${T('输入','Input')} <b>${str(v-factor)} dBµV</b></span><span>＋ ${T('天线系数','Antenna factor')} <b>16 dB/m</b></span>
+  <span>＋ ${T('线损','Cable loss')} <b>2 dB</b></span><span>− ${T('外部增益','External gain')} <b>10 dB</b></span>
+  <span>＝ <b>${str(v)} dBµV/m</b></span></div><p>${T('这里只用一组固定修正量。关闭后显示输入电压，场强练习线自动隐藏。实际修正量随频率及校准数据变化。','Fixed correction example. In voltage view the field line is hidden. Real factors vary with frequency and calibration.')}</p>
+  ${btn('site:factor',s.correction?T('查看未修正电压','Show input voltage'):T('应用场强修正','Apply field factors'),'tinted')+btn('read:levels',T('看单位与限值','Units & limits'),'blue')}</div>`
+ }
+ const measured=results.filter(r=>r.kind==='measure').length
+ return `<div class="row wrap"><b>${T('精测记录','Measured')} ${measured} / ${list.length}</b>
+ <small>${T('候选表未覆盖','Missing candidates')} ${missing().length}</small><i></i>
+ ${btn('report',T('导出 CSV','Export CSV'),'tinted')+btn('read:report',T('读懂结果','Interpret'),'blue')}</div>
+ <div class="report"><table><thead><tr>${T(['预扫 MHz','预扫值','精测 MHz','结果 · '+unit(),'Δ dB','方位 / 高度 / 极化','测量时间','来源'],['Scan MHz','Scan','Final MHz','Reading · '+unit(),'Δ dB','Az / height / pol.','Dwell','Source']).map(v=>'<th>'+v+'</th>').join('')}</tr></thead>
+ <tbody>${list.map(q=>{
+  const r=results.find(v=>samePoint(v.orig,q.x))
+  let cols=['—','—','—','—','—',T('未测','Pending')]
+  if(r?.kind==='measure'){
+   const ds=r.detectors.filter(k=>k!=='off')
+   cols=[str(r.x,5),ds.map(k=>tags[k]+' '+str(display(r.reading[k]))).join(' / '),useLimit()?ds.map(k=>str(r.reading[k]-s.ref)).join(' / '):'—',r.site.az+'° / '+r.site.h+' m / '+(r.site.v?'V':'H'),r.time+' ms','Measure']
+  }else if(r)cols[5]=r.kind==='skip'?'Skip Frequency':'Get Maxhold'
+  return '<tr>'+[str(q.x,5),str(display(q.v)),...cols].map(c=>'<td>'+c+'</td>').join('')+'</tr>'
+ }).join('')}</tbody></table></div>
+ <p>${T('只统计 Measure 取得的读数。练习线用于观察差值，不能据此判断产品是否合格。','Only Measure counts as final. The training line is a comparison, not a product limit.')}</p>`
+}
+function siteAction(a){
+ if(trial&&trial.step===5&&['fine','best'].includes(a))trial.hint=true
+ if(['read','auto'].includes(phase))return notify(T('本次测量已锁定输入。','Input locked during acquisition.'))
+ if(a==='factor'){s.correction=!s.correction;return}
+ if(!s.barRun){s.barRun=true;displayReset()}
+ switch(a){
+ case 'H':case 'V':s.site.v=+(a==='V');break
+ case 'initial':Object.assign(s.site,{az:0,h:1,v:0});break
+ case 'fine':setValue('rx',finePeak(s.rx));changes.push('fine');break
+ case 'best':
+  if(live().hits===0&&live().gated)return notify(T('窗口内没有捕获脉冲，先延长时间。','Increase dwell to capture a pulse.'))
+  s.site=bestSetup(s.rx);changes.push('site');break
+ case 'pulse':case 'steady':
+  if(inFinal())return notify(T('精测时请依候选点调谐。','Use the current candidate during final measurement.'))
+  setValue('rx',a==='pulse'?72.065:96.02);break
+ case 'delay':s.site.delay=s.site.delay?0:1;break
+ default:if(a.startsWith('mt'))s.mtBar=+a.slice(2)
+ }
+}
+function sliderInput(input){
+ if(['read','auto'].includes(phase)){input.value=s.site[input.dataset.field];return}
+ const k=input.dataset.field
+ s.site[k]=+input.value
+ s.barRun=true
+ id('v-'+k).textContent=input.value+({hz:' Hz',h:' m',az:'°'}[k])
+ if(id('scene')){id('scene').innerHTML=scene();id('liveValues').innerHTML=siteStatus()}
+ if(id('livePulse'))id('livePulse').innerHTML=pulseMeter()
+ channels();draw()
+}
+function trainingAction(k){
+ const [op,a]=k.split(':')
+ if(k==='doExample'){tryLesson();return true}
+ if(k==='accept'||k==='cancel'){
+  id('ask').close()
+  if(k==='accept')confirmFn?.()
+  confirmFn=null;render();return true
+ }
+ if(k==='expand'){expanded=!expanded;id('front').classList.toggle('enlarge',expanded);toolbar();requestAnimationFrame(()=>id('front').scrollIntoView({block:'start'}));return true}
+ if(k==='lang'){en=!en;render();return true}
+ if(k==='learn'||k==='HELP'){learn(k==='HELP'?chapter:nextHint().topic);return true}
+ if(k==='highlight'){
+  highlight=!highlight;trainingView()
+  $('.indicated')?.scrollIntoView({block:'nearest'});return true
+ }
+ if(k==='identify'){localHelp=!localHelp;trainingView();return true}
+ if(k==='enableBench'){
+  if(inFinal()||reported){id('bench').scrollIntoView({block:'nearest'});return true}
+  benchOpen=!benchOpen;trainingView();if(benchOpen)id('bench').scrollIntoView({block:'nearest'});return true
+ }
+ if(k==='close'){id('reader').close();return true}
+ if(op==='lesson'){learn(a);return true}
+ if(op==='depth'){levelPage=+a;learn(chapter);return true}
+ if(op==='read'){learn(a);return true}
+ if(op==='test'){testType=a;trainingView();return true}
+ if(k==='beginTrial'){trialStart();render();return true}
+ if(k==='trialHint'){if(trial)trial.hint=true;trainingView();return true}
+ if(op==='quiz'){score[examIndex]=+a;trainingView();return true}
+ if(k==='nextQuiz'){examIndex=(examIndex+1)%questions.length;trainingView();return true}
+ if(k==='resetQuiz'){score={};examIndex=0;trainingView();return true}
+ if(op==='practice'||op==='lab'||op==='site'||k==='report'||k==='review'){
+  if(k==='review')benchOpen=true
+  command(k);render()
+  if(k==='review')id('bench').scrollIntoView({block:'nearest'})
+  return true
+ }
+ if(k==='keyHelp'){localHelp=true;id('reader').close();trainingView();return true}
+ return false
+}
+
+function notify(message,ms=3900){
+ clearTimeout(noticeTimer);id('notice').textContent=message
+ noticeTimer=setTimeout(()=>{id('notice').textContent=''},ms)
+}
+function ask(title,message,fn){
+ id('askTitle').textContent=title;id('askText').textContent=message
+ id('choices').innerHTML=btn('cancel',T('取消','Cancel'))+btn('accept',T('确认','Confirm'),'primary')
+ confirmFn=fn;id('ask').showModal()
+}
+function redraw(){
+ channels();menuView();stateLine();progressView();overlayView();editorView();draw()
+}
+function render(){
+ const focused=document.activeElement?.dataset?.k
+ redraw()
+ id('menu').inert=!!pane
+ $('.lcd-main').inert=!!pane
+ id('overlay').inert=!!edit
+ trainingView()
+ if(focused&&document.activeElement===document.body){
+  const el=qa('button[data-k]').find(x=>x.dataset.k===focused&&x.offsetWidth)
+  if(el)el.focus({preventScroll:true})
+ }
+}
+function noAccess(k){
+ if(phase==='read'||phase==='auto')return !['holdFinal','abort','HELP','PRESET','menuTop','selectInt'].includes(k)
+ if(inFinal()){
+  if(['rx','mtBar','rxStep'].includes(k.slice(2))&&k.startsWith('e:'))return false
+  return !['HELP','PRESET','FREQ','menuTop','selectInt','selectAuto','measure','getmax','skip','abort','Keyboard','m:step','m:freq','t:Fine','t:Coarse','HOME','MEAS','MEAS CONFIG','BW','m:det','bar:pk','bar:av','bar:qp','both','MKR','e:rx','TRACE'].includes(k)
+ }
+ if(isScanning())return !['hold','stop','rec','resume','e:rx','FREQ','HOME','menuTop','PRESET','HELP','RUN CONT','RUN SINGLE','Keyboard','~frame'].includes(k)
+ return false
+}
+function act(k){
+ if(localHelp&&qa('#front [data-k]').some(t=>t.dataset.k===k)){
+  localHelp=false;showKey(k);render();return
+ }
+ if(trainingAction(k))return
+ if(k==='ESC'||k==='BACKSPACE'||k==='ENTER'||unitKeys.includes(k)||/^[0-9.−]$/.test(k)||k==='Knob'){
+  if(['auto','read'].includes(phase)&&k!=='ESC')return
+  numericPress(k==='Knob'?'ENTER':k);render();return
+ }
+ if(['Up','Down','Left','Right'].includes(k)){
+  const table=pane&&!edit
+  spin(k==='Right'||k===(table?'Down':'Up')?1:-1,true);return
+ }
+ if(noAccess(k)){
+  if(!k.startsWith('~'))setMenu(normalMenu())
+  notify(inFinal()?T('正在精测，先使用当前精测菜单。','Final run active. Use the measurement menu.'):T('扫描中。先暂停或完成本轮。','Scan in progress. Hold or finish it first.'))
+  render();return
+ }
+ if(k!=='Keyboard'&&!(k==='marker'&&edit?.key==='m')){edit=null;keyboard=false}
+ if(pane&&!k.startsWith('auto:')&&qa('.case .hard').some(b=>b.dataset.k===k)&&!['PEAK SEARCH','Focus','HELP','PRESET'].includes(k))pane=''
+ path.push(k)
+ if(path.length>60)path.shift()
+ command(k);render()
+ if(k.startsWith('auto:')&&innerWidth<=990)id('lcd').scrollIntoView({block:'nearest'})
+ if(k==='runFinal'&&inFinal()&&innerWidth<=990)id('coach').scrollIntoView({block:'nearest'})
+}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-k]');if(!t)return
+ const k=t.dataset.k
+ if(k==='Knob'&&rotated&&e.detail!==0){rotated=false;return}
+ if(t.classList.contains('hard')){t.classList.add('pushed');setTimeout(()=>t.classList.remove('pushed'),115)}
+ act(k)
+})
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey)return
+ const tag=e.target.tagName
+ if(e.target.matches('tr[data-k]')&&e.key==='Enter'){e.preventDefault();act(e.target.dataset.k);return}
+ if($('dialog[open]')||['INPUT','SELECT','TEXTAREA'].includes(tag))return
+ if(e.key==='Escape'&&expanded&&!edit&&!pane){e.preventDefault();act('expand');return}
+ if(e.key==='Enter'&&tag==='BUTTON'&&e.target.matches(':focus-visible')&&!edit)return
+ const k=({Enter:'ENTER',Backspace:'BACKSPACE',Escape:'ESC',ArrowUp:'Up',ArrowDown:'Down',ArrowRight:'Right',ArrowLeft:'Left','-':'−',g:'GHz',m:'MHz',k:'kHz',h:'Hz',F1:'HELP'})[e.key]||(/^[0-9.]$/.test(e.key)?e.key:'')
+ if(k){e.preventDefault();act(k)}
+})
+function pointClick(e){
+ if(!canAnalyze()||!trace.length||pane||edit)return
+ if(localHelp){localHelp=false;learn('marker');return}
+ const box=id('chart').getBoundingClientRect()
+ const r=clamp((e.clientX-box.left)/box.width,0,1)
+ let px=unproject(r)
+ // Pointer aid in the simulator: nearest pronounced peak inside a small tap radius.
+ const hits=candidates(s.mtrace).filter(p=>Math.abs(project(p.x)-r)<(e.pointerType==='touch'?12:5)/box.width)
+ remember();mark(hits.length?hits[0].x:px);setMenu('mkr');changes.push('found');chapter='marker';render()
+}
+function angleAt(e){
+ const r=e.currentTarget.getBoundingClientRect()
+ return Math.atan2(e.clientY-r.y-r.height/2,e.clientX-r.x-r.width/2)
+}
+let rotated=false,drag=null
+function initialize(){
+ face()
+ const knob=$('.knob')
+ knob.onpointerdown=e=>{
+  rotated=false
+  drag={angle:angleAt(e),x:e.clientX,y:e.clientY}
+  knob.setPointerCapture(e.pointerId)
+ }
+ knob.onpointermove=e=>{
+  if(!drag)return
+  const a=angleAt(e),delta=Math.atan2(Math.sin(a-drag.angle),Math.cos(a-drag.angle))
+  const n=Math.trunc(delta*30/Math.PI)
+  if(n&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>2){
+   drag={angle:a,x:e.clientX,y:e.clientY}
+   rotated=true;spin(clamp(n,-8,8))
+  }
+ }
+ knob.onlostpointercapture=()=>drag=null
+ knob.addEventListener('wheel',e=>{e.preventDefault();spin(e.deltaY>0?-1:1)},{passive:false})
+ id('chart').addEventListener('click',pointClick)
+
+ document.addEventListener('input',e=>{if(e.target.dataset.field)sliderInput(e.target)})
+ document.addEventListener('change',e=>{if(e.target.dataset.field)render()})
+ id('reader').addEventListener('click',e=>{if(e.target===id('reader'))id('reader').close()})
+ id('ask').addEventListener('cancel',()=>{confirmFn=null})
+ new ResizeObserver(draw).observe(id('lcd'))
+ freshDemo();render();requestAnimationFrame(animate)
+}
+initialize()
+if(location.protocol!=='file:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js')
+</script>
+</body></html>

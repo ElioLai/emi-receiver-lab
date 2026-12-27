@@ -1,0 +1,16 @@
+PASS 320 680 no horizontal scroll
+PASS 360 750 no horizontal scroll
+PASS 390 844 no horizontal scroll
+PASS 430 932 no horizontal scroll
+PASS 575 810 no horizontal scroll
+PASS 576 810 no horizontal scroll
+PASS 667 375 no horizontal scroll
+PASS 768 1024 no horizontal scroll
+PASS 844 390 no horizontal scroll
+PASS 990 720 no horizontal scroll
+PASS 991 650 no horizontal scroll
+PASS 1024 768 no horizontal scroll
+PASS 1280 720 no horizontal scroll
+PASS 1366 768 no horizontal scroll
+PASS 1536 864 no horizontal scroll
+PASS 1920 1080 no horizontal scroll
